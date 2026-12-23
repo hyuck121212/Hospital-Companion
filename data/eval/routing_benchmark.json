@@ -1,0 +1,3177 @@
+{
+ "queries": 60,
+ "status": {
+  "ok": 57,
+  "walk_limit": 3
+ },
+ "plan_ms": {
+  "p50": 1237.4,
+  "p95": 2220.3
+ },
+ "optimality_mismatch": [],
+ "fastest_gap_s_max": 59.016143956192536,
+ "algorithms": {
+  "dijkstra": {
+   "ms_p50": 122.2,
+   "ms_p95": 352.5,
+   "settled_mean": 1219
+  },
+  "astar": {
+   "ms_p50": 113.4,
+   "ms_p95": 397.9,
+   "settled_mean": 1005
+  },
+  "raptor": {
+   "ms_p50": 134.5,
+   "ms_p95": 254.4,
+   "settled_mean": 3030
+  }
+ },
+ "options": {
+  "walk": {
+   "minutes": 73.8,
+   "walk_m": 447,
+   "longest_walk_m": 288,
+   "transfers": 1.53
+  },
+  "fast": {
+   "minutes": 60.9,
+   "walk_m": 787,
+   "longest_walk_m": 468,
+   "transfers": 0.91
+  },
+  "few": {
+   "minutes": 69.8,
+   "walk_m": 719,
+   "longest_walk_m": 472,
+   "transfers": 0.32
+  }
+ },
+ "violations": [],
+ "rows": [
+  {
+   "q": 0,
+   "from": "두류정수사업소건너",
+   "to": "대구굿모닝병원",
+   "when": "2026-12-23T07:10",
+   "status": "ok",
+   "ms": 1220.17,
+   "labels": 33015,
+   "walk": {
+    "min": 23,
+    "walk": 259,
+    "longest": 164,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 23,
+    "walk": 259,
+    "longest": 164,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 23,
+    "walk": 259,
+    "longest": 164,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 27173.254625507394,
+    "ms": 27.010099999999966,
+    "n": 122
+   },
+   "astar": {
+    "arr": 27173.254625507394,
+    "ms": 29.565500000000156,
+    "n": 89
+   },
+   "raptor": {
+    "arr": 27173.254625507394,
+    "ms": 325.35350000000017,
+    "n": 1722
+   },
+   "start": 25800
+  },
+  {
+   "q": 1,
+   "from": "동원초등학교후문앞",
+   "to": "더리즈의원",
+   "when": "2026-12-23T09:30",
+   "status": "ok",
+   "ms": 5455.5739,
+   "labels": 51664,
+   "walk": {
+    "min": 39,
+    "walk": 303,
+    "longest": 208,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 39,
+    "walk": 303,
+    "longest": 208,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 62,
+    "walk": 872,
+    "longest": 664,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 36499.064178423934,
+    "ms": 58.17569999999978,
+    "n": 485
+   },
+   "astar": {
+    "arr": 36499.064178423934,
+    "ms": 51.177599999999984,
+    "n": 377
+   },
+   "raptor": {
+    "arr": 36499.064178423934,
+    "ms": 1639.2233999999999,
+    "n": 2097
+   },
+   "start": 34200
+  },
+  {
+   "q": 2,
+   "from": "대구은행제2본점앞",
+   "to": "나사렛종합병원",
+   "when": "2026-12-23T14:00",
+   "status": "ok",
+   "ms": 2220.2935999999995,
+   "labels": 71546,
+   "walk": {
+    "min": 88,
+    "walk": 435,
+    "longest": 250,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 60,
+    "walk": 501,
+    "longest": 252,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 60,
+    "walk": 501,
+    "longest": 252,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 53996.64198856541,
+    "ms": 316.62480000000005,
+    "n": 2120
+   },
+   "astar": {
+    "arr": 53996.64198856541,
+    "ms": 227.462,
+    "n": 1693
+   },
+   "raptor": {
+    "arr": 53996.64198856541,
+    "ms": 235.95780000000013,
+    "n": 3628
+   },
+   "start": 50400
+  },
+  {
+   "q": 3,
+   "from": "영대교(대구방향)",
+   "to": "황진복소아청소년과의원",
+   "when": "2026-12-23T21:40",
+   "status": "ok",
+   "ms": 1615.9885999999997,
+   "labels": 64050,
+   "walk": {
+    "min": 94,
+    "walk": 331,
+    "longest": 210,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 85,
+    "walk": 857,
+    "longest": 242,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 93,
+    "walk": 691,
+    "longest": 256,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 83075.95326032437,
+    "ms": 535.0419000000002,
+    "n": 2597
+   },
+   "astar": {
+    "arr": 83075.95326032437,
+    "ms": 431.3869000000004,
+    "n": 2238
+   },
+   "raptor": {
+    "arr": 83075.95326032437,
+    "ms": 249.97279999999955,
+    "n": 5092
+   },
+   "start": 78000
+  },
+  {
+   "q": 4,
+   "from": "경북농업기술원입구",
+   "to": "계명대학교동산병원",
+   "when": "2026-12-26T10:00",
+   "status": "walk_limit",
+   "ms": 426.8631000000005,
+   "labels": 0,
+   "walk": null,
+   "fast": null,
+   "few": null,
+   "slow": null,
+   "dijkstra": {
+    "arr": null,
+    "ms": 0.0485000000007858,
+    "n": 0
+   },
+   "astar": {
+    "arr": null,
+    "ms": 0.02480000000105065,
+    "n": 0
+   },
+   "raptor": {
+    "arr": null,
+    "ms": 0.13609999999971478,
+    "n": 0
+   },
+   "start": 36000
+  },
+  {
+   "q": 5,
+   "from": "방천시장(김광석길)앞",
+   "to": "김신향소아과의원",
+   "when": "2026-12-27T10:00",
+   "status": "ok",
+   "ms": 1610.3903999999993,
+   "labels": 65834,
+   "walk": {
+    "min": 57,
+    "walk": 487,
+    "longest": 284,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 50,
+    "walk": 1040,
+    "longest": 529,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 57,
+    "walk": 1022,
+    "longest": 618,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": {
+    "min": 86,
+    "walk": 350,
+    "longest": 204,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "dijkstra": {
+    "arr": 38953.875497347944,
+    "ms": 151.48899999999958,
+    "n": 1480
+   },
+   "astar": {
+    "arr": 38953.875497347944,
+    "ms": 113.43369999999959,
+    "n": 1166
+   },
+   "raptor": {
+    "arr": 38953.875497347944,
+    "ms": 169.41010000000006,
+    "n": 3454
+   },
+   "start": 36000
+  },
+  {
+   "q": 6,
+   "from": "도남7",
+   "to": "계명대학교동산병원",
+   "when": "2026-12-25T13:00",
+   "status": "ok",
+   "ms": 1264.2834999999995,
+   "labels": 55505,
+   "walk": {
+    "min": 112,
+    "walk": 282,
+    "longest": 149,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 88,
+    "walk": 889,
+    "longest": 392,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 112,
+    "walk": 282,
+    "longest": 149,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 52034.52636660132,
+    "ms": 474.9257999999991,
+    "n": 2363
+   },
+   "astar": {
+    "arr": 52034.52636660132,
+    "ms": 498.5003000000015,
+    "n": 2004
+   },
+   "raptor": {
+    "arr": 52034.52636660132,
+    "ms": 220.59480000000076,
+    "n": 5776
+   },
+   "start": 46800
+  },
+  {
+   "q": 7,
+   "from": "보성기계앞",
+   "to": "더튼튼마취통증의학과의원",
+   "when": "2026-12-23T07:10",
+   "status": "ok",
+   "ms": 1953.1409000000003,
+   "labels": 62192,
+   "walk": {
+    "min": 61,
+    "walk": 322,
+    "longest": 205,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 61,
+    "walk": 322,
+    "longest": 205,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 69,
+    "walk": 1073,
+    "longest": 541,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 29411.95040342759,
+    "ms": 154.8784999999989,
+    "n": 1660
+   },
+   "astar": {
+    "arr": 29411.95040342759,
+    "ms": 132.7472999999991,
+    "n": 1394
+   },
+   "raptor": {
+    "arr": 29411.95040342759,
+    "ms": 139.4891000000007,
+    "n": 2861
+   },
+   "start": 25800
+  },
+  {
+   "q": 8,
+   "from": "평광마을회관",
+   "to": "강남종합병원",
+   "when": "2026-12-23T09:30",
+   "status": "ok",
+   "ms": 389.6311999999998,
+   "labels": 27259,
+   "walk": {
+    "min": 89,
+    "walk": 914,
+    "longest": 667,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 89,
+    "walk": 914,
+    "longest": 667,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 89,
+    "walk": 914,
+    "longest": 667,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 39512.55947022826,
+    "ms": 21.99119999999857,
+    "n": 197
+   },
+   "astar": {
+    "arr": 39512.55947022826,
+    "ms": 12.040299999998751,
+    "n": 156
+   },
+   "raptor": {
+    "arr": 39512.55947022826,
+    "ms": 105.945099999999,
+    "n": 2513
+   },
+   "start": 34200
+  },
+  {
+   "q": 9,
+   "from": "구암역(운전면허시험장)1",
+   "to": "경북연합외과의원",
+   "when": "2026-12-23T14:00",
+   "status": "ok",
+   "ms": 1237.353000000001,
+   "labels": 65133,
+   "walk": {
+    "min": 80,
+    "walk": 470,
+    "longest": 281,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 63,
+    "walk": 879,
+    "longest": 308,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 80,
+    "walk": 470,
+    "longest": 281,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 54154.41036554949,
+    "ms": 140.44890000000123,
+    "n": 1616
+   },
+   "astar": {
+    "arr": 54154.41036554949,
+    "ms": 152.12029999999868,
+    "n": 1433
+   },
+   "raptor": {
+    "arr": 54154.41036554949,
+    "ms": 174.8083999999999,
+    "n": 4059
+   },
+   "start": 50400
+  },
+  {
+   "q": 10,
+   "from": "금호서한이다음아파트앞",
+   "to": "더블유병원",
+   "when": "2026-12-23T21:40",
+   "status": "ok",
+   "ms": 795.4035999999996,
+   "labels": 36244,
+   "walk": {
+    "min": 67,
+    "walk": 399,
+    "longest": 270,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 60,
+    "walk": 644,
+    "longest": 498,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 67,
+    "walk": 399,
+    "longest": 270,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 81594.96571143165,
+    "ms": 121.87489999999889,
+    "n": 1196
+   },
+   "astar": {
+    "arr": 81594.96571143165,
+    "ms": 112.1893999999993,
+    "n": 932
+   },
+   "raptor": {
+    "arr": 81594.96571143165,
+    "ms": 186.54370000000017,
+    "n": 4142
+   },
+   "start": 78000
+  },
+  {
+   "q": 11,
+   "from": "동대구이안센트럴D아파트",
+   "to": "달서연합의원",
+   "when": "2026-12-26T10:00",
+   "status": "ok",
+   "ms": 1117.6225000000013,
+   "labels": 72732,
+   "walk": {
+    "min": 52,
+    "walk": 162,
+    "longest": 92,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 49,
+    "walk": 848,
+    "longest": 609,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 52,
+    "walk": 162,
+    "longest": 92,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 38923.62822389864,
+    "ms": 136.02909999999974,
+    "n": 1454
+   },
+   "astar": {
+    "arr": 38923.62822389864,
+    "ms": 132.3101000000006,
+    "n": 1151
+   },
+   "raptor": {
+    "arr": 38923.62822389864,
+    "ms": 122.39249999999993,
+    "n": 3020
+   },
+   "start": 36000
+  },
+  {
+   "q": 12,
+   "from": "영진전문대학교정문건너",
+   "to": "더블유병원",
+   "when": "2026-12-27T10:00",
+   "status": "ok",
+   "ms": 1258.5802000000003,
+   "labels": 60393,
+   "walk": {
+    "min": 76,
+    "walk": 333,
+    "longest": 270,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 67,
+    "walk": 709,
+    "longest": 609,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 86,
+    "walk": 1069,
+    "longest": 543,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 39976.589191275634,
+    "ms": 352.5173999999988,
+    "n": 2153
+   },
+   "astar": {
+    "arr": 39976.589191275634,
+    "ms": 337.5501000000004,
+    "n": 1811
+   },
+   "raptor": {
+    "arr": 39976.589191275634,
+    "ms": 191.6280000000006,
+    "n": 3921
+   },
+   "start": 36000
+  },
+  {
+   "q": 13,
+   "from": "성서119안전센터앞",
+   "to": "우리들제통마취통증의학과의원",
+   "when": "2026-12-25T13:00",
+   "status": "ok",
+   "ms": 1263.3158000000003,
+   "labels": 59429,
+   "walk": {
+    "min": 60,
+    "walk": 396,
+    "longest": 243,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 48,
+    "walk": 716,
+    "longest": 564,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 48,
+    "walk": 716,
+    "longest": 564,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 49675.33634070386,
+    "ms": 44.21819999999934,
+    "n": 624
+   },
+   "astar": {
+    "arr": 49675.33634070386,
+    "ms": 34.997699999999895,
+    "n": 516
+   },
+   "raptor": {
+    "arr": 49675.33634070386,
+    "ms": 113.44750000000022,
+    "n": 2197
+   },
+   "start": 46800
+  },
+  {
+   "q": 14,
+   "from": "펜타힐즈푸르지오2차 정문",
+   "to": "나사렛종합병원",
+   "when": "2026-12-23T07:10",
+   "status": "ok",
+   "ms": 2116.6284000000014,
+   "labels": 87581,
+   "walk": {
+    "min": 114,
+    "walk": 349,
+    "longest": 252,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 92,
+    "walk": 512,
+    "longest": 260,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 103,
+    "walk": 642,
+    "longest": 382,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 31269.55234010709,
+    "ms": 318.8711999999996,
+    "n": 2404
+   },
+   "astar": {
+    "arr": 31269.55234010709,
+    "ms": 397.8575000000001,
+    "n": 2168
+   },
+   "raptor": {
+    "arr": 31269.55234010709,
+    "ms": 235.96310000000085,
+    "n": 4775
+   },
+   "start": 25800
+  },
+  {
+   "q": 15,
+   "from": "칠곡그린빌6단지건너",
+   "to": "홍안과의원",
+   "when": "2026-12-23T09:30",
+   "status": "ok",
+   "ms": 1063.2651999999998,
+   "labels": 47417,
+   "walk": {
+    "min": 79,
+    "walk": 191,
+    "longest": 103,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 50,
+    "walk": 208,
+    "longest": 105,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 72,
+    "walk": 314,
+    "longest": 226,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 37189.91164815235,
+    "ms": 57.01770000000033,
+    "n": 548
+   },
+   "astar": {
+    "arr": 37189.91164815235,
+    "ms": 51.92690000000039,
+    "n": 490
+   },
+   "raptor": {
+    "arr": 37189.91164815235,
+    "ms": 102.15149999999994,
+    "n": 2404
+   },
+   "start": 34200
+  },
+  {
+   "q": 16,
+   "from": "칠곡한신아파트앞1",
+   "to": "대구파티마병원",
+   "when": "2026-12-23T14:00",
+   "status": "ok",
+   "ms": 1419.343499999999,
+   "labels": 71756,
+   "walk": {
+    "min": 83,
+    "walk": 695,
+    "longest": 340,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 60,
+    "walk": 1353,
+    "longest": 791,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 60,
+    "walk": 1353,
+    "longest": 791,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 53981.72378139371,
+    "ms": 95.86050000000068,
+    "n": 1100
+   },
+   "astar": {
+    "arr": 53981.72378139371,
+    "ms": 96.44200000000092,
+    "n": 938
+   },
+   "raptor": {
+    "arr": 53981.72378139371,
+    "ms": 85.79379999999946,
+    "n": 2191
+   },
+   "start": 50400
+  },
+  {
+   "q": 17,
+   "from": "대곡역(한라하우젠트앞)",
+   "to": "신세계연합의원",
+   "when": "2026-12-23T21:40",
+   "status": "ok",
+   "ms": 1261.8565999999992,
+   "labels": 88362,
+   "walk": {
+    "min": 100,
+    "walk": 467,
+    "longest": 329,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 71,
+    "walk": 560,
+    "longest": 226,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 81,
+    "walk": 747,
+    "longest": 609,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 82227.9095569329,
+    "ms": 289.22849999999926,
+    "n": 2445
+   },
+   "astar": {
+    "arr": 82227.9095569329,
+    "ms": 321.66619999999966,
+    "n": 2187
+   },
+   "raptor": {
+    "arr": 82227.9095569329,
+    "ms": 149.03880000000026,
+    "n": 4145
+   },
+   "start": 78000
+  },
+  {
+   "q": 18,
+   "from": "매호동서아파트앞",
+   "to": "계명대학교동산병원",
+   "when": "2026-12-26T10:00",
+   "status": "ok",
+   "ms": 2221.761599999998,
+   "labels": 77705,
+   "walk": {
+    "min": 105,
+    "walk": 589,
+    "longest": 440,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 76,
+    "walk": 1272,
+    "longest": 880,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 76,
+    "walk": 1272,
+    "longest": 880,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "slow": {
+    "min": 112,
+    "walk": 247,
+    "longest": 149,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "dijkstra": {
+    "arr": 40514.52636660132,
+    "ms": 225.99340000000302,
+    "n": 2060
+   },
+   "astar": {
+    "arr": 40514.52636660132,
+    "ms": 246.80369999999675,
+    "n": 1538
+   },
+   "raptor": {
+    "arr": 40514.52636660132,
+    "ms": 158.9478999999992,
+    "n": 3522
+   },
+   "start": 36000
+  },
+  {
+   "q": 19,
+   "from": "더샵달서센트럴아파트건너",
+   "to": "곽병원",
+   "when": "2026-12-27T10:00",
+   "status": "ok",
+   "ms": 1261.2672999999995,
+   "labels": 54192,
+   "walk": {
+    "min": 54,
+    "walk": 599,
+    "longest": 354,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 52,
+    "walk": 728,
+    "longest": 374,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 54,
+    "walk": 599,
+    "longest": 354,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 39100.24803224886,
+    "ms": 123.43579999999929,
+    "n": 1214
+   },
+   "astar": {
+    "arr": 39100.24803224886,
+    "ms": 130.95880000000034,
+    "n": 1003
+   },
+   "raptor": {
+    "arr": 39100.24803224886,
+    "ms": 126.66870000000199,
+    "n": 2681
+   },
+   "start": 36000
+  },
+  {
+   "q": 20,
+   "from": "계양주공아파트 앞",
+   "to": "대구굿모닝병원",
+   "when": "2026-12-25T13:00",
+   "status": "ok",
+   "ms": 1287.5139999999992,
+   "labels": 51046,
+   "walk": {
+    "min": 86,
+    "walk": 267,
+    "longest": 173,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 77,
+    "walk": 1124,
+    "longest": 708,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 87,
+    "walk": 755,
+    "longest": 582,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 51375.575569203465,
+    "ms": 92.70579999999973,
+    "n": 1005
+   },
+   "astar": {
+    "arr": 51375.575569203465,
+    "ms": 70.97590000000127,
+    "n": 782
+   },
+   "raptor": {
+    "arr": 51375.575569203465,
+    "ms": 82.62260000000242,
+    "n": 1855
+   },
+   "start": 46800
+  },
+  {
+   "q": 21,
+   "from": "성바울로성당건너",
+   "to": "행복드림연합소아청소년과의원",
+   "when": "2026-12-23T07:10",
+   "status": "walk_limit",
+   "ms": 1288.479000000003,
+   "labels": 0,
+   "walk": null,
+   "fast": null,
+   "few": null,
+   "slow": null,
+   "dijkstra": {
+    "arr": null,
+    "ms": 0.02170000000114669,
+    "n": 0
+   },
+   "astar": {
+    "arr": null,
+    "ms": 0.024099999998725252,
+    "n": 0
+   },
+   "raptor": {
+    "arr": null,
+    "ms": 0.037000000000261934,
+    "n": 0
+   },
+   "start": 25800
+  },
+  {
+   "q": 22,
+   "from": "방촌맨션앞",
+   "to": "더필종합병원",
+   "when": "2026-12-23T09:30",
+   "status": "ok",
+   "ms": 1486.1504999999997,
+   "labels": 72242,
+   "walk": {
+    "min": 75,
+    "walk": 294,
+    "longest": 130,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 65,
+    "walk": 1197,
+    "longest": 383,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 91,
+    "walk": 898,
+    "longest": 734,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 38062.094816123965,
+    "ms": 206.83970000000045,
+    "n": 1701
+   },
+   "astar": {
+    "arr": 38062.094816123965,
+    "ms": 185.34419999999955,
+    "n": 1431
+   },
+   "raptor": {
+    "arr": 38062.094816123965,
+    "ms": 182.4346000000005,
+    "n": 4062
+   },
+   "start": 34200
+  },
+  {
+   "q": 23,
+   "from": "그랜드호텔앞",
+   "to": "제니스마취통증의학과의원",
+   "when": "2026-12-23T14:00",
+   "status": "ok",
+   "ms": 1901.9362,
+   "labels": 89208,
+   "walk": {
+    "min": 61,
+    "walk": 448,
+    "longest": 317,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 61,
+    "walk": 492,
+    "longest": 361,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 69,
+    "walk": 1047,
+    "longest": 551,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 54015.49157149712,
+    "ms": 266.23519999999917,
+    "n": 1926
+   },
+   "astar": {
+    "arr": 54015.49157149712,
+    "ms": 285.72279999999955,
+    "n": 1608
+   },
+   "raptor": {
+    "arr": 54015.49157149712,
+    "ms": 157.83979999999792,
+    "n": 3347
+   },
+   "start": 50400
+  },
+  {
+   "q": 24,
+   "from": "사복동입구교차로건너",
+   "to": "나사렛종합병원",
+   "when": "2026-12-23T21:40",
+   "status": "ok",
+   "ms": 855.057499999999,
+   "labels": 53489,
+   "walk": {
+    "min": 119,
+    "walk": 932,
+    "longest": 681,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 94,
+    "walk": 1185,
+    "longest": 681,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 94,
+    "walk": 1185,
+    "longest": 681,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 83580.98385604381,
+    "ms": 276.71069999999963,
+    "n": 2128
+   },
+   "astar": {
+    "arr": 83580.98385604381,
+    "ms": 277.20220000000336,
+    "n": 1800
+   },
+   "raptor": {
+    "arr": 83580.98385604381,
+    "ms": 134.46289999999863,
+    "n": 4443
+   },
+   "start": 78000
+  },
+  {
+   "q": 25,
+   "from": "상인동화아이위시아파트건너",
+   "to": "김진성형외과의원",
+   "when": "2026-12-26T10:00",
+   "status": "ok",
+   "ms": 1257.3529000000017,
+   "labels": 74637,
+   "walk": {
+    "min": 83,
+    "walk": 391,
+    "longest": 258,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 59,
+    "walk": 1181,
+    "longest": 695,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 70,
+    "walk": 716,
+    "longest": 437,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 39488.72330061651,
+    "ms": 84.65850000000137,
+    "n": 1087
+   },
+   "astar": {
+    "arr": 39488.72330061651,
+    "ms": 71.40740000000005,
+    "n": 906
+   },
+   "raptor": {
+    "arr": 39488.72330061651,
+    "ms": 78.8572000000022,
+    "n": 2426
+   },
+   "start": 36000
+  },
+  {
+   "q": 26,
+   "from": "두류공원네거리2",
+   "to": "계명대학교동산병원",
+   "when": "2026-12-27T10:00",
+   "status": "ok",
+   "ms": 947.6775000000016,
+   "labels": 56145,
+   "walk": {
+    "min": 58,
+    "walk": 374,
+    "longest": 225,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 58,
+    "walk": 891,
+    "longest": 392,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 58,
+    "walk": 374,
+    "longest": 225,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 39434.52636660132,
+    "ms": 202.71190000000206,
+    "n": 1822
+   },
+   "astar": {
+    "arr": 39434.52636660132,
+    "ms": 184.88430000000153,
+    "n": 1385
+   },
+   "raptor": {
+    "arr": 39434.52636660132,
+    "ms": 181.10970000000088,
+    "n": 4223
+   },
+   "start": 36000
+  },
+  {
+   "q": 27,
+   "from": "대구행복기숙사앞",
+   "to": "칠곡바른정형외과의원",
+   "when": "2026-12-25T13:00",
+   "status": "ok",
+   "ms": 1286.8983999999982,
+   "labels": 83685,
+   "walk": {
+    "min": 63,
+    "walk": 398,
+    "longest": 348,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 52,
+    "walk": 589,
+    "longest": 540,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 61,
+    "walk": 554,
+    "longest": 504,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 49906.61165248181,
+    "ms": 142.38680000000022,
+    "n": 1673
+   },
+   "astar": {
+    "arr": 49906.61165248181,
+    "ms": 143.85979999999836,
+    "n": 1272
+   },
+   "raptor": {
+    "arr": 49906.61165248181,
+    "ms": 162.8895999999986,
+    "n": 3851
+   },
+   "start": 46800
+  },
+  {
+   "q": 28,
+   "from": "달서구새마을회앞",
+   "to": "구병원",
+   "when": "2026-12-23T07:10",
+   "status": "ok",
+   "ms": 691.476999999999,
+   "labels": 44254,
+   "walk": {
+    "min": 46,
+    "walk": 491,
+    "longest": 321,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 38,
+    "walk": 1234,
+    "longest": 715,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 45,
+    "walk": 1187,
+    "longest": 739,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 28062.082495815204,
+    "ms": 12.65060000000085,
+    "n": 327
+   },
+   "astar": {
+    "arr": 28062.082495815204,
+    "ms": 9.962599999998929,
+    "n": 272
+   },
+   "raptor": {
+    "arr": 28062.082495815204,
+    "ms": 52.80080000000089,
+    "n": 1620
+   },
+   "start": 25800
+  },
+  {
+   "q": 29,
+   "from": "본리1리",
+   "to": "나우샘유영상의학과의원",
+   "when": "2026-12-23T09:30",
+   "status": "ok",
+   "ms": 793.1568000000007,
+   "labels": 49210,
+   "walk": {
+    "min": 128,
+    "walk": 552,
+    "longest": 426,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 102,
+    "walk": 969,
+    "longest": 471,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 127,
+    "walk": 597,
+    "longest": 471,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 40280.64971236797,
+    "ms": 98.35230000000229,
+    "n": 1331
+   },
+   "astar": {
+    "arr": 40280.64971236797,
+    "ms": 95.11899999999878,
+    "n": 1081
+   },
+   "raptor": {
+    "arr": 40280.64971236797,
+    "ms": 150.8817999999992,
+    "n": 4021
+   },
+   "start": 34200
+  },
+  {
+   "q": 30,
+   "from": "신천역(4번출구)",
+   "to": "계명대학교동산병원",
+   "when": "2026-12-23T14:00",
+   "status": "ok",
+   "ms": 1791.3150999999998,
+   "labels": 77782,
+   "walk": {
+    "min": 74,
+    "walk": 276,
+    "longest": 149,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 63,
+    "walk": 796,
+    "longest": 392,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 74,
+    "walk": 276,
+    "longest": 149,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 54134.52636660132,
+    "ms": 336.3701000000001,
+    "n": 2536
+   },
+   "astar": {
+    "arr": 54134.52636660132,
+    "ms": 380.51360000000204,
+    "n": 1982
+   },
+   "raptor": {
+    "arr": 54134.52636660132,
+    "ms": 254.38880000000063,
+    "n": 4454
+   },
+   "start": 50400
+  },
+  {
+   "q": 31,
+   "from": "옥연지건너",
+   "to": "효성마디재활의학과의원",
+   "when": "2026-12-23T21:40",
+   "status": "walk_limit",
+   "ms": 22.605899999998655,
+   "labels": 0,
+   "walk": null,
+   "fast": null,
+   "few": null,
+   "slow": null,
+   "dijkstra": {
+    "arr": null,
+    "ms": 0.043900000000576256,
+    "n": 4
+   },
+   "astar": {
+    "arr": null,
+    "ms": 0.040000000000873115,
+    "n": 4
+   },
+   "raptor": {
+    "arr": null,
+    "ms": 0.06410000000323635,
+    "n": 4
+   },
+   "start": 78000
+  },
+  {
+   "q": 32,
+   "from": "대곡사계절타운건너",
+   "to": "대구파티마병원",
+   "when": "2026-12-26T10:00",
+   "status": "ok",
+   "ms": 1775.5699999999997,
+   "labels": 66126,
+   "walk": {
+    "min": 81,
+    "walk": 523,
+    "longest": 340,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 81,
+    "walk": 523,
+    "longest": 340,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 88,
+    "walk": 1043,
+    "longest": 565,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 40853.566935289884,
+    "ms": 279.3525000000009,
+    "n": 2255
+   },
+   "astar": {
+    "arr": 40853.566935289884,
+    "ms": 330.86269999999786,
+    "n": 2027
+   },
+   "raptor": {
+    "arr": 40853.566935289884,
+    "ms": 165.74919999999838,
+    "n": 3971
+   },
+   "start": 36000
+  },
+  {
+   "q": 33,
+   "from": "월성자이앞",
+   "to": "동성로아트너의원",
+   "when": "2026-12-27T10:00",
+   "status": "ok",
+   "ms": 1202.1193999999996,
+   "labels": 49132,
+   "walk": {
+    "min": 77,
+    "walk": 452,
+    "longest": 240,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 64,
+    "walk": 719,
+    "longest": 478,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 77,
+    "walk": 452,
+    "longest": 240,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 39808.23132246254,
+    "ms": 137.28049999999712,
+    "n": 1272
+   },
+   "astar": {
+    "arr": 39808.23132246254,
+    "ms": 140.59490000000005,
+    "n": 1111
+   },
+   "raptor": {
+    "arr": 39808.23132246254,
+    "ms": 128.93799999999828,
+    "n": 2772
+   },
+   "start": 36000
+  },
+  {
+   "q": 34,
+   "from": "이마트월배점앞",
+   "to": "계명대학교동산병원",
+   "when": "2026-12-25T13:00",
+   "status": "ok",
+   "ms": 812.4559000000008,
+   "labels": 45552,
+   "walk": {
+    "min": 69,
+    "walk": 352,
+    "longest": 203,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 57,
+    "walk": 418,
+    "longest": 269,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 68,
+    "walk": 1019,
+    "longest": 520,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 50202.73515824986,
+    "ms": 72.98430000000008,
+    "n": 1087
+   },
+   "astar": {
+    "arr": 50202.73515824986,
+    "ms": 46.68410000000222,
+    "n": 841
+   },
+   "raptor": {
+    "arr": 50202.73515824986,
+    "ms": 87.65920000000187,
+    "n": 3158
+   },
+   "start": 46800
+  },
+  {
+   "q": 35,
+   "from": "서부고등학교건너",
+   "to": "본즈정형외과의원",
+   "when": "2026-12-23T07:10",
+   "status": "ok",
+   "ms": 1327.256699999998,
+   "labels": 64345,
+   "walk": {
+    "min": 60,
+    "walk": 406,
+    "longest": 349,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 50,
+    "walk": 612,
+    "longest": 404,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 55,
+    "walk": 1045,
+    "longest": 936,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 28784.6526875534,
+    "ms": 122.234800000002,
+    "n": 1279
+   },
+   "astar": {
+    "arr": 28784.6526875534,
+    "ms": 126.20430000000124,
+    "n": 906
+   },
+   "raptor": {
+    "arr": 28784.6526875534,
+    "ms": 150.02709999999934,
+    "n": 2931
+   },
+   "start": 25800
+  },
+  {
+   "q": 36,
+   "from": "경산경찰서",
+   "to": "드림종합병원",
+   "when": "2026-12-23T09:30",
+   "status": "ok",
+   "ms": 1805.8731000000007,
+   "labels": 79055,
+   "walk": {
+    "min": 108,
+    "walk": 434,
+    "longest": 203,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 87,
+    "walk": 1382,
+    "longest": 577,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 114,
+    "walk": 699,
+    "longest": 383,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 39376.599414811884,
+    "ms": 256.8179999999993,
+    "n": 1759
+   },
+   "astar": {
+    "arr": 39376.599414811884,
+    "ms": 158.98890000000029,
+    "n": 1538
+   },
+   "raptor": {
+    "arr": 39376.599414811884,
+    "ms": 181.29639999999927,
+    "n": 5331
+   },
+   "start": 34200
+  },
+  {
+   "q": 37,
+   "from": "경북아파트건너(신천동)",
+   "to": "안대덕소아청소년과의원",
+   "when": "2026-12-23T14:00",
+   "status": "ok",
+   "ms": 1772.2415,
+   "labels": 75321,
+   "walk": {
+    "min": 51,
+    "walk": 555,
+    "longest": 345,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 51,
+    "walk": 555,
+    "longest": 345,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 52,
+    "walk": 604,
+    "longest": 393,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 53404.00315684633,
+    "ms": 180.71649999999863,
+    "n": 1369
+   },
+   "astar": {
+    "arr": 53404.00315684633,
+    "ms": 188.99179999999978,
+    "n": 1103
+   },
+   "raptor": {
+    "arr": 53404.00315684633,
+    "ms": 151.49950000000172,
+    "n": 2866
+   },
+   "start": 50400
+  },
+  {
+   "q": 38,
+   "from": "천내영남맨션",
+   "to": "더블유병원",
+   "when": "2026-12-23T21:40",
+   "status": "ok",
+   "ms": 702.1970000000001,
+   "labels": 39621,
+   "walk": {
+    "min": 68,
+    "walk": 510,
+    "longest": 270,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 57,
+    "walk": 626,
+    "longest": 386,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 57,
+    "walk": 626,
+    "longest": 386,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 81362.97312465106,
+    "ms": 111.63099999999758,
+    "n": 1099
+   },
+   "astar": {
+    "arr": 81362.97312465106,
+    "ms": 112.69980000000214,
+    "n": 937
+   },
+   "raptor": {
+    "arr": 81362.97312465106,
+    "ms": 132.02100000000064,
+    "n": 3964
+   },
+   "start": 78000
+  },
+  {
+   "q": 39,
+   "from": "효성타운앞",
+   "to": "성북우리들의원",
+   "when": "2026-12-26T10:00",
+   "status": "ok",
+   "ms": 1304.5504999999976,
+   "labels": 62834,
+   "walk": {
+    "min": 61,
+    "walk": 225,
+    "longest": 190,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 58,
+    "walk": 225,
+    "longest": 190,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 64,
+    "walk": 756,
+    "longest": 721,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 39461.635918274565,
+    "ms": 171.8231999999989,
+    "n": 1434
+   },
+   "astar": {
+    "arr": 39461.635918274565,
+    "ms": 149.61900000000242,
+    "n": 1198
+   },
+   "raptor": {
+    "arr": 39461.635918274565,
+    "ms": 122.03229999999894,
+    "n": 3147
+   },
+   "start": 36000
+  },
+  {
+   "q": 40,
+   "from": "도시철도수성구청역북편2",
+   "to": "대구굿모닝병원",
+   "when": "2026-12-27T10:00",
+   "status": "ok",
+   "ms": 1428.0211000000018,
+   "labels": 54444,
+   "walk": {
+    "min": 51,
+    "walk": 122,
+    "longest": 94,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 47,
+    "walk": 1020,
+    "longest": 708,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 49,
+    "walk": 400,
+    "longest": 373,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 38775.575569203465,
+    "ms": 75.75749999999971,
+    "n": 926
+   },
+   "astar": {
+    "arr": 38775.575569203465,
+    "ms": 74.09900000000198,
+    "n": 749
+   },
+   "raptor": {
+    "arr": 38775.575569203465,
+    "ms": 113.189699999999,
+    "n": 2198
+   },
+   "start": 36000
+  },
+  {
+   "q": 41,
+   "from": "청남타운건너",
+   "to": "엘르산부인과의원",
+   "when": "2026-12-25T13:00",
+   "status": "ok",
+   "ms": 130.57430000000022,
+   "labels": 6893,
+   "walk": {
+    "min": 15,
+    "walk": 208,
+    "longest": 158,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 13,
+    "walk": 623,
+    "longest": 623,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 13,
+    "walk": 623,
+    "longest": 623,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 47659.493949047945,
+    "ms": 0.555899999999383,
+    "n": 18
+   },
+   "astar": {
+    "arr": 47659.493949047945,
+    "ms": 0.5313000000023749,
+    "n": 18
+   },
+   "raptor": {
+    "arr": 47659.493949047945,
+    "ms": 41.46399999999994,
+    "n": 2133
+   },
+   "start": 46800
+  },
+  {
+   "q": 42,
+   "from": "한국타이어",
+   "to": "계명대학교대구동산병원",
+   "when": "2026-12-23T07:10",
+   "status": "ok",
+   "ms": 972.8510000000024,
+   "labels": 58081,
+   "walk": {
+    "min": 67,
+    "walk": 942,
+    "longest": 611,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 64,
+    "walk": 1124,
+    "longest": 611,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 76,
+    "walk": 1484,
+    "longest": 873,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 29605.12000085046,
+    "ms": 91.85929999999644,
+    "n": 1238
+   },
+   "astar": {
+    "arr": 29605.12000085046,
+    "ms": 86.54869999999937,
+    "n": 1072
+   },
+   "raptor": {
+    "arr": 29605.12000085046,
+    "ms": 108.17489999999816,
+    "n": 2466
+   },
+   "start": 25800
+  },
+  {
+   "q": 43,
+   "from": "대평교회앞",
+   "to": "더동안의원",
+   "when": "2026-12-23T09:30",
+   "status": "ok",
+   "ms": 177.41310000000158,
+   "labels": 12491,
+   "walk": {
+    "min": 153,
+    "walk": 805,
+    "longest": 462,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 128,
+    "walk": 887,
+    "longest": 462,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 128,
+    "walk": 887,
+    "longest": 462,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 41879.05084787732,
+    "ms": 18.130600000000413,
+    "n": 274
+   },
+   "astar": {
+    "arr": 41879.05084787732,
+    "ms": 13.165800000002491,
+    "n": 231
+   },
+   "raptor": {
+    "arr": 41879.05084787732,
+    "ms": 21.805100000001403,
+    "n": 443
+   },
+   "start": 34200
+  },
+  {
+   "q": 44,
+   "from": "태전역1",
+   "to": "칠곡경북대학교병원",
+   "when": "2026-12-23T14:00",
+   "status": "ok",
+   "ms": 808.9913000000015,
+   "labels": 34481,
+   "walk": {
+    "min": 67,
+    "walk": 537,
+    "longest": 274,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 43,
+    "walk": 633,
+    "longest": 350,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 47,
+    "walk": 546,
+    "longest": 284,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 52931.739395740704,
+    "ms": 45.727999999999156,
+    "n": 636
+   },
+   "astar": {
+    "arr": 52931.739395740704,
+    "ms": 40.17919999999867,
+    "n": 459
+   },
+   "raptor": {
+    "arr": 52931.739395740704,
+    "ms": 81.70750000000044,
+    "n": 1964
+   },
+   "start": 50400
+  },
+  {
+   "q": 45,
+   "from": "화원유원지(사문진주막촌)",
+   "to": "잘봄이비인후과의원",
+   "when": "2026-12-23T21:40",
+   "status": "ok",
+   "ms": 621.6684999999998,
+   "labels": 31401,
+   "walk": {
+    "min": 81,
+    "walk": 528,
+    "longest": 384,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 72,
+    "walk": 1109,
+    "longest": 603,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 89,
+    "walk": 818,
+    "longest": 434,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 82295.80853283133,
+    "ms": 95.32519999999931,
+    "n": 1004
+   },
+   "astar": {
+    "arr": 82295.80853283133,
+    "ms": 88.98510000000533,
+    "n": 858
+   },
+   "raptor": {
+    "arr": 82295.80853283133,
+    "ms": 82.02599999999802,
+    "n": 2404
+   },
+   "start": 78000
+  },
+  {
+   "q": 46,
+   "from": "송원맨션앞",
+   "to": "더블유병원",
+   "when": "2026-12-26T10:00",
+   "status": "ok",
+   "ms": 1601.5456000000013,
+   "labels": 61414,
+   "walk": {
+    "min": 94,
+    "walk": 540,
+    "longest": 270,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 66,
+    "walk": 1151,
+    "longest": 527,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 80,
+    "walk": 797,
+    "longest": 527,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 39934.28865934473,
+    "ms": 163.15680000000066,
+    "n": 1736
+   },
+   "astar": {
+    "arr": 39934.28865934473,
+    "ms": 180.77639999999883,
+    "n": 1454
+   },
+   "raptor": {
+    "arr": 39934.28865934473,
+    "ms": 158.21630000000005,
+    "n": 3467
+   },
+   "start": 36000
+  },
+  {
+   "q": 47,
+   "from": "폐수처리장 건너",
+   "to": "퀸스유외과의원",
+   "when": "2026-12-27T10:00",
+   "status": "ok",
+   "ms": 948.7049999999981,
+   "labels": 50532,
+   "walk": {
+    "min": 67,
+    "walk": 679,
+    "longest": 353,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 67,
+    "walk": 679,
+    "longest": 353,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 67,
+    "walk": 679,
+    "longest": 353,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 39969.306351470674,
+    "ms": 142.63590000000113,
+    "n": 1145
+   },
+   "astar": {
+    "arr": 39969.306351470674,
+    "ms": 162.8715000000011,
+    "n": 974
+   },
+   "raptor": {
+    "arr": 39969.306351470674,
+    "ms": 194.65999999999985,
+    "n": 3671
+   },
+   "start": 36000
+  },
+  {
+   "q": 48,
+   "from": "중소기업관앞",
+   "to": "강남종합병원",
+   "when": "2026-12-25T13:00",
+   "status": "ok",
+   "ms": 899.3448999999964,
+   "labels": 46464,
+   "walk": {
+    "min": 50,
+    "walk": 443,
+    "longest": 247,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 48,
+    "walk": 1087,
+    "longest": 639,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 66,
+    "walk": 429,
+    "longest": 247,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 49678.869884121734,
+    "ms": 80.46470000000409,
+    "n": 748
+   },
+   "astar": {
+    "arr": 49678.869884121734,
+    "ms": 73.20799999999872,
+    "n": 572
+   },
+   "raptor": {
+    "arr": 49678.869884121734,
+    "ms": 203.42599999999948,
+    "n": 5022
+   },
+   "start": 46800
+  },
+  {
+   "q": 49,
+   "from": "달서자동차검사소앞",
+   "to": "황금빛학문외과의원",
+   "when": "2026-12-23T07:10",
+   "status": "ok",
+   "ms": 1561.9810999999972,
+   "labels": 80071,
+   "walk": {
+    "min": 88,
+    "walk": 120,
+    "longest": 61,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 62,
+    "walk": 721,
+    "longest": 485,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": true
+   },
+   "few": {
+    "min": 83,
+    "walk": 275,
+    "longest": 216,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 29491.77989870001,
+    "ms": 202.54490000000078,
+    "n": 1653
+   },
+   "astar": {
+    "arr": 29491.77989870001,
+    "ms": 188.3080000000009,
+    "n": 1396
+   },
+   "raptor": {
+    "arr": 29491.77989870001,
+    "ms": 143.62479999999778,
+    "n": 3464
+   },
+   "start": 25800
+  },
+  {
+   "q": 50,
+   "from": "상인현대맨션앞",
+   "to": "나사렛종합병원",
+   "when": "2026-12-23T09:30",
+   "status": "ok",
+   "ms": 439.0115000000005,
+   "labels": 18519,
+   "walk": {
+    "min": 43,
+    "walk": 617,
+    "longest": 365,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 25,
+    "walk": 675,
+    "longest": 423,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 25,
+    "walk": 675,
+    "longest": 423,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 35673.1612302508,
+    "ms": 3.989800000003015,
+    "n": 77
+   },
+   "astar": {
+    "arr": 35673.1612302508,
+    "ms": 4.996799999997165,
+    "n": 62
+   },
+   "raptor": {
+    "arr": 35673.1612302508,
+    "ms": 61.11540000000241,
+    "n": 1662
+   },
+   "start": 34200
+  },
+  {
+   "q": 51,
+   "from": "대건고교-효성여고건너",
+   "to": "상인요양병원",
+   "when": "2026-12-23T14:00",
+   "status": "ok",
+   "ms": 536.505799999999,
+   "labels": 31861,
+   "walk": {
+    "min": 57,
+    "walk": 300,
+    "longest": 237,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 33,
+    "walk": 658,
+    "longest": 421,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 33,
+    "walk": 658,
+    "longest": 421,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 52362.677358175824,
+    "ms": 13.604800000000978,
+    "n": 259
+   },
+   "astar": {
+    "arr": 52362.677358175824,
+    "ms": 9.400099999998929,
+    "n": 218
+   },
+   "raptor": {
+    "arr": 52362.677358175824,
+    "ms": 58.917099999998754,
+    "n": 1474
+   },
+   "start": 50400
+  },
+  {
+   "q": 52,
+   "from": "2.28기념중앙공원건너2",
+   "to": "계명대학교대구동산병원",
+   "when": "2026-12-23T21:40",
+   "status": "ok",
+   "ms": 862.8762000000061,
+   "labels": 57116,
+   "walk": {
+    "min": 40,
+    "walk": 502,
+    "longest": 331,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 29,
+    "walk": 685,
+    "longest": 527,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 29,
+    "walk": 650,
+    "longest": 527,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 79696.82487954252,
+    "ms": 37.9406999999992,
+    "n": 622
+   },
+   "astar": {
+    "arr": 79696.82487954252,
+    "ms": 33.14890000000014,
+    "n": 485
+   },
+   "raptor": {
+    "arr": 79696.82487954252,
+    "ms": 92.73939999999857,
+    "n": 3010
+   },
+   "start": 78000
+  },
+  {
+   "q": 53,
+   "from": "수성대학교건너",
+   "to": "동호정형외과의원",
+   "when": "2026-12-26T10:00",
+   "status": "ok",
+   "ms": 794.7998000000007,
+   "labels": 48482,
+   "walk": {
+    "min": 51,
+    "walk": 431,
+    "longest": 215,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 38,
+    "walk": 464,
+    "longest": 274,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 38,
+    "walk": 464,
+    "longest": 274,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 38260.616378053746,
+    "ms": 31.762000000002445,
+    "n": 502
+   },
+   "astar": {
+    "arr": 38260.616378053746,
+    "ms": 32.45969999999943,
+    "n": 379
+   },
+   "raptor": {
+    "arr": 38260.616378053746,
+    "ms": 71.86489999999321,
+    "n": 1850
+   },
+   "start": 36000
+  },
+  {
+   "q": 54,
+   "from": "태성맨션건너",
+   "to": "더블유병원",
+   "when": "2026-12-27T10:00",
+   "status": "ok",
+   "ms": 1150.7843999999968,
+   "labels": 56791,
+   "walk": {
+    "min": 89,
+    "walk": 370,
+    "longest": 270,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 64,
+    "walk": 1241,
+    "longest": 633,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 84,
+    "walk": 570,
+    "longest": 498,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 39831.66662899209,
+    "ms": 165.55719999999565,
+    "n": 1581
+   },
+   "astar": {
+    "arr": 39831.66662899209,
+    "ms": 133.51660000000265,
+    "n": 1303
+   },
+   "raptor": {
+    "arr": 39831.66662899209,
+    "ms": 149.18190000000322,
+    "n": 4125
+   },
+   "start": 36000
+  },
+  {
+   "q": 55,
+   "from": "행정리",
+   "to": "미래병원",
+   "when": "2026-12-25T13:00",
+   "status": "ok",
+   "ms": 782.2960999999996,
+   "labels": 40169,
+   "walk": {
+    "min": 148,
+    "walk": 244,
+    "longest": 145,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 125,
+    "walk": 960,
+    "longest": 725,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 146,
+    "walk": 551,
+    "longest": 389,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 54299.87652031487,
+    "ms": 95.19689999999537,
+    "n": 1006
+   },
+   "astar": {
+    "arr": 54299.87652031487,
+    "ms": 89.47439999999915,
+    "n": 790
+   },
+   "raptor": {
+    "arr": 54299.87652031487,
+    "ms": 110.83950000000186,
+    "n": 2377
+   },
+   "start": 46800
+  },
+  {
+   "q": 56,
+   "from": "보성2차홍실타운앞",
+   "to": "나사렛종합병원",
+   "when": "2026-12-23T07:10",
+   "status": "ok",
+   "ms": 1607.691700000003,
+   "labels": 66840,
+   "walk": {
+    "min": 75,
+    "walk": 406,
+    "longest": 185,
+    "transfers": 3,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 59,
+    "walk": 778,
+    "longest": 526,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 68,
+    "walk": 910,
+    "longest": 528,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 29292.058446998974,
+    "ms": 245.2850000000035,
+    "n": 1968
+   },
+   "astar": {
+    "arr": 29292.058446998974,
+    "ms": 254.31529999999475,
+    "n": 1517
+   },
+   "raptor": {
+    "arr": 29292.058446998974,
+    "ms": 116.52500000000146,
+    "n": 3827
+   },
+   "start": 25800
+  },
+  {
+   "q": 57,
+   "from": "동대구역화성파크드림",
+   "to": "로엘성형외과의원",
+   "when": "2026-12-23T09:30",
+   "status": "ok",
+   "ms": 796.5698000000048,
+   "labels": 53851,
+   "walk": {
+    "min": 42,
+    "walk": 927,
+    "longest": 786,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 30,
+    "walk": 1062,
+    "longest": 891,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 30,
+    "walk": 1062,
+    "longest": 891,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 35977.16713127011,
+    "ms": 20.936799999995856,
+    "n": 461
+   },
+   "astar": {
+    "arr": 35977.16713127011,
+    "ms": 21.78360000000248,
+    "n": 373
+   },
+   "raptor": {
+    "arr": 35977.16713127011,
+    "ms": 69.07549999999901,
+    "n": 2387
+   },
+   "start": 34200
+  },
+  {
+   "q": 58,
+   "from": "경대교2",
+   "to": "대구굿모닝병원",
+   "when": "2026-12-23T14:00",
+   "status": "ok",
+   "ms": 1141.450499999999,
+   "labels": 61862,
+   "walk": {
+    "min": 54,
+    "walk": 448,
+    "longest": 353,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 46,
+    "walk": 594,
+    "longest": 353,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 72,
+    "walk": 825,
+    "longest": 731,
+    "transfers": 0,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 53122.82155069358,
+    "ms": 85.45479999999952,
+    "n": 934
+   },
+   "astar": {
+    "arr": 53122.82155069358,
+    "ms": 85.6672000000035,
+    "n": 741
+   },
+   "raptor": {
+    "arr": 53122.82155069358,
+    "ms": 127.6530999999959,
+    "n": 2801
+   },
+   "start": 50400
+  },
+  {
+   "q": 59,
+   "from": "방촌맨션앞",
+   "to": "최보금소아청소년과의원",
+   "when": "2026-12-23T21:40",
+   "status": "ok",
+   "ms": 908.5829000000012,
+   "labels": 50960,
+   "walk": {
+    "min": 75,
+    "walk": 421,
+    "longest": 335,
+    "transfers": 2,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "fast": {
+    "min": 58,
+    "walk": 495,
+    "longest": 335,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "few": {
+    "min": 58,
+    "walk": 495,
+    "longest": 335,
+    "transfers": 1,
+    "stepFree": true,
+    "stairs": 0,
+    "subway": false
+   },
+   "slow": null,
+   "dijkstra": {
+    "arr": 81438.64635233884,
+    "ms": 237.2088999999978,
+    "n": 1414
+   },
+   "astar": {
+    "arr": 81438.64635233884,
+    "ms": 197.73139999999694,
+    "n": 1168
+   },
+   "raptor": {
+    "arr": 81438.64635233884,
+    "ms": 143.17840000000433,
+    "n": 4411
+   },
+   "start": 78000
+  }
+ ]
+}

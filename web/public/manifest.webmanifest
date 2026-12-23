@@ -1,0 +1,2 @@
+{ "name": "병원동행", "short_name": "병원동행", "lang": "ko", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#F7F8F3", "theme_color": "#245E53",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }] }

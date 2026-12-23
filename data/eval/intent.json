@@ -1,0 +1,76 @@
+{
+ "train_sentences": 207,
+ "test_sentences": 79,
+ "split": "문형 분리(template holdout), 병원명 가림, 선택은 학습 세트 5겹 교차검증",
+ "results": {
+  "rules": {
+   "accuracy": 0.8481,
+   "macro_f1": 0.8722
+  },
+  "nb_1-2": {
+   "train_cv_macro_f1": 0.5601,
+   "accuracy": 0.9241,
+   "macro_f1": 0.9185
+  },
+  "logreg_1-2": {
+   "train_cv_macro_f1": 0.6425,
+   "accuracy": 0.9494,
+   "macro_f1": 0.9435
+  },
+  "svm_1-2": {
+   "train_cv_macro_f1": 0.6736,
+   "accuracy": 0.962,
+   "macro_f1": 0.9616
+  },
+  "nb_1-3": {
+   "train_cv_macro_f1": 0.5463,
+   "accuracy": 0.9367,
+   "macro_f1": 0.9291
+  },
+  "logreg_1-3": {
+   "train_cv_macro_f1": 0.6114,
+   "accuracy": 0.962,
+   "macro_f1": 0.9586
+  },
+  "svm_1-3": {
+   "train_cv_macro_f1": 0.6232,
+   "accuracy": 0.9747,
+   "macro_f1": 0.9766
+  },
+  "nb_1-4": {
+   "train_cv_macro_f1": 0.5061,
+   "accuracy": 0.9241,
+   "macro_f1": 0.9185
+  },
+  "logreg_1-4": {
+   "train_cv_macro_f1": 0.6061,
+   "accuracy": 0.962,
+   "macro_f1": 0.9522
+  },
+  "svm_1-4": {
+   "train_cv_macro_f1": 0.6065,
+   "accuracy": 0.9747,
+   "macro_f1": 0.9766
+  },
+  "hybrid(선택 모델+응급·진료과 규칙)": {
+   "accuracy": 0.9873,
+   "macro_f1": 0.985
+  }
+ },
+ "selected": "svm_1-2",
+ "final_accuracy_ci95": [
+  0.932,
+  0.998
+ ],
+ "safety": {
+  "emergency_recall": 1.0,
+  "false_call_rate": 0.0
+ },
+ "errors": [
+  {
+   "text": "^내가어디있는지모르겠다$",
+   "gold": "lost",
+   "pred": "help"
+  }
+ ]
+}

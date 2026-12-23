@@ -29,3 +29,8 @@ web/public/data/*.part
 ml/audio/
 ml/runs/
 *.egg-info/
+web/public/ort/
+.claude/
+web/test-results/
+web/playwright-report/
+ml/.venv-export/

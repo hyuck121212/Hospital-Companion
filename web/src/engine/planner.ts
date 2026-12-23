@@ -4,8 +4,12 @@ import { Heap, type Reach } from './walk';
 
 /** 자료 정밀도(정류소·입구 좌표 오차) 안쪽의 도보 차이는 같은 것으로 본다. */
 export const WALK_TIE_M = 30;
+/** 우월성 판정에서 같은 것으로 보는 도보 차이. 정류소 좌표 정밀도보다 작다. */
+const EPS_WALK_M = 10;
 const TRANSFER_WALK_M = 450;
 const MAX_ROUNDS = 4;
+/** m/s. 네트워크의 어떤 이동보다 빠른 직선 속도 → A*와 가지치기의 허용 가능한(admissible) 하한 */
+const VMAX = 25;
 
 interface Link { stop: number; meters: number; seconds: number; exit: number; info?: AccessInfo; exit2?: number; info2?: AccessInfo; inside?: boolean }
 interface Label { stop: number; arr: number; walk: number; rides: number; parent: Label | null; ride?: Ride; link?: Link }
@@ -72,14 +76,14 @@ export class Planner {
     const ctx = this.prepare(from, to, prefs, reachM);
     if (!ctx) return done({ status: 'none', message: '출발지나 병원 근처에서 걸을 수 있는 길 자료를 찾지 못했어요.' });
     const at = this.net.patterns(svc.key, prefs.busOnly);
-    const extra = Math.max(prefs.maxExtraMin, 60) * 60;
+    const extra = (prefs.maxExtraMin + 20) * 60;
     const finals: Label[] = [];
     let fastest = Infinity, count = 0;
     const bags = new Map<number, { arr: number; walk: number }[]>();
     const add = (s: number, arr: number, walk: number) => {
       const b = bags.get(s);
       if (!b) { bags.set(s, [{ arr, walk }]); return true; }
-      for (const x of b) if (x.arr <= arr && x.walk <= walk) return false;
+      for (const x of b) if (x.arr <= arr && x.walk <= walk + EPS_WALK_M) return false;
       let k = 0; for (const x of b) if (!(arr <= x.arr && walk <= x.walk)) b[k++] = x;
       b.length = k; b.push({ arr, walk }); return true;
     };
@@ -93,6 +97,8 @@ export class Planner {
     const bound = this.earliest(ctx, svc.seconds, at, prefs).arrive;
     fastest = Math.min(fastest, bound);
 
+    const lower = new Float64Array(this.net.size).fill(-1);
+    const remain = (s: number) => lower[s] >= 0 ? lower[s] : (lower[s] = Math.max(0, fastDist(this.net.lat[s], this.net.lon[s], to.lat, to.lon) - reachM) / VMAX);
     let frontier: Label[] = [];
     for (const l of ctx.access) if (add(l.stop, svc.seconds + l.seconds, l.meters)) frontier.push({ stop: l.stop, arr: svc.seconds + l.seconds, walk: l.meters, rides: 0, parent: null, link: l });
     for (let round = 1; round <= MAX_ROUNDS && frontier.length; round++) {
@@ -101,9 +107,9 @@ export class Planner {
       for (const l of frontier) {
         if (!alive(l)) continue;
         for (const r of this.net.rides(at, l.stop, l.arr)) {
-          if (r.arrive > fastest + extra) continue;
+          if (r.arrive + remain(r.to) > fastest + extra) continue;
           const bag = alight.get(r.to) ?? []; if (!bag.length) alight.set(r.to, bag);
-          if (bag.some(x => x.arr <= r.arrive && x.walk <= l.walk)) continue;
+          if (dominated(bag, r.arrive, l.walk)) continue;
           let k = 0; for (const x of bag) if (!(r.arrive <= x.arr && l.walk <= x.walk)) bag[k++] = x;
           bag.length = k;
           bag.push({ stop: r.to, arr: r.arrive, walk: l.walk, rides: round, parent: l, ride: r }); count++;
@@ -159,7 +165,6 @@ export class Planner {
   /** 시간 의존 다익스트라(heuristic=false) / A*(true): 가장 이른 도착. 본 탐색의 상한이자 비교 기준. */
   earliest(ctx: { access: Link[]; egress: Map<number, Link>; b?: { node: number } }, start: number, at: ReturnType<Network['patterns']>, prefs: Prefs, heuristic?: Place) {
     const { net } = this, best = new Float64Array(net.size).fill(Infinity), heap = new Heap(), closed = new Uint8Array(net.size);
-    const VMAX = 25; // m/s. 네트워크의 어떤 이동보다 빠른 직선 속도 → 허용 가능한(admissible) 하한
     const h = heuristic ? (s: number) => fastDist(net.lat[s], net.lon[s], heuristic.lat, heuristic.lon) / VMAX : () => 0;
     let arrive = Infinity, settled = 0;
     for (const l of ctx.access) { const a = start + l.seconds; if (a < best[l.stop]) { best[l.stop] = a; heap.push(a + h(l.stop), l.stop); } }
@@ -270,10 +275,16 @@ export class Planner {
       if (p.kind !== 'bus') continue;
       const j = p.stops.indexOf(r.to, i + 1);
       if (j < 0 || p.off[j] - p.off[i] > base + 300) continue;
+      const h = Math.max(p.headway[i], p.headway[j]), h0 = r.pattern.kind === 'bus' ? Math.max(r.pattern.headway[r.i], r.pattern.headway[r.j]) : 0;
+      if (h <= 0 || h > Math.max(1800, h0 * 1.5)) continue; // 드문 노선을 '함께 탈 수 있는 버스'로 안내하지 않는다
       if (busDeparture(p, i, j, ready)) add(p.route, p.direction, p.toward, Math.max(p.headway[i], p.headway[j]));
     }
     return [...out.values()].slice(0, 6);
   }
 }
 
+function dominated(bag: Label[], arr: number, walk: number) {
+  for (let i = 0; i < bag.length; i++) if (bag[i].arr <= arr && bag[i].walk <= walk + EPS_WALK_M) return true;
+  return false;
+}
 function fastDist(a: number, b: number, c: number, d: number) { const y = (a - c) * 110900, x = (b - d) * 90200; return Math.sqrt(x * x + y * y) * 0.99; }

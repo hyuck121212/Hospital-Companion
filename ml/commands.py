@@ -69,7 +69,12 @@ T = {
 BUSES = ["급행1", "급행2", "급행5", "급행7", "623", "724", "724-1", "527", "306", "349", "401", "425", "509", "518", "564", "609", "649", "650", "655", "706", "726", "730", "805", "814", "836", "937",
          "순환2", "순환3", "수성4", "북구2", "동구7", "칠곡3", "달서4", "성서2"]
 DEPTS = ["내과", "정형외과", "안과", "이비인후과", "치과", "한의원", "피부과", "신경과", "비뇨의학과", "재활의학과", "외과", "산부인과", "가정의학과", "정신건강의학과", "통증의학과"]
-JOSA = {"까지": "까지", "에": "에", "로": "로"}
+
+
+def ro(word):
+    """'병원으로' '의료원으로' '한마음내과로' — 받침이 있으면(ㄹ 제외) '으로'"""
+    c = (ord(word[-1]) - 0xAC00) % 28 if "가" <= word[-1] <= "힣" else 0
+    return "으로" if c not in (0, 8) else "로"
 
 
 def spoken(name):
@@ -88,12 +93,12 @@ def hospital_split(seed=7):
     small = [h for h in H if h["t"] in ("병원", "의원", "치과의원", "한의원", "요양병원", "한방병원", "치과병원", "보건소")
              and count[h["d"]] == 1 and re.fullmatch(r"[가-힣 ]{4,14}", h["d"])]
     rnd.shuffle(small)
-    out = {"train": [], "val": [], "test": []}
+    out = {"train": [], "val": [], "test": [], "extra": []}
     for h in big:
         names = list(dict.fromkeys([spoken(h["d"])] + h["l"]))
         for i, n in enumerate(names):
             out["test" if i % 3 == 1 else "train"].append((n, h["id"]))
-    for k, a, b in (("train", 0, 260), ("val", 260, 320), ("test", 320, 440)):
+    for k, a, b in (("train", 0, 260), ("val", 260, 320), ("test", 320, 440), ("extra", 440, None)):  # extra: 학습 화자로 읽힐 더 많은 이름
         out[k] += [(spoken(h["d"]), h["id"]) for h in small[a:b]]
     return out
 
@@ -109,7 +114,7 @@ def corpus(split, n_per_template, seed=11):
             for _ in range(n_per_template if fill else 1):
                 h, hid = rnd.choice(names)
                 b, d = rnd.choice(BUSES), rnd.choice(DEPTS)
-                s = t.replace("{h}", h).replace("{b}", b).replace("{d}", d)
+                s = t.replace("{h}로", h + ro(h)).replace("{h}", h).replace("{b}", b).replace("{d}", d)
                 out.append(dict(text=s, intent=intent, hospital=hid if "{h}" in t else None, hospital_text=h if "{h}" in t else None,
                                 bus=b if "{b}" in t else None, department=d if "{d}" in t else None))
     seen, uniq = set(), []
@@ -117,3 +122,18 @@ def corpus(split, n_per_template, seed=11):
         if r["text"] not in seen:
             seen.add(r["text"]); uniq.append(r)
     return uniq
+
+
+def extra_corpus(n, seed=29):
+    """학습 문형 × 평가·검증에 없는 병원 이름. 이름마다 한 문장씩이라 이름을 외우지 않고 소리대로 적게 한다."""
+    rnd = random.Random(seed)
+    H = hospital_split()
+    held = {x[0].replace(" ", "") for k in ("val", "test") for x in H[k]}
+    names = [x for x in H["extra"] if x[0].replace(" ", "") not in held]
+    temps = [(i, t) for i, (tr, _) in T.items() for t in tr if "{h}" in t]
+    out = []
+    for h, hid in names[:n]:
+        i, t = rnd.choice(temps); b, d = rnd.choice(BUSES), rnd.choice(DEPTS)
+        out.append(dict(text=t.replace("{h}로", h + ro(h)).replace("{h}", h).replace("{b}", b).replace("{d}", d), intent=i, hospital=hid, hospital_text=h,
+                        bus=b if "{b}" in t else None, department=d if "{d}" in t else None))
+    return out

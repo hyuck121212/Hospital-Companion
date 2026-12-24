@@ -1,8 +1,8 @@
 """whisper-base를 병원 이동 명령과 실제 한국어 음성으로 미세조정한다(CPU).
 
 학습: 합성 명령(화자 F1-3 M1-3) + Common Voice ko train + Zeroth-Korean train 일부. 모두 재배포가 허용된 자료다.
-선택: 합성 검증(화자 F4 M4)과 실제 음성 검증(Common Voice train에서 화자 단위로 뗀 몫)의 평균 CER.
-평가 세트(test)는 이 파일에서 읽지 않는다.
+선택: 합성 검증(화자 F4 M4)과 실제 음성 검증(Common Voice 1명 + Zeroth 5명, 학습과 화자·문장이 겹치지 않음)의 평균 CER.
+평가 세트(test)의 음성은 읽지 않는다. 평가 문장을 학습에서 빼기 위해 글자만 읽는다.
 사용: python -m ml.train_asr --name base-full --freeze none --epochs 5
 """
 import argparse
@@ -15,13 +15,14 @@ import random
 import sys
 import tarfile
 import time
+from collections import Counter
 
 import numpy as np
 import torch
 from scipy import signal
 from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
-from .eval_asr import SP, cer, decode_audio
+from .eval_asr import SP, cer, decode_audio, norm
 from .tts import elder, mix
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -33,35 +34,39 @@ def synthetic(split):
     return [dict(text=r["text"], audio=decode_audio(str(d / r["file"])), real=False) for r in rows]
 
 
-def common_voice(val_speakers=0.12):
+def common_voice():
+    """Common Voice ko train은 화자가 3명뿐이다. 가장 적게 말한 한 명을 통째로 검증에 쓴다."""
     rows = list(csv.DictReader(open(SP / "cv_ko_train.tsv", encoding="utf-8", newline=""), delimiter="\t", quoting=csv.QUOTE_NONE))
-    who = sorted({r["client_id"] for r in rows}); random.Random(5).shuffle(who)
-    held, n = set(), 0
-    for w in who:  # 화자 단위로 떼어 낸다
-        if n >= len(rows) * val_speakers:
-            break
-        k = sum(r["client_id"] == w for r in rows)
-        if k <= len(rows) * 0.1:
-            held.add(w); n += k
-    pick = {r["path"]: r for r in rows}
+    held = Counter(r["client_id"] for r in rows).most_common()[-1][0]
+    test = {norm(r["sentence"]) for r in csv.DictReader(open(SP / "cv_ko_test.tsv", encoding="utf-8", newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)}
+    pick = {r["path"]: r for r in rows if norm(r["sentence"]) not in test}
     tr, va = [], []
     with tarfile.open(SP / "cv_ko_train.tar") as t:
         for m in t:
             r = pick.get(pathlib.PurePosixPath(m.name).name)
             if r:
-                (va if r["client_id"] in held else tr).append(dict(text=r["sentence"], audio=decode_audio(io.BytesIO(t.extractfile(m).read())), real=True))
+                (va if r["client_id"] == held else tr).append(dict(text=r["sentence"], speaker="cv-" + r["client_id"][:8], audio=decode_audio(io.BytesIO(t.extractfile(m).read())), real=True))
     return tr, va
 
 
-def zeroth(n):
+def zeroth(n, val_speakers=5, val_each=12):
+    """Zeroth 배포본은 학습·평가에 같은 문장이 많다. 평가에 나오는 문장은 학습·검증에서 모두 빼고, 검증 화자의 문장도 학습에서 뺀다."""
     import pyarrow.parquet as pq
+    test = {norm(t) for t in pq.read_table(SP / "zeroth_test.parquet", columns=["text"])["text"].to_pylist()}
     p = pq.ParquetFile(SP / "zeroth_train0.parquet")
-    idx = set(random.Random(5).sample(range(p.metadata.num_rows), min(n, p.metadata.num_rows)))
-    out, i = [], 0
-    for b in p.iter_batches(batch_size=64, columns=["audio", "text"]):
-        for a, t in zip(b["audio"].to_pylist(), b["text"].to_pylist()):
-            if i in idx:
-                out.append(dict(text=t, audio=decode_audio(io.BytesIO(a["bytes"])), real=True))
+    meta = p.read(columns=["speaker_id", "text"]).to_pylist()
+    held = [w for w, _ in sorted(Counter(r["speaker_id"] for r in meta).items(), key=lambda x: (x[1], x[0]))[:val_speakers]]
+    rnd = random.Random(5); va = set()
+    for w in held:
+        c = [i for i, r in enumerate(meta) if r["speaker_id"] == w and norm(r["text"]) not in test]
+        va |= set(rnd.sample(c, min(val_each, len(c))))
+    used = test | {norm(meta[i]["text"]) for i in va}
+    c = [i for i, r in enumerate(meta) if r["speaker_id"] not in held and norm(r["text"]) not in used]
+    tr = set(rnd.sample(c, min(n, len(c)))); out, i = ([], []), 0
+    for b in p.iter_batches(batch_size=64, columns=["audio"]):
+        for a in b["audio"].to_pylist():
+            if i in tr or i in va:
+                out[i in va].append(dict(text=meta[i]["text"], speaker=f"zeroth-{meta[i]['speaker_id']}", audio=decode_audio(io.BytesIO(a["bytes"])), real=True))
             i += 1
     return out
 
@@ -87,15 +92,16 @@ def spec_augment(x, rnd):
 
 @torch.no_grad()
 def validate(model, proc, rows, bs=8):
-    model.eval(); e = n = 0
+    """(글자 오류율, 문장마다 정답 길이까지만 센 오류율, 전사). 한 문장이 같은 말을 되풀이하면 앞의 값만으로는 모델 전체가 나빠진 것처럼 보인다."""
+    model.eval(); e = n = capped = 0; hyps = []
     for i in range(0, len(rows), bs):
         b = rows[i:i + bs]
         f = proc.feature_extractor([r["audio"] for r in b], sampling_rate=16000, return_tensors="pt").input_features
-        ids = model.generate(f, language="ko", task="transcribe", max_new_tokens=80, do_sample=False, num_beams=1)
+        ids = model.generate(f, language="ko", task="transcribe", max_new_tokens=60, do_sample=False, num_beams=1)
         for r, h in zip(b, proc.batch_decode(ids, skip_special_tokens=True)):
-            a, c = cer(r["text"], h); e += a; n += c
+            a, c = cer(r["text"], h); e += a; n += c; capped += min(a, c); hyps.append((r["text"], h.strip()))
     model.train()
-    return e / n
+    return e / n, capped / n, hyps
 
 
 def main():
@@ -103,7 +109,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--name", required=True); p.add_argument("--init", default="whisper-base"); p.add_argument("--freeze", choices=["none", "encoder"], default="none")
     p.add_argument("--epochs", type=float, default=5); p.add_argument("--lr", type=float, default=3e-5); p.add_argument("--batch", type=int, default=8); p.add_argument("--zeroth", type=int, default=1500)
-    p.add_argument("--threads", type=int, default=8); p.add_argument("--evals", type=int, default=10); p.add_argument("--probe", type=int, default=0, help="이만큼만 돌려 속도를 잰다")
+    p.add_argument("--threads", type=int, default=8); p.add_argument("--evals", type=int, default=10); p.add_argument("--extra", action="store_true", help="이름을 넓힌 합성 명령도 학습에 쓴다"); p.add_argument("--probe", type=int, default=0, help="이만큼만 돌려 속도를 잰다")
     a = p.parse_args()
     torch.set_num_threads(a.threads); torch.manual_seed(0); rnd = random.Random(0)
     out = ROOT / f"ml/runs/{a.name}"; out.mkdir(parents=True, exist_ok=True)
@@ -114,9 +120,13 @@ def main():
     if a.freeze == "encoder":
         for q in model.model.encoder.parameters():
             q.requires_grad_(False)
-    cv, cv_val = common_voice(); syn, syn_val = synthetic("train"), synthetic("val"); real = cv + (zeroth(a.zeroth) if a.zeroth else [])
+    cv, cv_val = common_voice(); z, z_val = zeroth(a.zeroth); syn, syn_val = synthetic("train") + (synthetic("extra") if a.extra else []), synthetic("val"); real, real_val = cv + z, cv_val + z_val
     rows = syn + real
-    print(f"학습 합성 {len(syn)} 실제 {len(real)} / 검증 합성 {len(syn_val)} 실제 {len(cv_val)}", flush=True)
+    seen, who = {norm(r["text"]) for r in rows}, {r["speaker"] for r in real}
+    n_val = len(syn_val); syn_val = [r for r in syn_val if norm(r["text"]) not in seen]  # 학습에 있는 문장으로는 고르지 않는다
+    assert syn_val and cv_val and z_val and not who & {r["speaker"] for r in real_val} and not [r for r in real_val if norm(r["text"]) in seen], "검증 세트가 비었거나 학습과 겹친다"
+    print(f"학습 실제: Common Voice {len(cv)} Zeroth {len(z)}(화자 {len(who)}명) / 검증 실제: Common Voice {len(cv_val)} Zeroth {len(z_val)} / 합성 검증에서 학습과 같은 문장 {n_val - len(syn_val)}개 제외", flush=True)
+    print(f"학습 합성 {len(syn)} 실제 {len(real)} / 검증 합성 {len(syn_val)} 실제 {len(real_val)}", flush=True)
     decay = [q for n, q in model.named_parameters() if q.requires_grad and q.ndim > 1]; flat = [q for n, q in model.named_parameters() if q.requires_grad and q.ndim < 2]
     opt = torch.optim.AdamW([dict(params=decay, weight_decay=0.01), dict(params=flat, weight_decay=0.0)], lr=a.lr, betas=(0.9, 0.98))
     per = len(rows) // a.batch; total = int(per * a.epochs); warm = max(20, total // 15)
@@ -129,9 +139,10 @@ def main():
 
     def check():
         nonlocal best
-        s, r = validate(model, proc, syn_val), validate(model, proc, cv_val); score = (s + r) / 2
-        log.append(dict(step=step, val_synthetic_cer=round(s, 4), val_real_cer=round(r, 4), score=round(score, 4)))
+        (s, sc, sh), (r, rc, rh) = validate(model, proc, syn_val), validate(model, proc, real_val); score = (sc + rc) / 2
+        log.append(dict(step=step, val_synthetic_cer=round(s, 4), val_real_cer=round(r, 4), val_synthetic_capped=round(sc, 4), val_real_capped=round(rc, 4), score=round(score, 4)))
         print(json.dumps(log[-1], ensure_ascii=False), flush=True)
+        (out / f"val_{step:05d}.json").write_text(json.dumps(sh + rh, ensure_ascii=False, indent=0), encoding="utf-8")
         if score < best:
             best = score; model.save_pretrained(out / "best"); proc.save_pretrained(out / "best")
         (out / "log.json").write_text(json.dumps(dict(args=vars(a), total_steps=total, log=log), ensure_ascii=False, indent=1), encoding="utf-8")

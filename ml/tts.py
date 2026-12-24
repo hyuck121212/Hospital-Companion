@@ -2,7 +2,7 @@
 
 학습 화자 F1 F2 F3 M1 M2 M3 / 검증 F4 M4 / 평가 F5 M5. '고령 모사'는 느린 속도·음높이 변화·떨림·쉼을
 신호처리로 더한 것으로, 실제 고령 화자 음성이 아니다.
-사용: python -m ml.tts train|val|test [조각 조각수]
+사용: python -m ml.tts train|extra|val|test [조각 조각수]
 """
 import json
 import pathlib
@@ -16,11 +16,11 @@ import onnxruntime as ort
 import soundfile as sf
 from scipy import signal
 
-from .commands import corpus
+from .commands import corpus, extra_corpus
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 M = ROOT / "data/cache/models/supertonic2"
-VOICES = {"train": ["F1", "F2", "F3", "M1", "M2", "M3"], "val": ["F4", "M4"], "test": ["F5", "M5"]}
+VOICES = {"train": ["F1", "F2", "F3", "M1", "M2", "M3"], "extra": ["F1", "F2", "F3", "M1", "M2", "M3"], "val": ["F4", "M4"], "test": ["F5", "M5"]}
 SINO = "영 일 이 삼 사 오 육 칠 팔 구".split()
 
 
@@ -102,13 +102,17 @@ def mix(w, snr, rnd):
 
 def main(split, part=0, parts=1):
     tts = TTS()
-    items = corpus(split, dict(train=24, val=4, test=18)[split])
+    items = extra_corpus(1500) if split == "extra" else corpus(split, dict(train=24, val=4, test=18)[split])
     out = ROOT / f"ml/audio/{split}"
     out.mkdir(parents=True, exist_ok=True)
+    have = {x["file"]: x for f in out.glob("part*.json") for x in json.loads(f.read_text(encoding="utf-8"))}
     rows = []
     for i, r in enumerate(items):
         if i % parts != part:
             continue
+        old = have.get(f"{i:05d}.wav")
+        if old and old["text"] == r["text"] and (out / old["file"]).exists():  # 문장이 바뀐 것만 다시 만든다
+            rows.append(old); continue
         rnd = random.Random(i * 7919 + 3)
         voice = VOICES[split][i % len(VOICES[split])]
         cond = ("clean", "elder_sim", "noisy", "elder_sim_noisy")[(i // len(VOICES[split])) % 4]

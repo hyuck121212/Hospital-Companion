@@ -1,5 +1,5 @@
 import model from './intent-model.json';
-import { squash } from './hangul';
+import { fuzzyFind, jamo, squash } from './hangul';
 import { HospitalMatcher, isConfident, type Match } from './hospitals';
 
 export type Intent = 'go_hospital' | 'call_hospital' | 'book_hospital' | 'hospital_hours' | 'find_department' | 'go_home' | 'bus_when' | 'where_alight' | 'repeat' | 'slower' | 'stop_speech' | 'boarded' | 'arrived' | 'lost' | 'emergency' | 'help' | 'favorites' | 'yes' | 'no' | 'unknown';
@@ -24,6 +24,10 @@ export const DEPARTMENTS = ['정신건강의학과', '재활의학과', '가정�
 /** 1등과 2등 의도의 점수 차가 이보다 작으면 되묻는다 */
 const MIN_MARGIN = 0.3;
 const EMERGENCY = /119|일일구|구급차|살려|응급실|쓰러|숨이|숨쉬|숨을|못일어나|꼼짝을못/;
+/** 음성인식이 '구급차'를 '고급차'로 적어도 알아듣는다. 문턱은 병원 이름 4,236개와 학습 문장에서 가장 가까운 거리보다 작게 잡았다(scripts/em-scan.ts).
+ *  '살려'는 '알려 줘'와, '일일구'는 병원 이름과 너무 가까워 소리로는 보지 않는다. 틀려도 119 화면이 열릴 뿐 전화는 걸리지 않는다. */
+const EMERGENCY_SOUNDS = ([['구급차', 0.25], ['숨쉬기', 0.28], ['숨이막', 0.25], ['숨을못', 0.25], ['쓰러졌', 0.3], ['못일어나', 0.25], ['꼼짝을못', 0.35], ['응급실', 0.22]] as const).map(([w, t]) => [jamo(w), t] as const);
+export const isEmergency = (flat: string) => EMERGENCY.test(flat) || (h => EMERGENCY_SOUNDS.some(([w, t]) => fuzzyFind(w, h).dist <= t))(jamo(flat));
 
 const D: Record<string, number> = { 영: 0, 공: 0, 일: 1, 이: 2, 삼: 3, 사: 4, 오: 5, 육: 6, 륙: 6, 칠: 7, 팔: 8, 구: 9 };
 /** '육백이십삼번' → '623번' */
@@ -46,7 +50,7 @@ export function understand(raw: string, matcher: HospitalMatcher, routes?: Set<s
   const text = raw.trim(), flat = squash(text);
   const base = { text, hospitals: [] as Match[], sure: false, department: null as string | null, bus: null as string | null };
   if (!flat) return { ...base, intent: 'unknown', confidence: 0 };
-  if (EMERGENCY.test(flat)) return { ...base, intent: 'emergency', confidence: 1 };
+  if (isEmergency(flat)) return { ...base, intent: 'emergency', confidence: 1 };
   const hospitals = matcher.search(text), department = DEPARTMENTS.find(d => flat.includes(d)) ?? null;
   const top = hospitals[0];
   const plain = classify(flat);

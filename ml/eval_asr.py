@@ -45,6 +45,14 @@ def decode_audio(src):
     return np.concatenate(parts).astype(np.float32) / 32768
 
 
+def hear(model, audio, prompt=None, limit=128):
+    """한 번 받아쓴다. faster-whisper는 30초에 모자란 특징을 0으로 채우는데, 원래 Whisper와 브라우저 라이브러리는 '소리'를 무음으로 채운다.
+    그대로 두면 짧은 말에서 원모델의 오류가 크게 부풀려지므로 소리를 먼저 30초로 채워 앱과 같은 조건으로 잰다."""
+    seg, _ = model.transcribe(np.pad(audio, (0, max(0, 480000 - len(audio)))), language="ko", beam_size=1, without_timestamps=True, condition_on_previous_text=False,
+                              temperature=0.0, max_new_tokens=limit, initial_prompt=prompt)
+    return "".join(s.text for s in seg).strip()
+
+
 def load(n_domain, n_cv, n_fleurs, n_zeroth=0, n_heami=0, split="test"):
     out = []
     rows = sorted((r for f in (ROOT / f"ml/audio/{split}").glob("part*.json") for r in json.loads(f.read_text(encoding="utf-8"))), key=lambda r: r["file"])
@@ -97,8 +105,7 @@ def main():
         rows = []
         for x in data:
             t = time.perf_counter()
-            seg, _ = m.transcribe(x["audio"], language="ko", beam_size=1, without_timestamps=True, condition_on_previous_text=False, temperature=0.0, max_new_tokens=128, initial_prompt=PROMPT if opt == "prompt" else None)
-            hyp = "".join(s.text for s in seg).strip()
+            hyp = hear(m, x["audio"], PROMPT if opt == "prompt" else None)
             rows.append(dict({k: v for k, v in x.items() if k != "audio"}, hyp=hyp, s=round(time.perf_counter() - t, 3), errs=cer(x["ref"], hyp)))
         summary = {}
         for s in sorted({r["set"] for r in rows}) + sorted({r["condition"] for r in rows if "condition" in r}):

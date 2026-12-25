@@ -23,6 +23,32 @@ def ct2(name):
     print("ct2", out)
 
 
+def share_embedding(path):
+    """whisper는 입력 임베딩과 출력층이 같은 가중치인데 양자화하면 두 벌(26.5MB씩)이 된다. 출력층 것만 남기고 임베딩은 거기서 뽑아 쓴다."""
+    import onnx as ox
+    from onnx import helper
+    m = ox.load(str(path)); g = m.graph
+    size = {t.name: list(t.dims) for t in g.initializer}
+    emb = "model.decoder.embed_tokens.weight_merged_0"
+    v, d = size[emb + "_quantized"]
+    out = next(n for n, s in size.items() if s == [d, v]); base = out.removesuffix("_quantized")
+    for a in g.node[-1].attribute if g.node[-1].op_type == "If" else [a for n in g.node if n.op_type == "If" for a in n.attribute]:
+        nodes = []
+        for n in a.g.node:
+            if n.op_type == "Gather" and n.input[0] == emb + "_quantized":
+                y = n.output[0]
+                nodes += [helper.make_node("Gather", [out, n.input[1]], [y + "_t"], name=n.name + "_shared", axis=1), helper.make_node("Transpose", [y + "_t"], [y], name=n.name + "_shared_t", perm=[1, 2, 0])]
+                continue
+            if n.op_type == "DequantizeLinear" and n.input[1] == emb + "_scale":
+                n.input[1], n.input[2] = base + "_scale", base + "_zero_point"
+            nodes.append(n)
+        del a.g.node[:]; a.g.node.extend(nodes)
+    keep = [t for t in g.initializer if not t.name.startswith(emb)]
+    del g.initializer[:]; g.initializer.extend(keep)
+    ox.checker.check_model(m); ox.save(m, str(path))
+    print("임베딩 공유 뒤", round(path.stat().st_size / 1e6, 1), "MB")
+
+
 def onnx(name):
     from onnxruntime.quantization import QuantType, quantize_dynamic
     src, tmp = ROOT / f"ml/runs/{name}/best", ROOT / f"ml/runs/{name}/onnx"
@@ -33,9 +59,12 @@ def onnx(name):
         quantize_dynamic(str(tmp / f"{f}.onnx"), str(WEB / f"onnx/{f}_quantized.onnx"), weight_type=QuantType.QInt8 if f == "decoder_model_merged" else QuantType.QUInt8,
                          op_types_to_quantize=["MatMul", "Gather"] if f != "encoder_model" else ["MatMul"], extra_options=dict(EnableSubgraph=True, MatMulConstBOnly=True))
         print(f, round((WEB / f"onnx/{f}_quantized.onnx").stat().st_size / 1e6, 1), "MB")
-    for f in ("config.json", "generation_config.json", "preprocessor_config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "vocab.json", "merges.txt", "normalizer.json", "added_tokens.json"):
-        if (tmp / f).exists():
-            shutil.copy(tmp / f, WEB / f)
+    share_embedding(WEB / "onnx/decoder_model_merged_quantized.onnx")
+    for f in ("config.json", "generation_config.json", "preprocessor_config.json"):
+        shutil.copy(tmp / f, WEB / f)
+    for f in ("tokenizer.json", "tokenizer_config.json"):  # 낱말 목록은 원본과 같다
+        shutil.copy(ROOT / f"data/cache/models/src/whisper-base/{f}", WEB / f)
+    shutil.rmtree(tmp)  # 중간 파일 1GB
     (WEB / "origin.json").write_text(json.dumps(dict(run=name, base="openai/whisper-base"), ensure_ascii=False), encoding="utf-8")
 
 

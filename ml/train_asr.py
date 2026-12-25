@@ -109,21 +109,23 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--name", required=True); p.add_argument("--init", default="whisper-base"); p.add_argument("--freeze", choices=["none", "encoder"], default="none")
     p.add_argument("--epochs", type=float, default=5); p.add_argument("--lr", type=float, default=3e-5); p.add_argument("--batch", type=int, default=8); p.add_argument("--zeroth", type=int, default=1500)
-    p.add_argument("--threads", type=int, default=8); p.add_argument("--evals", type=int, default=10); p.add_argument("--extra", action="store_true", help="이름을 넓힌 합성 명령도 학습에 쓴다"); p.add_argument("--probe", type=int, default=0, help="이만큼만 돌려 속도를 잰다")
+    p.add_argument("--threads", type=int, default=8); p.add_argument("--evals", type=int, default=10); p.add_argument("--extra", action="store_true", help="이름을 넓힌 합성 명령도 학습에 쓴다"); p.add_argument("--daily", action="store_true", help="병원 이름 없는 짧은 말(ml.daily)을 더한다"); p.add_argument("--probe", type=int, default=0, help="이만큼만 돌려 속도를 잰다")
     a = p.parse_args()
     torch.set_num_threads(a.threads); torch.manual_seed(0); rnd = random.Random(0)
     out = ROOT / f"ml/runs/{a.name}"; out.mkdir(parents=True, exist_ok=True)
     src = ROOT / f"data/cache/models/src/{a.init}"
+    src = src if src.exists() else ROOT / f"ml/runs/{a.init}/best"  # 먼저 학습한 가중치에서 이어 갈 수 있다
     proc = WhisperProcessor.from_pretrained(src); proc.tokenizer.set_prefix_tokens(language="korean", task="transcribe", predict_timestamps=False)
     model = WhisperForConditionalGeneration.from_pretrained(src, dtype=torch.float32)
     model.config.use_cache = False; model.config.apply_spec_augment = False
     if a.freeze == "encoder":
         for q in model.model.encoder.parameters():
             q.requires_grad_(False)
-    cv, cv_val = common_voice(); z, z_val = zeroth(a.zeroth); syn, syn_val = synthetic("train") + (synthetic("extra") if a.extra else []), synthetic("val"); real, real_val = cv + z, cv_val + z_val
+    cv, cv_val = common_voice(); z, z_val = zeroth(a.zeroth); syn, syn_val = synthetic("train") + (synthetic("extra") if a.extra else []) + (synthetic("daily") if a.daily else []), synthetic("val"); real, real_val = cv + z, cv_val + z_val
+    dev = [dict(text=r["text"], audio=decode_audio(str(ROOT / "ml/audio/dev" / r["file"]))) for r in json.loads((ROOT / "ml/audio/dev/index.json").read_text(encoding="utf-8"))]
     rows = syn + real
     seen, who = {norm(r["text"]) for r in rows}, {r["speaker"] for r in real}
-    n_val = len(syn_val); syn_val = [r for r in syn_val if norm(r["text"]) not in seen]  # 학습에 있는 문장으로는 고르지 않는다
+    dev = [r for r in dev if norm(r["text"]) not in seen]; n_val = len(syn_val); syn_val = [r for r in syn_val if norm(r["text"]) not in seen]  # 학습에 있는 문장으로는 고르지 않는다
     assert syn_val and cv_val and z_val and not who & {r["speaker"] for r in real_val} and not [r for r in real_val if norm(r["text"]) in seen], "검증 세트가 비었거나 학습과 겹친다"
     print(f"학습 실제: Common Voice {len(cv)} Zeroth {len(z)}(화자 {len(who)}명) / 검증 실제: Common Voice {len(cv_val)} Zeroth {len(z_val)} / 합성 검증에서 학습과 같은 문장 {n_val - len(syn_val)}개 제외", flush=True)
     print(f"학습 합성 {len(syn)} 실제 {len(real)} / 검증 합성 {len(syn_val)} 실제 {len(real_val)}", flush=True)
@@ -139,10 +141,10 @@ def main():
 
     def check():
         nonlocal best
-        (s, sc, sh), (r, rc, rh) = validate(model, proc, syn_val), validate(model, proc, real_val); score = (sc + rc) / 2
-        log.append(dict(step=step, val_synthetic_cer=round(s, 4), val_real_cer=round(r, 4), val_synthetic_capped=round(sc, 4), val_real_capped=round(rc, 4), score=round(score, 4)))
+        (s, sc, sh), (r, rc, rh), (_, dc, dh) = (validate(model, proc, v) for v in (syn_val, real_val, dev)); score = (sc + rc + dc) / 3
+        log.append(dict(step=step, val_synthetic_cer=round(s, 4), val_real_cer=round(r, 4), val_synthetic_capped=round(sc, 4), val_real_capped=round(rc, 4), val_new_phrase_capped=round(dc, 4), score=round(score, 4)))
         print(json.dumps(log[-1], ensure_ascii=False), flush=True)
-        (out / f"val_{step:05d}.json").write_text(json.dumps(sh + rh, ensure_ascii=False, indent=0), encoding="utf-8")
+        (out / f"val_{step:05d}.json").write_text(json.dumps(sh + rh + dh, ensure_ascii=False, indent=0), encoding="utf-8")
         if score < best:
             best = score; model.save_pretrained(out / "best"); proc.save_pretrained(out / "best")
         (out / "log.json").write_text(json.dumps(dict(args=vars(a), total_steps=total, log=log), ensure_ascii=False, indent=1), encoding="utf-8")

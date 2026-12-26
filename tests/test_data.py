@@ -33,6 +33,36 @@ class DataTest(unittest.TestCase):
         for line, _, _, no, calls in self.t["trips"]:
             for a, b in zip(calls, calls[1:]):
                 self.assertLessEqual(a[2], b[1], (line, no))
+            for _, arr, dep in calls:
+                self.assertLessEqual(arr, dep, (line, no))
+
+    def test_trains_follow_the_station_list(self):
+        """브라우저는 역 목록 순서로 노선을 그린다. 원본 역번호 오류로 중앙로가 해안과 방촌 사이에 들어간 적이 있다."""
+        order = {}
+        for i, s in enumerate(self.t["stations"]):
+            order.setdefault(s[1], []).append(i)
+        pos = {i: k for ids in order.values() for k, i in enumerate(ids)}
+        for line, direction, _, no, calls in self.t["trips"]:
+            step = 1 if direction == "down" else -1
+            for a, b in zip(calls, calls[1:]):
+                self.assertEqual(pos[b[0]] - pos[a[0]], step, (line, direction, no, self.t["stations"][a[0]][2], self.t["stations"][b[0]][2]))
+        names = [self.t["stations"][i][2] for i in order[1]]
+        self.assertEqual(names[names.index("반월당"):][:3], ["반월당", "중앙로", "대구역"])
+
+    def test_platform_elevator_matches_direction(self):
+        """마지막 엘리베이터 설명에 이웃 역 방향이 적혀 있으면 안내하는 방향과 같아야 한다(반대편 승강장 안내 방지)."""
+        order, checked = {}, 0
+        for s in self.t["stations"]:
+            order.setdefault(s[1], []).append(s[2])
+        for a in self.t["access"]:
+            if not a["w"]:
+                continue
+            seq = order[a["l"]]; k = seq.index(a["s"]); last = a["w"][-1]
+            near = {"up": seq[k - 1] if k else None, "down": seq[k + 1] if k + 1 < len(seq) else None}
+            said = {d for d, n in near.items() if n and f"{n.removesuffix('역')}역방향" in last}
+            if said:
+                checked += 1; self.assertIn(a["d"], said, a)
+        self.assertGreater(checked, 50)
 
     def test_access_claims_have_evidence(self):
         """'확인됨'이라고 적힌 모든 동선에는 근거 문장과 출입구가 있어야 한다. 근거 없는 곳은 미확인이어야 한다."""

@@ -19,6 +19,11 @@ describe('실제 노선 자료', () => {
   let p: Planner; beforeAll(async () => { p = await nodePlanner(); }, 60000);
   const from = [{ name: '범어', lat: 35.8595, lon: 128.6246 }, { name: '반월당', lat: 35.8655, lon: 128.5936 }, { name: '안심', lat: 35.8716, lon: 128.7336 }];
   it('역과 정류장 이름을 찾는다', () => { expect(findPlaces(p.net, '반월당')[0].name).toBe('반월당역'); expect(findPlaces(p.net, '반월당역에서')[0].name).toBe('반월당역'); expect(findPlaces(p.net, 'ㅁㄴㅇㄹ')).toEqual([]); });
+  it('모든 열차의 시각이 역 순서대로 흐른다', () => {
+    for (const d of [22, 26, 27]) for (const q of p.net.patterns(p.net.service(new Date(2026, 11, d, 10)).key, false).patterns) if (q.kind === 'subway') for (const t of q.trips) {
+      let last = -1; q.stops.forEach((_, i) => { if (Number.isNaN(t.arr[i])) return; if (t.arr[i] < last || t.dep[i] < t.arr[i]) throw new Error(`${q.line}호선 ${q.dir} ${t.no} ${p.net.names[q.stops[i]]}`); last = t.dep[i]; });
+    }
+  });
   it.each(['경북대학교병원', '영남대학교병원', '칠곡경북대학교병원', '계명대학교동산병원'])('%s: 계단 없음, 한도 지킴, 시간 순서', d => {
     const h = hospitals().find(x => x.d === d)!;
     for (const f of from) {

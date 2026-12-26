@@ -18,6 +18,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 P = ROOT / "data/raw/portal"
 TIMETABLES = {(1, "up"): "15065526", (1, "down"): "15138731", (2, "up"): "3033376", (2, "down"): "15138732",
               (3, "up"): "15065532", (3, "down"): "15138734"}
+# 원본 역번호 오류: 중앙로가 방촌과 같은 140으로 적혀 있다. 시각표에서는 반월당(130)과 대구역(132) 사이에 서고 131이 비어 있다.
+CODE_FIX = {(1, 140, "중앙로"): 131}
 DAY = {"평일": "weekday", "토요일": "saturday", "휴일": "holiday"}
 
 
@@ -48,10 +50,11 @@ def seconds(s):
 
 
 def stations():
-    """(호선, 역명) 순서 목록. 순서는 역주소 파일의 역번호."""
+    """(호선, 역명) 순서 목록. 순서는 역주소 파일의 역번호이고, check_order()가 시각표의 실제 정차 순서와 대조한다."""
     out = []
     for r in rows("15119035")[1:]:
-        out.append(dict(line=int(r[1]), code=int(r[2]), name=norm(r[3]), full_name=r[3], address=r[7], tel=r[8]))
+        code = CODE_FIX.get((int(r[1]), int(r[2]), norm(r[3])), int(r[2]))
+        out.append(dict(line=int(r[1]), code=code, name=norm(r[3]), full_name=r[3], address=r[7], tel=r[8]))
     out.sort(key=lambda s: (s["line"], s["code"]))
     for s in out:
         s["id"] = f"{s['line']}-{s['name']}"
@@ -68,17 +71,50 @@ def trips():
         for r in table[1:]:
             by_day[DAY[re.sub(r"\(.*", "", r[0])]].append(r)
         for day, rs in by_day.items():
+            swapped = labels_swapped(rs)
             for col in range(3, len(head)):
                 calls = {}
                 for r in rs:
                     t = seconds(r[col]) if col < len(r) else None
                     if t is not None:
                         calls.setdefault(norm(r[1]), {})["arr" if r[2] == "도착" else "dep"] = t
+                if swapped:
+                    calls = {s: {("dep" if k == "arr" else "arr"): v for k, v in c.items()} for s, c in calls.items()}
                 seq = [(s, c.get("arr", c.get("dep")), c.get("dep", c.get("arr"))) for s, c in calls.items()]
                 seq.sort(key=lambda x: x[1])
                 if len(seq) >= 2:
                     out.append((line, direction, day, head[col], seq))
+    check_order(out)
     return out
+
+
+def labels_swapped(table):
+    """'도착'과 '출발' 이름표가 통째로 뒤바뀐 표인지. 1호선 평일 상행 원본이 그렇다(같은 시각이 토요일 표에는 바르게 적혀 있다).
+    일부 칸만 뒤바뀐 표는 고칠 근거가 없으므로 오류로 멈춘다."""
+    t = defaultdict(dict)
+    for r in table:
+        for col in range(3, len(r)):
+            v = seconds(r[col])
+            if v is not None:
+                t[norm(r[1]), col][r[2]] = v
+    gaps = [c["출발"] - c["도착"] for c in t.values() if len(c) == 2]
+    if gaps and max(gaps) < 0:
+        return True
+    if any(g < 0 for g in gaps):
+        raise ValueError("시각표의 일부 칸에서만 출발이 도착보다 빠릅니다")
+    return False
+
+
+def check_order(all_trips):
+    """모든 열차가 역 목록에서 이웃한 역을 차례로 지나고 시각이 거꾸로 가지 않는지 확인한다."""
+    order = defaultdict(list)
+    for s in stations():
+        order[s["line"]].append(s["name"])
+    for line, direction, day, no, seq in all_trips:
+        at = [order[line].index(s) for s, _, _ in seq]
+        times = [t for _, a, d in seq for t in (a, d)]
+        if any(b - a != (1 if direction == "down" else -1) for a, b in zip(at, at[1:])) or any(b < a for a, b in zip(times, times[1:])):
+            raise ValueError(f"{line}호선 {direction} {day} {no} 열차의 역 순서나 시각이 맞지 않습니다")
 
 
 SEG = re.compile(r"\((B?)(\d)F?\)")

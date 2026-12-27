@@ -210,7 +210,7 @@ export function Buses({ bus }: { bus: string | null }) {
 export function VoiceSetup() {
   const { saved, update, back, say, go } = useApp(), [p, setP] = useState<number | null>(null), [err, setErr] = useState('');
   useEffect(() => { void say('말로 쓰시려면 음성인식을 한 번 받아야 해요. 초록색 단추를 누르세요.'); }, []);
-  const get = async () => { setErr(''); setP(0); try { await loadAsr(setP); update({ consent: { ...saved.consent, deviceModel: true } }); setP(1); void say('준비됐어요. 이제 말씀하실 수 있어요.'); } catch { setP(null); setErr('받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); } };
+  const get = async () => { setErr(''); setP(0); try { await loadAsr(r => setP(Math.min(0.99, r))); update({ consent: { ...saved.consent, deviceModel: true } }); setP(1); void say('준비됐어요. 이제 말씀하실 수 있어요.'); } catch { setP(null); setErr('받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); } };
   return <><Title>말로 쓰기 준비</Title>
     <div className="card pick"><h2>이 기기 안에서 알아듣기 (권장)</h2><p>처음 한 번 약 80MB를 받아요. 와이파이에서 받으시면 좋아요. 목소리는 이 기기 밖으로 나가지 않고, 저장하지도 않아요.</p>
       {!hasMic() ? <Note kind="err">이 브라우저에서는 마이크를 쓸 수 없어요.</Note> : p === null ? <button className="primary" onClick={() => void get()}><Icon n="mic" />{saved.consent.deviceModel ? '다시 준비하기' : '음성인식 받기'}</button> : <div role="status"><div className="level"><b style={{ width: `${Math.round(p * 100)}%` }} /></div><p>{p < 1 ? `받고 있어요… ${Math.round(p * 100)}%` : '준비됐어요'}</p></div>}

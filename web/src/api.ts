@@ -80,8 +80,8 @@ const SR = () => { const g = window as unknown as Record<string, new () => Brows
 export const hasBrowserSpeech = () => !!SR();
 export const hasMic = () => !!navigator.mediaDevices?.getUserMedia && typeof AudioWorkletNode !== 'undefined';
 
-export function listen(mode: 'device' | 'browser', state: (s: EarState) => void, level: (v: number) => void): Ear {
-  state('starting');
+/** state는 돌려준 뒤에만 부른다. 부르는 쪽이 어느 듣기의 알림인지 가려야 하기 때문이다. */
+export function listen(mode: 'device' | 'browser', state: (s: Exclude<EarState, 'starting'>) => void, level: (v: number) => void): Ear {
   if (mode === 'browser') {
     const r = new (SR())(); r.lang = 'ko-KR'; r.interimResults = false; r.maxAlternatives = 1; let out = '';
     const text = new Promise<string>((ok, no) => {

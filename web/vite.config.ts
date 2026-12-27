@@ -14,6 +14,7 @@ function local(): Plugin {
     },
     transformIndexHtml: { order: 'pre', handler: (html, ctx) => ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n  <meta http-equiv="Content-Security-Policy" content="${csp}" />`) },
     closeBundle() {
+      if (!existsSync('dist/index.html')) return; // 묶기에 실패했을 때 진짜 오류를 가리지 않는다
       // 묶음 도구가 만든 같은 실행 파일의 사본(27MB)은 쓰이지 않으므로 뺀다. ort/ 폴더의 것만 쓴다.
       if (existsSync('dist/assets')) for (const f of readdirSync('dist/assets')) if (/^ort-wasm.*\.wasm$/.test(f)) rmSync(`dist/assets/${f}`);
       if (existsSync('dist/sw.js')) writeFileSync('dist/sw.js', readFileSync('dist/sw.js', 'utf8').replace('__BUILD__', String(Date.now())).replace("['__FILES__']", JSON.stringify(['./', 'config.json', 'icon.svg', 'manifest.webmanifest', ...readdirSync('dist/assets').map(f => `assets/${f}`)])));

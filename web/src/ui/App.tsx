@@ -70,7 +70,7 @@ export function App() {
     const c = savedRef.current.consent, mode = c.deviceModel && hasMic() ? 'device' : c.browserSpeech && hasBrowserSpeech() ? 'browser' : null;
     if (!mode) return go({ n: 'voice' });
     speech.stop(); setNotice(null); byVoice.current = true;
-    const e = listen(mode, x => { if (earRef.current === e || !earRef.current) setEar(x); }, setLevel); earRef.current = e;
+    setEar('starting'); const e = listen(mode, x => { if (earRef.current === e) setEar(x); }, setLevel); earRef.current = e; // 상태 알림은 e가 정해진 뒤에만 온다
     e.text.then(t => { if (earRef.current !== e) return; earRef.current = null; setEar(null); heard(t); }, err => {
       if (earRef.current !== e) return; earRef.current = null; setEar(null);
       const denied = /NotAllowed|not-allowed|Permission/i.test(String(err));

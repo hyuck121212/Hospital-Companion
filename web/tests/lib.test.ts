@@ -1,4 +1,6 @@
+import { statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { MODEL_FILES } from '../src/asr/files';
 import { EndDetector, resample } from '../src/asr/recorder';
 import { DEFAULT_PREFS } from '../src/engine/types';
 import { canWait, clock, elevatorText, eul, ro, sayRoute, toSteps } from '../src/lib/guide';
@@ -28,6 +30,7 @@ describe('말끝 판정', () => {
   it('말하는 중간에 1.5초 쉬어도 끊지 않는다', () => expect(run([...say(0.5, 0.004), ...say(1), ...say(1.5, 0.004), ...say(1), ...say(3, 0.004)])).toEqual(['silence', 5.9]));
   it('아무 말이 없으면 8초 뒤 그만 듣는다', () => expect(run(say(12, 0.004))[0]).toBe('nothing'));
   it('시끄러운 버스 안에서도 말이 끝나면 멈춘다', () => expect(run([...say(1, 0.03), ...say(1.5, 0.15), ...say(4, 0.03)])[0]).toBe('silence'));
+  it('적어 둔 음성 모델 크기가 실제 파일과 같다', () => { for (const [f, n] of Object.entries(MODEL_FILES)) expect(statSync(new URL(`../public/models/hospital-whisper-ko/onnx/${f}`, import.meta.url)).size).toBe(n); });
   it('48kHz를 16kHz로 줄인다', () => expect(resample(new Float32Array(48000).fill(0.5), 48000)).toHaveLength(16000));
 });
 it('달력 파일: 확정 여부를 밝히고 쉼표·줄바꿈을 처리한다', () => {

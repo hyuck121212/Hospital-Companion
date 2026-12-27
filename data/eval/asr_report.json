@@ -222,5 +222,414 @@
     "diff_hi": 0.0
    }
   }
+ },
+ "screen": {
+  "small-elder70": {
+   "domain": {
+    "cer": 24.6,
+    "lo": 21.5,
+    "hi": 27.9,
+    "diff_lo": -2.9,
+    "diff_hi": 2.3
+   },
+   "heami": {
+    "cer": 9.8,
+    "lo": 7.1,
+    "hi": 12.8,
+    "diff_lo": -6.8,
+    "diff_hi": -1.0
+   },
+   "cv": {
+    "cer": 17.1,
+    "lo": 14.5,
+    "hi": 20.0,
+    "diff_lo": -12.1,
+    "diff_hi": -5.3
+   },
+   "fleurs": {
+    "cer": 12.9,
+    "lo": 8.3,
+    "hi": 18.2,
+    "diff_lo": 0.0,
+    "diff_hi": 5.2
+   },
+   "zeroth": {
+    "cer": 10.5,
+    "lo": 8.3,
+    "hi": 13.3,
+    "diff_lo": -9.8,
+    "diff_hi": -5.0
+   }
+  },
+  "small-sungbeom": {
+   "domain": {
+    "cer": 18.7,
+    "lo": 16.0,
+    "hi": 21.5,
+    "diff_lo": -9.1,
+    "diff_hi": -3.3
+   },
+   "heami": {
+    "cer": 7.3,
+    "lo": 5.0,
+    "hi": 9.7,
+    "diff_lo": -9.2,
+    "diff_hi": -3.7
+   },
+   "cv": {
+    "cer": 11.3,
+    "lo": 8.9,
+    "hi": 13.9,
+    "diff_lo": -18.1,
+    "diff_hi": -11.0
+   },
+   "fleurs": {
+    "cer": 10.4,
+    "lo": 5.9,
+    "hi": 15.7,
+    "diff_lo": -2.3,
+    "diff_hi": 2.4
+   },
+   "zeroth": {
+    "cer": 5.6,
+    "lo": 4.3,
+    "hi": 6.9,
+    "diff_lo": -16.0,
+    "diff_hi": -9.2
+   }
+  },
+  "web-q8": {
+   "domain": {
+    "cer": 12.7,
+    "lo": 9.6,
+    "hi": 16.0,
+    "diff_lo": -14.9,
+    "diff_hi": -9.6
+   },
+   "heami": {
+    "cer": 6.8,
+    "lo": 4.2,
+    "hi": 9.8,
+    "diff_lo": -9.9,
+    "diff_hi": -3.9
+   },
+   "cv": {
+    "cer": 23.3,
+    "lo": 19.6,
+    "hi": 27.2,
+    "diff_lo": -6.8,
+    "diff_hi": 1.7
+   },
+   "fleurs": {
+    "cer": 16.4,
+    "lo": 11.4,
+    "hi": 22.0,
+    "diff_lo": 3.4,
+    "diff_hi": 8.9
+   },
+   "zeroth": {
+    "cer": 14.6,
+    "lo": 12.3,
+    "hi": 17.1,
+    "diff_lo": -6.4,
+    "diff_hi": -0.4
+   }
+  },
+  "whisper-small": {
+   "domain": {
+    "cer": 20.4,
+    "lo": 17.1,
+    "hi": 24.1,
+    "diff_lo": -7.5,
+    "diff_hi": -1.7
+   },
+   "heami": {
+    "cer": 8.3,
+    "lo": 5.4,
+    "hi": 11.5,
+    "diff_lo": -8.6,
+    "diff_hi": -2.3
+   },
+   "cv": {
+    "cer": 16.1,
+    "lo": 12.6,
+    "hi": 20.4,
+    "diff_lo": -13.8,
+    "diff_hi": -5.1
+   },
+   "fleurs": {
+    "cer": 7.7,
+    "lo": 3.5,
+    "hi": 12.7,
+    "diff_lo": -4.2,
+    "diff_hi": -1.4
+   },
+   "zeroth": {
+    "cer": 11.5,
+    "lo": 8.3,
+    "hi": 15.6,
+    "diff_lo": -8.0,
+    "diff_hi": -4.8
+   }
+  },
+  "whisper-tiny": {
+   "domain": {
+    "cer": 48.5,
+    "lo": 42.9,
+    "hi": 54.7,
+    "diff_lo": 19.0,
+    "diff_hi": 28.9
+   },
+   "heami": {
+    "cer": 35.7,
+    "lo": 27.6,
+    "hi": 44.2,
+    "diff_lo": 14.8,
+    "diff_hi": 29.6
+   },
+   "cv": {
+    "cer": 52.1,
+    "lo": 44.4,
+    "hi": 60.0,
+    "diff_lo": 19.4,
+    "diff_hi": 33.8
+   },
+   "fleurs": {
+    "cer": 27.5,
+    "lo": 17.7,
+    "hi": 38.3,
+    "diff_lo": 8.8,
+    "diff_hi": 26.8
+   },
+   "zeroth": {
+    "cer": 48.9,
+    "lo": 41.0,
+    "hi": 56.6,
+    "diff_lo": 24.2,
+    "diff_hi": 38.5
+   }
+  },
+  "base-dec": {
+   "domain": {
+    "cer": 19.9,
+    "lo": 16.2,
+    "hi": 23.9,
+    "diff_lo": -7.5,
+    "diff_hi": -2.4
+   },
+   "heami": {
+    "cer": 11.5,
+    "lo": 8.1,
+    "hi": 15.0,
+    "diff_lo": -5.1,
+    "diff_hi": 1.0
+   },
+   "cv": {
+    "cer": 26.6,
+    "lo": 22.7,
+    "hi": 30.6,
+    "diff_lo": -2.2,
+    "diff_hi": 3.7
+   },
+   "fleurs": {
+    "cer": 16.7,
+    "lo": 12.0,
+    "hi": 22.1,
+    "diff_lo": 4.2,
+    "diff_hi": 8.6
+   },
+   "zeroth": {
+    "cer": 15.1,
+    "lo": 11.8,
+    "hi": 19.1,
+    "diff_lo": -4.8,
+    "diff_hi": -1.0
+   }
+  },
+  "base-full": {
+   "domain": {
+    "cer": 19.8,
+    "lo": 16.4,
+    "hi": 23.3,
+    "diff_lo": -8.7,
+    "diff_hi": -1.5
+   },
+   "heami": {
+    "cer": 13.8,
+    "lo": 9.9,
+    "hi": 18.1,
+    "diff_lo": -3.7,
+    "diff_hi": 4.1
+   },
+   "cv": {
+    "cer": 24.8,
+    "lo": 21.1,
+    "hi": 28.8,
+    "diff_lo": -4.8,
+    "diff_hi": 3.0
+   },
+   "fleurs": {
+    "cer": 16.0,
+    "lo": 11.2,
+    "hi": 21.4,
+    "diff_lo": 3.5,
+    "diff_hi": 8.0
+   },
+   "zeroth": {
+    "cer": 14.4,
+    "lo": 11.5,
+    "hi": 17.9,
+    "diff_lo": -5.6,
+    "diff_hi": -1.5
+   }
+  },
+  "base-komixv2": {
+   "domain": {
+    "cer": 19.9,
+    "lo": 16.5,
+    "hi": 23.6,
+    "diff_lo": -7.3,
+    "diff_hi": -2.7
+   },
+   "heami": {
+    "cer": 9.3,
+    "lo": 6.3,
+    "hi": 12.8,
+    "diff_lo": -6.8,
+    "diff_hi": -2.0
+   },
+   "cv": {
+    "cer": 11.7,
+    "lo": 9.1,
+    "hi": 14.3,
+    "diff_lo": -17.8,
+    "diff_hi": -10.5
+   },
+   "fleurs": {
+    "cer": 6.8,
+    "lo": 3.0,
+    "hi": 11.5,
+    "diff_lo": -5.4,
+    "diff_hi": -2.0
+   },
+   "zeroth": {
+    "cer": 8.6,
+    "lo": 6.3,
+    "hi": 11.3,
+    "diff_lo": -11.7,
+    "diff_hi": -7.1
+   }
+  },
+  "final": {
+   "domain": {
+    "cer": 12.4,
+    "lo": 9.6,
+    "hi": 15.3,
+    "diff_lo": -15.3,
+    "diff_hi": -9.8
+   },
+   "heami": {
+    "cer": 6.5,
+    "lo": 4.0,
+    "hi": 9.4,
+    "diff_lo": -10.4,
+    "diff_hi": -4.1
+   },
+   "cv": {
+    "cer": 21.8,
+    "lo": 18.4,
+    "hi": 25.7,
+    "diff_lo": -7.8,
+    "diff_hi": -0.2
+   },
+   "fleurs": {
+    "cer": 15.9,
+    "lo": 11.1,
+    "hi": 21.4,
+    "diff_lo": 3.3,
+    "diff_hi": 7.9
+   },
+   "zeroth": {
+    "cer": 14.4,
+    "lo": 11.5,
+    "hi": 18.2,
+    "diff_lo": -5.4,
+    "diff_hi": -1.6
+   }
+  },
+  "small-komixv2": {
+   "domain": {
+    "cer": 17.6,
+    "lo": 14.3,
+    "hi": 21.2,
+    "diff_lo": -9.9,
+    "diff_hi": -4.9
+   },
+   "heami": {
+    "cer": 10.0,
+    "lo": 6.5,
+    "hi": 14.0,
+    "diff_lo": -6.9,
+    "diff_hi": -0.4
+   },
+   "cv": {
+    "cer": 10.4,
+    "lo": 7.7,
+    "hi": 13.4,
+    "diff_lo": -18.7,
+    "diff_hi": -12.1
+   },
+   "fleurs": {
+    "cer": 6.3,
+    "lo": 2.3,
+    "hi": 11.1,
+    "diff_lo": -6.0,
+    "diff_hi": -2.6
+   },
+   "zeroth": {
+    "cer": 9.8,
+    "lo": 5.8,
+    "hi": 14.7,
+    "diff_lo": -11.1,
+    "diff_hi": -3.9
+   }
+  },
+  "whisper-base": {
+   "domain": {
+    "cer": 24.8,
+    "lo": 21.4,
+    "hi": 28.5,
+    "diff_lo": 0.0,
+    "diff_hi": 0.0
+   },
+   "heami": {
+    "cer": 13.7,
+    "lo": 10.6,
+    "hi": 17.0,
+    "diff_lo": 0.0,
+    "diff_hi": 0.0
+   },
+   "cv": {
+    "cer": 25.7,
+    "lo": 21.9,
+    "hi": 30.0,
+    "diff_lo": 0.0,
+    "diff_hi": 0.0
+   },
+   "fleurs": {
+    "cer": 10.4,
+    "lo": 6.2,
+    "hi": 15.5,
+    "diff_lo": 0.0,
+    "diff_hi": 0.0
+   },
+   "zeroth": {
+    "cer": 17.9,
+    "lo": 14.5,
+    "hi": 22.0,
+    "diff_lo": 0.0,
+    "diff_hi": 0.0
+   }
+  }
  }
 }

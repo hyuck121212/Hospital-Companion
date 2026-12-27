@@ -1,0 +1,4827 @@
+{
+"model": "small-sungbeom",
+"size_mb": 248,
+"summary": {
+"cv": {
+"n": 60,
+"cer": 0.1128,
+"exact": 0.233
+},
+"domain": {
+"n": 96,
+"cer": 0.1874,
+"exact": 0.167
+},
+"fleurs": {
+"n": 30,
+"cer": 0.1042,
+"exact": 0.233
+},
+"heami": {
+"n": 60,
+"cer": 0.0733,
+"exact": 0.583
+},
+"zeroth": {
+"n": 60,
+"cer": 0.0559,
+"exact": 0.25
+},
+"clean": {
+"n": 24,
+"cer": 0.2073,
+"exact": 0.125
+},
+"elder_sim": {
+"n": 26,
+"cer": 0.1976,
+"exact": 0.154
+},
+"elder_sim_noisy": {
+"n": 28,
+"cer": 0.1538,
+"exact": 0.214
+},
+"noisy": {
+"n": 18,
+"cer": 0.2017,
+"exact": 0.167
+},
+"latency_s": {
+"p50": 5.958,
+"p95": 8.946
+}
+},
+"rows": [
+{
+"text": "650번 버스가 언제 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": "650",
+"department": null,
+"file": "00317.wav",
+"voice": "M5",
+"condition": "noisy",
+"seconds": 3.54,
+"set": "domain",
+"ref": "650번 버스가 언제 와요",
+"hyp": "육백 오십 번 버스가 언제 와요",
+"s": 7.333,
+"errs": [
+4,
+11
+]
+},
+{
+"text": "대실대나무정형외과의원으로 가 주세요",
+"intent": "go_hospital",
+"hospital": "hb51497a8ea",
+"hospital_text": "대실대나무정형외과의원",
+"bus": null,
+"department": null,
+"file": "00093.wav",
+"voice": "M5",
+"condition": "noisy",
+"seconds": 4.45,
+"set": "domain",
+"ref": "대실대나무정형외과의원으로 가 주세요",
+"hyp": "대실 대나무점 외과의원으로 가주세요",
+"s": 5.994,
+"errs": [
+2,
+17
+]
+},
+{
+"text": "정우영한의원으로 전화 걸어 주세요",
+"intent": "call_hospital",
+"hospital": "h2b9f8b17d3",
+"hospital_text": "정우영한의원",
+"bus": null,
+"department": null,
+"file": "00150.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 5.72,
+"set": "domain",
+"ref": "정우영한의원으로 전화 걸어 주세요",
+"hyp": "정우영 이원윤으로 걸어주세요",
+"s": 5.887,
+"errs": [
+5,
+15
+]
+},
+{
+"text": "허용도신경외과의원 몇 시에 시작해요",
+"intent": "hospital_hours",
+"hospital": "h10d2c9617c",
+"hospital_text": "허용도신경외과의원",
+"bus": null,
+"department": null,
+"file": "00233.wav",
+"voice": "M5",
+"condition": "clean",
+"seconds": 3.72,
+"set": "domain",
+"ref": "허용도신경외과의원 몇 시에 시작해요",
+"hyp": "어 허용 경이 몇 시에 시작해요",
+"s": 5.828,
+"errs": [
+7,
+16
+]
+},
+{
+"text": "예담치과의원 몇 시에 시작해요",
+"intent": "hospital_hours",
+"hospital": "hd2e6ff3c89",
+"hospital_text": "예담치과의원",
+"bus": null,
+"department": null,
+"file": "00227.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 4.75,
+"set": "domain",
+"ref": "예담치과의원 몇 시에 시작해요",
+"hyp": "예담 측 몇 시에 시작해요",
+"s": 5.59,
+"errs": [
+4,
+13
+]
+},
+{
+"text": "이상엽내과의원에 전화 넣어 도",
+"intent": "call_hospital",
+"hospital": "h7442c0182f",
+"hospital_text": "이상엽내과의원",
+"bus": null,
+"department": null,
+"file": "00178.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 4.9,
+"set": "domain",
+"ref": "이상엽내과의원에 전화 넣어 도",
+"hyp": "이상염 가위원에 전화 넣어 둬",
+"s": 5.769,
+"errs": [
+5,
+13
+]
+},
+{
+"text": "송현내과의원 가는 방법 좀 알려 주세요",
+"intent": "go_hospital",
+"hospital": "h0dcca32649",
+"hospital_text": "송현내과의원",
+"bus": null,
+"department": null,
+"file": "00016.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 4.43,
+"set": "domain",
+"ref": "송현내과의원 가는 방법 좀 알려 주세요",
+"hyp": "송현내과 위원 가는 방법 알려 주세요",
+"s": 5.668,
+"errs": [
+2,
+16
+]
+},
+{
+"text": "감로수사암한의원으로 전화 걸어 주세요",
+"intent": "call_hospital",
+"hospital": "h2765ec0adf",
+"hospital_text": "감로수사암한의원",
+"bus": null,
+"department": null,
+"file": "00158.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 4.75,
+"set": "domain",
+"ref": "감로수사암한의원으로 전화 걸어 주세요",
+"hyp": "감노수사암 한의원으로 전화 걸어주세요",
+"s": 6.895,
+"errs": [
+1,
+17
+]
+},
+{
+"text": "편한한의원으로 가 주세요",
+"intent": "go_hospital",
+"hospital": "h888b0775b6",
+"hospital_text": "편한한의원",
+"bus": null,
+"department": null,
+"file": "00092.wav",
+"voice": "F5",
+"condition": "noisy",
+"seconds": 2.91,
+"set": "domain",
+"ref": "편한한의원으로 가 주세요",
+"hyp": "편안한 음료 주세요",
+"s": 5.506,
+"errs": [
+6,
+11
+]
+},
+{
+"text": "706번 버스가 언제 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": "706",
+"department": null,
+"file": "00305.wav",
+"voice": "M5",
+"condition": "clean",
+"seconds": 3.3,
+"set": "domain",
+"ref": "706번 버스가 언제 와요",
+"hyp": "칠백 육 번 버가 언제 와요",
+"s": 5.929,
+"errs": [
+4,
+11
+]
+},
+{
+"text": "저기 로제유외과의원 좀 가고 싶은데",
+"intent": "go_hospital",
+"hospital": "hfc081d39d5",
+"hospital_text": "로제유외과의원",
+"bus": null,
+"department": null,
+"file": "00104.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 3.99,
+"set": "domain",
+"ref": "저기 로제유외과의원 좀 가고 싶은데",
+"hyp": "저기 애과의원 좀 가고 싶은데",
+"s": 6.33,
+"errs": [
+4,
+15
+]
+},
+{
+"text": "저기 맑은아이소아청소년과의원 좀 가고 싶은데",
+"intent": "go_hospital",
+"hospital": "h8d688ed635",
+"hospital_text": "맑은아이소아청소년과의원",
+"bus": null,
+"department": null,
+"file": "00111.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 7.44,
+"set": "domain",
+"ref": "저기 맑은아이소아청소년과의원 좀 가고 싶은데",
+"hyp": "저기 맑은 아이 소아청 소년관과 의원 가고 싶은데",
+"s": 7.118,
+"errs": [
+2,
+20
+]
+},
+{
+"text": "대구가톨릭대병원 예약 좀 하려고 하는데",
+"intent": "book_hospital",
+"hospital": "hed8e934d35",
+"hospital_text": "대구가톨릭대병원",
+"bus": null,
+"department": null,
+"file": "00184.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 4.41,
+"set": "domain",
+"ref": "대구가톨릭대병원 예약 좀 하려고 하는데",
+"hyp": "대구가 톨닉대병원 예약 좀 할려구 하는데",
+"s": 7.316,
+"errs": [
+3,
+17
+]
+},
+{
+"text": "성서2번 버스가 언제 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": "성서2",
+"department": null,
+"file": "00316.wav",
+"voice": "F5",
+"condition": "noisy",
+"seconds": 3.71,
+"set": "domain",
+"ref": "성서2번 버스가 언제 와요",
+"hyp": "성서 이 번 언제 와요",
+"s": 5.649,
+"errs": [
+4,
+11
+]
+},
+{
+"text": "나사렛병원 가는 길 찾아줘",
+"intent": "go_hospital",
+"hospital": "h66f8fbdf60",
+"hospital_text": "나사렛병원",
+"bus": null,
+"department": null,
+"file": "00077.wav",
+"voice": "M5",
+"condition": "noisy",
+"seconds": 3.24,
+"set": "domain",
+"ref": "나사렛병원 가는 길 찾아줘",
+"hyp": "나사례병원 가는 길 찾아줘",
+"s": 6.441,
+"errs": [
+1,
+11
+]
+},
+{
+"text": "제일 가까운 산부인과가 어디예요",
+"intent": "find_department",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": "산부인과",
+"file": "00278.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 4.58,
+"set": "domain",
+"ref": "제일 가까운 산부인과가 어디예요",
+"hyp": "제일 가까운 산부인과가 어디예요",
+"s": 6.722,
+"errs": [
+0,
+14
+]
+},
+{
+"text": "부경에스치과의원 가는 길 찾아줘",
+"intent": "go_hospital",
+"hospital": "h028de32925",
+"hospital_text": "부경에스치과의원",
+"bus": null,
+"department": null,
+"file": "00067.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 5.03,
+"set": "domain",
+"ref": "부경에스치과의원 가는 길 찾아줘",
+"hyp": "부경에 스치 과연 가는 길 찾아 줘",
+"s": 6.094,
+"errs": [
+2,
+14
+]
+},
+{
+"text": "저장해 둔 병원 보여줘",
+"intent": "favorites",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00355.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 4.51,
+"set": "domain",
+"ref": "저장해 둔 병원 보여줘",
+"hyp": "저장해둔 병원 보여줘",
+"s": 6.112,
+"errs": [
+0,
+9
+]
+},
+{
+"text": "저기 허용도신경외과의원 좀 가고 싶은데",
+"intent": "go_hospital",
+"hospital": "h10d2c9617c",
+"hospital_text": "허용도신경외과의원",
+"bus": null,
+"department": null,
+"file": "00103.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 7.08,
+"set": "domain",
+"ref": "저기 허용도신경외과의원 좀 가고 싶은데",
+"hyp": "저기 허용도 신계 좀 가고 싶은데",
+"s": 6.557,
+"errs": [
+5,
+17
+]
+},
+{
+"text": "칠곡3번 버스가 언제 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": "칠곡3",
+"department": null,
+"file": "00308.wav",
+"voice": "F5",
+"condition": "noisy",
+"seconds": 3.4,
+"set": "domain",
+"ref": "칠곡3번 버스가 언제 와요",
+"hyp": "칠곡삼 번 버스가 언제 와요",
+"s": 5.829,
+"errs": [
+1,
+11
+]
+},
+{
+"text": "급행5번 버스가 언제 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": "급행5",
+"department": null,
+"file": "00310.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 4.34,
+"set": "domain",
+"ref": "급행5번 버스가 언제 와요",
+"hyp": "급행 오 번 언제 와요",
+"s": 5.501,
+"errs": [
+4,
+11
+]
+},
+{
+"text": "참경희한의원에 전화 좀 해 주세요",
+"intent": "call_hospital",
+"hospital": "h67096a5437",
+"hospital_text": "참경희한의원",
+"bus": null,
+"department": null,
+"file": "00123.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 5.8,
+"set": "domain",
+"ref": "참경희한의원에 전화 좀 해 주세요",
+"hyp": "참경이 한의원에 전화 좀 해주세요",
+"s": 6.342,
+"errs": [
+1,
+14
+]
+},
+{
+"text": "명선한의원에 전화 넣어 도",
+"intent": "call_hospital",
+"hospital": "hce48e8cc8d",
+"hospital_text": "명선한의원",
+"bus": null,
+"department": null,
+"file": "00171.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 5.02,
+"set": "domain",
+"ref": "명선한의원에 전화 넣어 도",
+"hyp": "명손한 의원에 전화 넣어도",
+"s": 6.249,
+"errs": [
+1,
+11
+]
+},
+{
+"text": "내가 동강한의원에 가야 하는데",
+"intent": "go_hospital",
+"hospital": "h17d6fb27ef",
+"hospital_text": "동강한의원",
+"bus": null,
+"department": null,
+"file": "00038.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 4.22,
+"set": "domain",
+"ref": "내가 동강한의원에 가야 하는데",
+"hyp": "내가 동강한 이원에 가야 하는데",
+"s": 5.958,
+"errs": [
+1,
+13
+]
+},
+{
+"text": "버스 잘못 탄 거 같아요",
+"intent": "lost",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00344.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 3.05,
+"set": "domain",
+"ref": "버스 잘못 탄 거 같아요",
+"hyp": "버스 잘못 탄 거 같아요",
+"s": 5.076,
+"errs": [
+0,
+9
+]
+},
+{
+"text": "옥동연합소아과의원 진료 예약 도와주세요",
+"intent": "book_hospital",
+"hospital": "h6b3867e136",
+"hospital_text": "옥동연합소아과의원",
+"bus": null,
+"department": null,
+"file": "00211.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 5.64,
+"set": "domain",
+"ref": "옥동연합소아과의원 진료 예약 도와주세요",
+"hyp": "음 옥동 연합소와 과의원 진료 예약 도와주세요",
+"s": 5.739,
+"errs": [
+2,
+18
+]
+},
+{
+"text": "안기영성형외과의원 진료 예약 도와주세요",
+"intent": "book_hospital",
+"hospital": "h7c129471af",
+"hospital_text": "안기영성형외과의원",
+"bus": null,
+"department": null,
+"file": "00200.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 4.25,
+"set": "domain",
+"ref": "안기영성형외과의원 진료 예약 도와주세요",
+"hyp": "안기 형성외과의원 진료 예약 도와주세요",
+"s": 6.635,
+"errs": [
+2,
+18
+]
+},
+{
+"text": "말이 너무 빨라요",
+"intent": "slower",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00331.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 3.64,
+"set": "domain",
+"ref": "말이 너무 빨라요",
+"hyp": "말이 너무 빨라요",
+"s": 4.938,
+"errs": [
+0,
+7
+]
+},
+{
+"text": "가톨릭병원 가는 방법 좀 알려 주세요",
+"intent": "go_hospital",
+"hospital": "hed8e934d35",
+"hospital_text": "가톨릭병원",
+"bus": null,
+"department": null,
+"file": "00031.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 6.0,
+"set": "domain",
+"ref": "가톨릭병원 가는 방법 좀 알려 주세요",
+"hyp": "가톨릭 병원 가는 방법 좀 알려주세요",
+"s": 5.314,
+"errs": [
+0,
+15
+]
+},
+{
+"text": "선비뇨기과의원 몇 시에 시작해요",
+"intent": "hospital_hours",
+"hospital": "h6d862e7972",
+"hospital_text": "선비뇨기과의원",
+"bus": null,
+"department": null,
+"file": "00232.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 3.89,
+"set": "domain",
+"ref": "선비뇨기과의원 몇 시에 시작해요",
+"hyp": "선빈요 기가원 몇 시에 시작해요",
+"s": 5.821,
+"errs": [
+4,
+14
+]
+},
+{
+"text": "그랜드마취통증의학과의원 몇 시에 시작해요",
+"intent": "hospital_hours",
+"hospital": "hed2bf4c035",
+"hospital_text": "그랜드마취통증의학과의원",
+"bus": null,
+"department": null,
+"file": "00223.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 5.99,
+"set": "domain",
+"ref": "그랜드마취통증의학과의원 몇 시에 시작해요",
+"hyp": "그랜드 마취통통증의학 몇 시에 시작해요",
+"s": 5.609,
+"errs": [
+4,
+19
+]
+},
+{
+"text": "동강한의원 일요일에 진료해요",
+"intent": "hospital_hours",
+"hospital": "h17d6fb27ef",
+"hospital_text": "동강한의원",
+"bus": null,
+"department": null,
+"file": "00243.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 4.97,
+"set": "domain",
+"ref": "동강한의원 일요일에 진료해요",
+"hyp": "동강한 의원 의원 제 진료에요",
+"s": 5.648,
+"errs": [
+5,
+13
+]
+},
+{
+"text": "늘 다니던 병원 보여 줘",
+"intent": "favorites",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00354.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 3.9,
+"set": "domain",
+"ref": "늘 다니던 병원 보여 줘",
+"hyp": "늘 다니던 병원 보여 줘",
+"s": 5.024,
+"errs": [
+0,
+9
+]
+},
+{
+"text": "동구7번 버스가 언제 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": "동구7",
+"department": null,
+"file": "00314.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 4.56,
+"set": "domain",
+"ref": "동구7번 버스가 언제 와요",
+"hyp": "동구 칠 번 언제 와요",
+"s": 5.189,
+"errs": [
+4,
+11
+]
+},
+{
+"text": "성신연합의원 예약 좀 하려고 하는데",
+"intent": "book_hospital",
+"hospital": "h475166a18c",
+"hospital_text": "성신연합의원",
+"bus": null,
+"department": null,
+"file": "00190.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 4.53,
+"set": "domain",
+"ref": "성신연합의원 예약 좀 하려고 하는데",
+"hyp": "성신연합위원 좀 할려고 하는데",
+"s": 5.497,
+"errs": [
+4,
+15
+]
+},
+{
+"text": "어디에서 내리면 돼요",
+"intent": "where_alight",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00322.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 3.35,
+"set": "domain",
+"ref": "어디에서 내리면 돼요",
+"hyp": "어때요",
+"s": 4.45,
+"errs": [
+7,
+9
+]
+},
+{
+"text": "참조은병원 예약 좀 하려고 하는데",
+"intent": "book_hospital",
+"hospital": "h53d718c80f",
+"hospital_text": "참조은병원",
+"bus": null,
+"department": null,
+"file": "00183.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 4.81,
+"set": "domain",
+"ref": "참조은병원 예약 좀 하려고 하는데",
+"hyp": "참 좋은 병원 예약 좀 할려구 하는데",
+"s": 5.337,
+"errs": [
+3,
+14
+]
+},
+{
+"text": "지금 내렸어요",
+"intent": "arrived",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00339.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 2.96,
+"set": "domain",
+"ref": "지금 내렸어요",
+"hyp": "지금 내렸어요",
+"s": 4.653,
+"errs": [
+0,
+6
+]
+},
+{
+"text": "마크원외과의원 진료 예약 도와주세요",
+"intent": "book_hospital",
+"hospital": "h4ff52e910a",
+"hospital_text": "마크원외과의원",
+"bus": null,
+"department": null,
+"file": "00203.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 5.3,
+"set": "domain",
+"ref": "마크원외과의원 진료 예약 도와주세요",
+"hyp": "마크원 외과 요원 진료 예약 도와주세요",
+"s": 6.085,
+"errs": [
+1,
+16
+]
+},
+{
+"text": "소나무치과의원으로 가 주세요",
+"intent": "go_hospital",
+"hospital": "h75906be935",
+"hospital_text": "소나무치과의원",
+"bus": null,
+"department": null,
+"file": "00090.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 4.79,
+"set": "domain",
+"ref": "소나무치과의원으로 가 주세요",
+"hyp": "소나무치 가요는 가주세요",
+"s": 5.42,
+"errs": [
+5,
+13
+]
+},
+{
+"text": "감로수사암한의원 전화번호가 몇 번이에요",
+"intent": "call_hospital",
+"hospital": "h2765ec0adf",
+"hospital_text": "감로수사암한의원",
+"bus": null,
+"department": null,
+"file": "00142.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 5.45,
+"set": "domain",
+"ref": "감로수사암한의원 전화번호가 몇 번이에요",
+"hyp": "감노 수사함 한의원 전화번호가 몇 번이에요",
+"s": 5.93,
+"errs": [
+2,
+18
+]
+},
+{
+"text": "더영이비인후과의원 몇 시에 시작해요",
+"intent": "hospital_hours",
+"hospital": "h806481c3b1",
+"hospital_text": "더영이비인후과의원",
+"bus": null,
+"department": null,
+"file": "00225.wav",
+"voice": "M5",
+"condition": "clean",
+"seconds": 4.12,
+"set": "domain",
+"ref": "더영이비인후과의원 몇 시에 시작해요",
+"hyp": "도영이 비빈우가 의원 몇 시에 시작해요",
+"s": 5.753,
+"errs": [
+4,
+16
+]
+},
+{
+"text": "소화가정의학과의원 진료 시간이 어떻게 돼요",
+"intent": "hospital_hours",
+"hospital": "h1539f67dac",
+"hospital_text": "소화가정의학과의원",
+"bus": null,
+"department": null,
+"file": "00261.wav",
+"voice": "M5",
+"condition": "noisy",
+"seconds": 4.54,
+"set": "domain",
+"ref": "소화가정의학과의원 진료 시간이 어떻게 돼요",
+"hyp": "소아과학의 학원 진료인 진료인 어떻게 돼요",
+"s": 5.804,
+"errs": [
+9,
+19
+]
+},
+{
+"text": "재활의학과 진료하는 병원 알려 주세요",
+"intent": "find_department",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": "재활의학과",
+"file": "00285.wav",
+"voice": "M5",
+"condition": "noisy",
+"seconds": 4.36,
+"set": "domain",
+"ref": "재활의학과 진료하는 병원 알려 주세요",
+"hyp": "재활의 약과 진료하는 병원 알려주세요",
+"s": 5.473,
+"errs": [
+1,
+16
+]
+},
+{
+"text": "논공플러스치과의원으로 전화 걸어 주세요",
+"intent": "call_hospital",
+"hospital": "hd7445faf91",
+"hospital_text": "논공플러스치과의원",
+"bus": null,
+"department": null,
+"file": "00152.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 4.24,
+"set": "domain",
+"ref": "논공플러스치과의원으로 전화 걸어 주세요",
+"hyp": "논공 플러스 치과 의원으로 전화 걸어주세요",
+"s": 5.579,
+"errs": [
+0,
+18
+]
+},
+{
+"text": "예담치과의원 예약 좀 하려고 하는데",
+"intent": "book_hospital",
+"hospital": "hd2e6ff3c89",
+"hospital_text": "예담치과의원",
+"bus": null,
+"department": null,
+"file": "00192.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 3.86,
+"set": "domain",
+"ref": "예담치과의원 예약 좀 하려고 하는데",
+"hyp": "예담 치과의원이 좀 할려구 하는데",
+"s": 5.248,
+"errs": [
+4,
+15
+]
+},
+{
+"text": "내가 편안한마디연합신경외과의원에 가야 하는데",
+"intent": "go_hospital",
+"hospital": "h65febd7494",
+"hospital_text": "편안한마디연합신경외과의원",
+"bus": null,
+"department": null,
+"file": "00035.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 7.42,
+"set": "domain",
+"ref": "내가 편안한마디연합신경외과의원에 가야 하는데",
+"hyp": "내가 편안한 맛 이어놔 외과의원에 가야 하는데",
+"s": 5.825,
+"errs": [
+6,
+21
+]
+},
+{
+"text": "김해규치과의원 일요일에 진료해요",
+"intent": "hospital_hours",
+"hospital": "h07bcce35c4",
+"hospital_text": "김해규치과의원",
+"bus": null,
+"department": null,
+"file": "00242.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 5.08,
+"set": "domain",
+"ref": "김해규치과의원 일요일에 진료해요",
+"hyp": "김해원 일요일에 진료해요",
+"s": 5.216,
+"errs": [
+4,
+15
+]
+},
+{
+"text": "응 맞아",
+"intent": "yes",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00357.wav",
+"voice": "M5",
+"condition": "noisy",
+"seconds": 1.98,
+"set": "domain",
+"ref": "응 맞아",
+"hyp": "응 맞아",
+"s": 4.087,
+"errs": [
+0,
+3
+]
+},
+{
+"text": "칠곡가톨릭병원 갈라면 우예 가야 되노",
+"intent": "go_hospital",
+"hospital": "h5813567ec3",
+"hospital_text": "칠곡가톨릭병원",
+"bus": null,
+"department": null,
+"file": "00059.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 6.31,
+"set": "domain",
+"ref": "칠곡가톨릭병원 갈라면 우예 가야 되노",
+"hyp": "칠곡하톨릭 병원 갈라면 우회 가야 되노",
+"s": 5.889,
+"errs": [
+2,
+16
+]
+},
+{
+"text": "저기 경대탑내과의원 좀 가고 싶은데",
+"intent": "go_hospital",
+"hospital": "h39991b47cf",
+"hospital_text": "경대탑내과의원",
+"bus": null,
+"department": null,
+"file": "00108.wav",
+"voice": "F5",
+"condition": "noisy",
+"seconds": 4.28,
+"set": "domain",
+"ref": "저기 경대탑내과의원 좀 가고 싶은데",
+"hyp": "저기 경대탑 대과원 가고 싶은데",
+"s": 8.003,
+"errs": [
+3,
+15
+]
+},
+{
+"text": "내가 엄마한의원에 가야 하는데",
+"intent": "go_hospital",
+"hospital": "hb4f2e25ddd",
+"hospital_text": "엄마한의원",
+"bus": null,
+"department": null,
+"file": "00039.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 4.68,
+"set": "domain",
+"ref": "내가 엄마한의원에 가야 하는데",
+"hyp": "내가 엄마 한의원에 가야 하는데",
+"s": 6.492,
+"errs": [
+0,
+13
+]
+},
+{
+"text": "삼성제일치과의원 진료 시간이 어떻게 돼요",
+"intent": "hospital_hours",
+"hospital": "h12ed7d0897",
+"hospital_text": "삼성제일치과의원",
+"bus": null,
+"department": null,
+"file": "00264.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 4.17,
+"set": "domain",
+"ref": "삼성제일치과의원 진료 시간이 어떻게 돼요",
+"hyp": "삼성제 진료 시간이 어떻게 돼요",
+"s": 5.911,
+"errs": [
+5,
+18
+]
+},
+{
+"text": "신세계연합치과의원 몇 시에 시작해요",
+"intent": "hospital_hours",
+"hospital": "h32f78b2b68",
+"hospital_text": "신세계연합치과의원",
+"bus": null,
+"department": null,
+"file": "00229.wav",
+"voice": "M5",
+"condition": "noisy",
+"seconds": 4.08,
+"set": "domain",
+"ref": "신세계연합치과의원 몇 시에 시작해요",
+"hyp": "신세계연 앞 치과유원 몇 시에 시작해요",
+"s": 5.695,
+"errs": [
+2,
+16
+]
+},
+{
+"text": "이웃집한의원 대구수성점 일요일에 진료해요",
+"intent": "hospital_hours",
+"hospital": "h53134eabf6",
+"hospital_text": "이웃집한의원 대구수성점",
+"bus": null,
+"department": null,
+"file": "00237.wav",
+"voice": "M5",
+"condition": "noisy",
+"seconds": 4.58,
+"set": "domain",
+"ref": "이웃집한의원 대구수성점 일요일에 진료해요",
+"hyp": "이웃집 한의원 대구 수성점 일요일에 진료해요",
+"s": 6.51,
+"errs": [
+0,
+19
+]
+},
+{
+"text": "급행2번 버스가 언제 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": "급행2",
+"department": null,
+"file": "00307.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 4.33,
+"set": "domain",
+"ref": "급행2번 버스가 언제 와요",
+"hyp": "급행 이번 버스가 언제 와요",
+"s": 5.229,
+"errs": [
+1,
+11
+]
+},
+{
+"text": "플러스진치과의원으로 전화 걸어 주세요",
+"intent": "call_hospital",
+"hospital": "h963b07c206",
+"hospital_text": "플러스진치과의원",
+"bus": null,
+"department": null,
+"file": "00161.wav",
+"voice": "M5",
+"condition": "clean",
+"seconds": 4.28,
+"set": "domain",
+"ref": "플러스진치과의원으로 전화 걸어 주세요",
+"hyp": "플러스 직과의원으로 전화 걸어주세요",
+"s": 6.027,
+"errs": [
+2,
+17
+]
+},
+{
+"text": "송현내과의원 갈라면 우예 가야 되노",
+"intent": "go_hospital",
+"hospital": "h0dcca32649",
+"hospital_text": "송현내과의원",
+"bus": null,
+"department": null,
+"file": "00050.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 5.24,
+"set": "domain",
+"ref": "송현내과의원 갈라면 우예 가야 되노",
+"hyp": "송현내과의원 갈라면 우회 가야 되노",
+"s": 6.157,
+"errs": [
+1,
+15
+]
+},
+{
+"text": "편안한마디연합신경외과의원에 전화 좀 해 주세요",
+"intent": "call_hospital",
+"hospital": "h65febd7494",
+"hospital_text": "편안한마디연합신경외과의원",
+"bus": null,
+"department": null,
+"file": "00120.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 5.25,
+"set": "domain",
+"ref": "편안한마디연합신경외과의원에 전화 좀 해 주세요",
+"hyp": "편안한 말이여 넌 합신경외과 의원에 전화 좀 해주세요",
+"s": 6.442,
+"errs": [
+4,
+21
+]
+},
+{
+"text": "제일 가까운 재활의학과가 어디예요",
+"intent": "find_department",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": "재활의학과",
+"file": "00269.wav",
+"voice": "M5",
+"condition": "noisy",
+"seconds": 4.54,
+"set": "domain",
+"ref": "제일 가까운 재활의학과가 어디예요",
+"hyp": "제일 재활의학과가 어디예요",
+"s": 5.98,
+"errs": [
+3,
+15
+]
+},
+{
+"text": "계명대 동산병원에 전화 넣어 도",
+"intent": "call_hospital",
+"hospital": "h9d01b07303",
+"hospital_text": "계명대 동산병원",
+"bus": null,
+"department": null,
+"file": "00167.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 6.18,
+"set": "domain",
+"ref": "계명대 동산병원에 전화 넣어 도",
+"hyp": "개명대 동산병원에 전화 넣어도",
+"s": 6.123,
+"errs": [
+1,
+13
+]
+},
+{
+"text": "장석락내과의원 일요일에 진료해요",
+"intent": "hospital_hours",
+"hospital": "h2009394dd8",
+"hospital_text": "장석락내과의원",
+"bus": null,
+"department": null,
+"file": "00248.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 3.48,
+"set": "domain",
+"ref": "장석락내과의원 일요일에 진료해요",
+"hyp": "장성락 내과 의원 일요일에 진료해요",
+"s": 4.988,
+"errs": [
+1,
+15
+]
+},
+{
+"text": "넘어져서 꼼짝을 못하겠어",
+"intent": "emergency",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00349.wav",
+"voice": "M5",
+"condition": "noisy",
+"seconds": 3.87,
+"set": "domain",
+"ref": "넘어져서 꼼짝을 못하겠어",
+"hyp": "넘어져서 못하겠어",
+"s": 4.828,
+"errs": [
+3,
+11
+]
+},
+{
+"text": "못 들었는데 다시 해 줘",
+"intent": "repeat",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00327.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 3.89,
+"set": "domain",
+"ref": "못 들었는데 다시 해 줘",
+"hyp": "못 들었는데 다시 해줘",
+"s": 5.755,
+"errs": [
+0,
+9
+]
+},
+{
+"text": "고성만내과의원 예약 좀 하려고 하는데",
+"intent": "book_hospital",
+"hospital": "h0a30dc9794",
+"hospital_text": "고성만내과의원",
+"bus": null,
+"department": null,
+"file": "00188.wav",
+"voice": "F5",
+"condition": "noisy",
+"seconds": 4.18,
+"set": "domain",
+"ref": "고성만내과의원 예약 좀 하려고 하는데",
+"hyp": "고성만내과 의원 좀 하려고 하는데",
+"s": 5.415,
+"errs": [
+2,
+16
+]
+},
+{
+"text": "안드로비뇨기과의원 가는 길 찾아줘",
+"intent": "go_hospital",
+"hospital": "h8b08ac0aaf",
+"hospital_text": "안드로비뇨기과의원",
+"bus": null,
+"department": null,
+"file": "00081.wav",
+"voice": "M5",
+"condition": "clean",
+"seconds": 4.11,
+"set": "domain",
+"ref": "안드로비뇨기과의원 가는 길 찾아줘",
+"hyp": "안드로비뇨기 과연 가는 길 찾아줘",
+"s": 5.094,
+"errs": [
+2,
+15
+]
+},
+{
+"text": "스카이소아청소년과의원으로 가 주세요",
+"intent": "go_hospital",
+"hospital": "h5022929c1d",
+"hospital_text": "스카이소아청소년과의원",
+"bus": null,
+"department": null,
+"file": "00089.wav",
+"voice": "M5",
+"condition": "clean",
+"seconds": 4.1,
+"set": "domain",
+"ref": "스카이소아청소년과의원으로 가 주세요",
+"hyp": "스카이소 아청소년 가주세요",
+"s": 4.463,
+"errs": [
+5,
+17
+]
+},
+{
+"text": "고은산부인과의원 일요일에 진료해요",
+"intent": "hospital_hours",
+"hospital": "h6163b4acc0",
+"hospital_text": "고은산부인과의원",
+"bus": null,
+"department": null,
+"file": "00238.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 4.92,
+"set": "domain",
+"ref": "고은산부인과의원 일요일에 진료해요",
+"hyp": "고은산부인 과의원 일요일에 진료해요",
+"s": 5.668,
+"errs": [
+0,
+16
+]
+},
+{
+"text": "한 번만 더 말해 주세요",
+"intent": "repeat",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00326.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 4.07,
+"set": "domain",
+"ref": "한 번만 더 말해 주세요",
+"hyp": "한 번만 주주세요",
+"s": 4.797,
+"errs": [
+3,
+9
+]
+},
+{
+"text": "방금 뭐라고 했어요",
+"intent": "repeat",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00328.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 3.07,
+"set": "domain",
+"ref": "방금 뭐라고 했어요",
+"hyp": "방금 뭐라고 했어요",
+"s": 4.617,
+"errs": [
+0,
+8
+]
+},
+{
+"text": "제이이비인후과의원 일요일에 진료해요",
+"intent": "hospital_hours",
+"hospital": "hd31d24c844",
+"hospital_text": "제이이비인후과의원",
+"bus": null,
+"department": null,
+"file": "00247.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 5.57,
+"set": "domain",
+"ref": "제이이비인후과의원 일요일에 진료해요",
+"hyp": "제이 이비후과와의원 일요일에 진료해요",
+"s": 7.856,
+"errs": [
+2,
+17
+]
+},
+{
+"text": "소나무치과의원 진료 시간이 어떻게 돼요",
+"intent": "hospital_hours",
+"hospital": "h75906be935",
+"hospital_text": "소나무치과의원",
+"bus": null,
+"department": null,
+"file": "00265.wav",
+"voice": "M5",
+"condition": "clean",
+"seconds": 4.33,
+"set": "domain",
+"ref": "소나무치과의원 진료 시간이 어떻게 돼요",
+"hyp": "소나무 치치과의원 어떻게 되요",
+"s": 5.372,
+"errs": [
+7,
+17
+]
+},
+{
+"text": "예솔한의원 진료 예약 도와주세요",
+"intent": "book_hospital",
+"hospital": "h53b5606485",
+"hospital_text": "예솔한의원",
+"bus": null,
+"department": null,
+"file": "00202.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 4.95,
+"set": "domain",
+"ref": "예솔한의원 진료 예약 도와주세요",
+"hyp": "예솔안의원 진료 예약 도와주세요",
+"s": 7.693,
+"errs": [
+1,
+14
+]
+},
+{
+"text": "하나치과의원 전화번호가 몇 번이에요",
+"intent": "call_hospital",
+"hospital": "hce24241fd8",
+"hospital_text": "하나치과의원",
+"bus": null,
+"department": null,
+"file": "00146.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 5.33,
+"set": "domain",
+"ref": "하나치과의원 전화번호가 몇 번이에요",
+"hyp": "하나치과 전화번호가 몇 번이에요",
+"s": 6.134,
+"errs": [
+2,
+16
+]
+},
+{
+"text": "버스가 몇 분 있으면 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00319.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 4.01,
+"set": "domain",
+"ref": "버스가 몇 분 있으면 와요",
+"hyp": "버스가 몇 분 있으면 와요",
+"s": 4.885,
+"errs": [
+0,
+10
+]
+},
+{
+"text": "편안한마디연합신경외과의원 진료 예약 도와주세요",
+"intent": "book_hospital",
+"hospital": "h65febd7494",
+"hospital_text": "편안한마디연합신경외과의원",
+"bus": null,
+"department": null,
+"file": "00198.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 6.43,
+"set": "domain",
+"ref": "편안한마디연합신경외과의원 진료 예약 도와주세요",
+"hyp": "편안한 마디 연합신합신규과 의원 진리약 도와주세요",
+"s": 6.6,
+"errs": [
+5,
+22
+]
+},
+{
+"text": "수성4번 버스가 언제 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": "수성4",
+"department": null,
+"file": "00312.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 3.22,
+"set": "domain",
+"ref": "수성4번 버스가 언제 와요",
+"hyp": "수성사본 언제 와요",
+"s": 4.528,
+"errs": [
+5,
+11
+]
+},
+{
+"text": "보훈병원에 전화 좀 해 주세요",
+"intent": "call_hospital",
+"hospital": "ha3f04853d3",
+"hospital_text": "보훈병원",
+"bus": null,
+"department": null,
+"file": "00128.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 3.39,
+"set": "domain",
+"ref": "보훈병원에 전화 좀 해 주세요",
+"hyp": "보험 병원에 전화 좀 해주세요",
+"s": 4.95,
+"errs": [
+1,
+12
+]
+},
+{
+"text": "참조은병원으로 가 주세요",
+"intent": "go_hospital",
+"hospital": "h53d718c80f",
+"hospital_text": "참조은병원",
+"bus": null,
+"department": null,
+"file": "00094.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 4.1,
+"set": "domain",
+"ref": "참조은병원으로 가 주세요",
+"hyp": "참 좋은 병원 가주세요",
+"s": 4.342,
+"errs": [
+3,
+11
+]
+},
+{
+"text": "장석락내과의원 가는 길 찾아줘",
+"intent": "go_hospital",
+"hospital": "h2009394dd8",
+"hospital_text": "장석락내과의원",
+"bus": null,
+"department": null,
+"file": "00080.wav",
+"voice": "F5",
+"condition": "clean",
+"seconds": 3.81,
+"set": "domain",
+"ref": "장석락내과의원 가는 길 찾아줘",
+"hyp": "장성 낭례과 요원원 길 찾아 줘",
+"s": 4.451,
+"errs": [
+6,
+13
+]
+},
+{
+"text": "원형마취통증의학과의원 진료 예약 도와주세요",
+"intent": "book_hospital",
+"hospital": "hd24d1f5c4c",
+"hospital_text": "원형마취통증의학과의원",
+"bus": null,
+"department": null,
+"file": "00214.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 5.9,
+"set": "domain",
+"ref": "원형마취통증의학과의원 진료 예약 도와주세요",
+"hyp": "원형마취통 최악위원 진료 예약 도와주세요",
+"s": 5.8,
+"errs": [
+5,
+20
+]
+},
+{
+"text": "김태형피부과의원으로 가 주세요",
+"intent": "go_hospital",
+"hospital": "h0965287ec5",
+"hospital_text": "김태형피부과의원",
+"bus": null,
+"department": null,
+"file": "00099.wav",
+"voice": "M5",
+"condition": "elder_sim",
+"seconds": 4.94,
+"set": "domain",
+"ref": "김태형피부과의원으로 가 주세요",
+"hyp": "김태영 피부가 주세요",
+"s": 4.818,
+"errs": [
+6,
+14
+]
+},
+{
+"text": "옥동연합소아과의원에 가려고 해요",
+"intent": "go_hospital",
+"hospital": "h6b3867e136",
+"hospital_text": "옥동연합소아과의원",
+"bus": null,
+"department": null,
+"file": "00010.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 4.28,
+"set": "domain",
+"ref": "옥동연합소아과의원에 가려고 해요",
+"hyp": "옥동연합소 과위원회 가려고 해요",
+"s": 4.86,
+"errs": [
+3,
+15
+]
+},
+{
+"text": "옥동연합소아과의원에 전화 넣어 도",
+"intent": "call_hospital",
+"hospital": "h6b3867e136",
+"hospital_text": "옥동연합소아과의원",
+"bus": null,
+"department": null,
+"file": "00169.wav",
+"voice": "M5",
+"condition": "clean",
+"seconds": 4.1,
+"set": "domain",
+"ref": "옥동연합소아과의원에 전화 넣어 도",
+"hyp": "옥동 연합소와 과의원에 전화 넣어도",
+"s": 6.267,
+"errs": [
+1,
+15
+]
+},
+{
+"text": "정류장에 도착했어요",
+"intent": "arrived",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "00340.wav",
+"voice": "F5",
+"condition": "noisy",
+"seconds": 2.81,
+"set": "domain",
+"ref": "정류장에 도착했어요",
+"hyp": "정류장에 도착했어요",
+"s": 5.444,
+"errs": [
+0,
+9
+]
+},
+{
+"text": "김태형피부과의원 가는 방법 좀 알려 주세요",
+"intent": "go_hospital",
+"hospital": "h0965287ec5",
+"hospital_text": "김태형피부과의원",
+"bus": null,
+"department": null,
+"file": "00030.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 5.73,
+"set": "domain",
+"ref": "김태형피부과의원 가는 방법 좀 알려 주세요",
+"hyp": "김태형 피부과 의원 가는 방법 알려주세요",
+"s": 5.584,
+"errs": [
+1,
+18
+]
+},
+{
+"text": "이레소아청소년과의원 일요일에 진료해요",
+"intent": "hospital_hours",
+"hospital": "ha28fc8f65a",
+"hospital_text": "이레소아청소년과의원",
+"bus": null,
+"department": null,
+"file": "00239.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 6.04,
+"set": "domain",
+"ref": "이레소아청소년과의원 일요일에 진료해요",
+"hyp": "일회 소아 청소년 과의원 일요일에 진료해요",
+"s": 6.812,
+"errs": [
+2,
+18
+]
+},
+{
+"text": "이상엽내과의원 갈라면 우예 가야 되노",
+"intent": "go_hospital",
+"hospital": "h7442c0182f",
+"hospital_text": "이상엽내과의원",
+"bus": null,
+"department": null,
+"file": "00062.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 6.17,
+"set": "domain",
+"ref": "이상엽내과의원 갈라면 우예 가야 되노",
+"hyp": "이상 염념 내과의원 갈라면 우회 가야 되노",
+"s": 6.072,
+"errs": [
+3,
+16
+]
+},
+{
+"text": "집 근처 안과 좀 찾아 주세요",
+"intent": "find_department",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": "안과",
+"file": "00295.wav",
+"voice": "M5",
+"condition": "elder_sim_noisy",
+"seconds": 4.92,
+"set": "domain",
+"ref": "집 근처 안과 좀 찾아 주세요",
+"hyp": "집 근처 찾아주세요",
+"s": 6.884,
+"errs": [
+3,
+11
+]
+},
+{
+"text": "집 근처 통증의학과 좀 찾아 주세요",
+"intent": "find_department",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": "통증의학과",
+"file": "00292.wav",
+"voice": "F5",
+"condition": "noisy",
+"seconds": 4.04,
+"set": "domain",
+"ref": "집 근처 통증의학과 좀 찾아 주세요",
+"hyp": "집 근처 도와 좀 찾아주세요",
+"s": 7.328,
+"errs": [
+5,
+14
+]
+},
+{
+"text": "성서 계대병원에 전화 좀 해 주세요",
+"intent": "call_hospital",
+"hospital": "h9d01b07303",
+"hospital_text": "성서 계대병원",
+"bus": null,
+"department": null,
+"file": "00126.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 5.22,
+"set": "domain",
+"ref": "성서 계대병원에 전화 좀 해 주세요",
+"hyp": "성서 개대병원에 전화 좀 주세요",
+"s": 7.967,
+"errs": [
+2,
+14
+]
+},
+{
+"text": "신세계의원 가는 길 찾아줘",
+"intent": "go_hospital",
+"hospital": "hdb8f98d021",
+"hospital_text": "신세계의원",
+"bus": null,
+"department": null,
+"file": "00070.wav",
+"voice": "F5",
+"condition": "elder_sim_noisy",
+"seconds": 5.13,
+"set": "domain",
+"ref": "신세계의원 가는 길 찾아줘",
+"hyp": "신세계 용가는 찾아줘",
+"s": 5.433,
+"errs": [
+3,
+11
+]
+},
+{
+"text": "아이백안과의원에 전화 넣어 도",
+"intent": "call_hospital",
+"hospital": "h6beb12d61e",
+"hospital_text": "아이백안과의원",
+"bus": null,
+"department": null,
+"file": "00177.wav",
+"voice": "M5",
+"condition": "clean",
+"seconds": 3.75,
+"set": "domain",
+"ref": "아이백안과의원에 전화 넣어 도",
+"hyp": "아이백안과 의원에 전화 넣어 둬",
+"s": 5.531,
+"errs": [
+1,
+13
+]
+},
+{
+"text": "열매한의원에 전화 좀 해 주세요",
+"intent": "call_hospital",
+"hospital": "h8df62308a7",
+"hospital_text": "열매한의원",
+"bus": null,
+"department": null,
+"file": "00125.wav",
+"voice": "M5",
+"condition": "noisy",
+"seconds": 3.86,
+"set": "domain",
+"ref": "열매한의원에 전화 좀 해 주세요",
+"hyp": "열매한 이혼에 전화 좀 해주세요",
+"s": 5.823,
+"errs": [
+2,
+13
+]
+},
+{
+"text": "동강한의원에 전화 좀 해 주세요",
+"intent": "call_hospital",
+"hospital": "h17d6fb27ef",
+"hospital_text": "동강한의원",
+"bus": null,
+"department": null,
+"file": "00122.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 4.86,
+"set": "domain",
+"ref": "동강한의원에 전화 좀 해 주세요",
+"hyp": "동강안 의원에 전화 좀 해주세요",
+"s": 5.736,
+"errs": [
+1,
+13
+]
+},
+{
+"text": "내가 보은한의원에 가야 하는데",
+"intent": "go_hospital",
+"hospital": "h749b17f325",
+"hospital_text": "보은한의원",
+"bus": null,
+"department": null,
+"file": "00034.wav",
+"voice": "F5",
+"condition": "elder_sim",
+"seconds": 4.65,
+"set": "domain",
+"ref": "내가 보은한의원에 가야 하는데",
+"hyp": "내가 판의원에 가야 하는데",
+"s": 4.947,
+"errs": [
+3,
+13
+]
+},
+{
+"set": "cv",
+"ref": "그가 문밖을 나서며 다는 얼굴을 부비 쳤다.",
+"age": "",
+"file": "common_voice_ko_35848552.mp3",
+"hyp": "그가 문밖을 났으며 다른 얼굴을 부비쳤다",
+"s": 6.737,
+"errs": [
+3,
+17
+]
+},
+{
+"set": "cv",
+"ref": "그는 놀라 자세히 보니 그가 찾아가던 동무였다.",
+"age": "",
+"file": "common_voice_ko_35866053.mp3",
+"hyp": "끊은몰라 자세히 보니 그가 찾아갔던 동무였다",
+"s": 6.246,
+"errs": [
+4,
+19
+]
+},
+{
+"set": "cv",
+"ref": "국회의원의 수는 법률로 정하되, 이백인 이상으로 한다.",
+"age": "twenties",
+"file": "common_voice_ko_35904811.mp3",
+"hyp": "국회의원의 수는 법률로 정하되 이백인 이상으로 한다",
+"s": 6.736,
+"errs": [
+0,
+22
+]
+},
+{
+"set": "cv",
+"ref": "어리석은 자로 슬기롭게 하며 젊은 자에게 지식과 근신함을 주기 위한 것이니",
+"age": "twenties",
+"file": "common_voice_ko_35904816.mp3",
+"hyp": "어리석은 자로 슬기롭게 하며 젊은 자에게 지식과 변심함을 주기 위한 것이니",
+"s": 8.056,
+"errs": [
+2,
+31
+]
+},
+{
+"set": "cv",
+"ref": "내 삶을 아이어에 다 갖다 바치면 너는 뭐 해 먹고 사니?",
+"age": "twenties",
+"file": "common_voice_ko_35905257.mp3",
+"hyp": "내 삶을 아이어에다 갖다가 치면 너는 뭐해 먹고사지",
+"s": 8.825,
+"errs": [
+2,
+21
+]
+},
+{
+"set": "cv",
+"ref": "스스로가 형편없다고 생각하지 말라.",
+"age": "twenties",
+"file": "common_voice_ko_35905264.mp3",
+"hyp": "스스로가 형편없다고 생각하지 말라",
+"s": 6.086,
+"errs": [
+0,
+15
+]
+},
+{
+"set": "cv",
+"ref": "그들이 집까지 왔을 때는 어슬어슬한 황혼이었다.",
+"age": "twenties",
+"file": "common_voice_ko_35905371.mp3",
+"hyp": "그들이 집까지 왔을 때는 어스러스란 호응이었다",
+"s": 7.006,
+"errs": [
+6,
+20
+]
+},
+{
+"set": "cv",
+"ref": "웬일인지 집안에 들어앉았기가 답답해서 못 견딜 지경이다.",
+"age": "twenties",
+"file": "common_voice_ko_35905373.mp3",
+"hyp": "웬일인지 집안에 들어안않기가 답답해서 못 견딜 지경이다",
+"s": 6.893,
+"errs": [
+2,
+24
+]
+},
+{
+"set": "cv",
+"ref": "그 기회론을 주장하는 사람은, 유명한 음악 비평가 K씨였었다.",
+"age": "twenties",
+"file": "common_voice_ko_35905374.mp3",
+"hyp": "그 기회로는 저장하는 사람은 유명한 음악 비평과 케이씨였었다",
+"s": 7.363,
+"errs": [
+6,
+25
+]
+},
+{
+"set": "cv",
+"ref": "모든 국민은 법률이 정하는 바에 의하여 납세의 의무를 진다.",
+"age": "twenties",
+"file": "common_voice_ko_35905435.mp3",
+"hyp": "모든 국민은 법률이 정하는 바에 의하여 납세 의무를 진다",
+"s": 6.424,
+"errs": [
+1,
+24
+]
+},
+{
+"set": "cv",
+"ref": "밝은 달은 우리 가슴 일편단심일세",
+"age": "twenties",
+"file": "common_voice_ko_35905909.mp3",
+"hyp": "밝은 다른 우리 가슴 일편 단심일세",
+"s": 5.041,
+"errs": [
+2,
+14
+]
+},
+{
+"set": "cv",
+"ref": "기적이 나타나기를 빌고 바라는 미신 비슷한 생각에 잠겨 보기도 또한 이번이 처음이다.",
+"age": "",
+"file": "common_voice_ko_35922881.mp3",
+"hyp": "기적이 나타나기를 빌고 바라는 미신 비슷한 생각에 잠겨 보기도 또한 이번이 처음이다",
+"s": 5.219,
+"errs": [
+0,
+35
+]
+},
+{
+"set": "cv",
+"ref": "네가 아무리 내 자식 내 자식 해도 아마 네 맘대로는 데려가지를 못하리라.",
+"age": "",
+"file": "common_voice_ko_35923122.mp3",
+"hyp": "네가 아무리 내 자식 내 자식해도 아마 네 맘대로는 대화질 못하리라",
+"s": 5.796,
+"errs": [
+5,
+29
+]
+},
+{
+"set": "cv",
+"ref": "병자의 몸은 벌써 싸늘하게 식었으며 얼굴이 파랗게 되었다.",
+"age": "",
+"file": "common_voice_ko_35923234.mp3",
+"hyp": "병자의 몸은 벌써 싸멸하게 식었으며 얼굴이 파랗게 되었다",
+"s": 7.195,
+"errs": [
+1,
+24
+]
+},
+{
+"set": "cv",
+"ref": "이리하여 주화조로서 탄주는 끝이 났습니다.",
+"age": "",
+"file": "common_voice_ko_35923254.mp3",
+"hyp": "일이하여 주어져로서 단전은 끝이 났습니다",
+"s": 6.665,
+"errs": [
+7,
+18
+]
+},
+{
+"set": "cv",
+"ref": "이렇게 생각한 첫째는 눈을 부릅뜨고 선비를 바라보았다.",
+"age": "",
+"file": "common_voice_ko_35965277.mp3",
+"hyp": "이렇게 생각한 첫째는 눈을 부럽뜨고 선비를 바라보았다",
+"s": 7.205,
+"errs": [
+1,
+23
+]
+},
+{
+"set": "cv",
+"ref": "설령 자네가 돈으로 영숙을 다시 끌어온다고 하세.",
+"age": "teens",
+"file": "common_voice_ko_35971976.mp3",
+"hyp": "설령 자네가 돈으로 영수크를 다시 끌어온다고 하세",
+"s": 6.902,
+"errs": [
+3,
+20
+]
+},
+{
+"set": "cv",
+"ref": "그나마 억지로 골라 내라면 역시 선비일 것이다.",
+"age": "teens",
+"file": "common_voice_ko_35972008.mp3",
+"hyp": "그나마 억지로 골라내라면 역시 선비일 것이다",
+"s": 6.421,
+"errs": [
+0,
+19
+]
+},
+{
+"set": "cv",
+"ref": "대략 한 다스 정도만 주문하려고 해요.",
+"age": "teens",
+"file": "common_voice_ko_35972029.mp3",
+"hyp": "대략 한 다스 정도만 주문하려고 해요",
+"s": 5.284,
+"errs": [
+0,
+15
+]
+},
+{
+"set": "cv",
+"ref": "간난이는 곤하던 차라 한잠 푹 자고 나서 벌떡 일어났다.",
+"age": "teens",
+"file": "common_voice_ko_35972097.mp3",
+"hyp": "갓난이는 고나던 차라 한참 푹 자고 나서 벌떡 일어났다",
+"s": 7.507,
+"errs": [
+4,
+22
+]
+},
+{
+"set": "cv",
+"ref": "굉장하게 큰 가방을 들고 있는걸 보면 아마 붐비는 차 안에",
+"age": "teens",
+"file": "common_voice_ko_35972100.mp3",
+"hyp": "굉장하게 큰 가방을 들고 있는 걸 보면 아마 붐비를 차 안에",
+"s": 6.41,
+"errs": [
+1,
+23
+]
+},
+{
+"set": "cv",
+"ref": "그래서 몽금포에 가서도 오래 있지 못하고 곧 올라왔던 것이다.",
+"age": "teens",
+"file": "common_voice_ko_35972155.mp3",
+"hyp": "그래서 멍근포에 가서도 오래 있지 못하고 곧 올라왔던 것이다",
+"s": 7.501,
+"errs": [
+2,
+25
+]
+},
+{
+"set": "cv",
+"ref": "문제는 목적지에 얼마나 빨리 가느냐가 아니라 그 목적지가 어디냐는 것이다.",
+"age": "",
+"file": "common_voice_ko_36314481.mp3",
+"hyp": "문제는 목적지에 얼마나 빨리 가느냐가 아니라 그 목적지가 어디냐는 것이다",
+"s": 7.356,
+"errs": [
+0,
+31
+]
+},
+{
+"set": "cv",
+"ref": "한참이나 신음하던 어머니는 가슴이 좀 내려간 모양인지 가만히 있다.",
+"age": "twenties",
+"file": "common_voice_ko_36314613.mp3",
+"hyp": "한참이나 쉬는 마던 어머니는 가슴이 좀 내려간 모양인데 가만히 있다",
+"s": 7.412,
+"errs": [
+4,
+28
+]
+},
+{
+"set": "cv",
+"ref": "그러고 영숙을 보는 눈에는 시기의 광채가 번득거리었다.",
+"age": "",
+"file": "common_voice_ko_36394266.mp3",
+"hyp": "그러고 영숙을 보는 눈에는 시기의 광채가 번뜩 거리였다",
+"s": 7.847,
+"errs": [
+2,
+23
+]
+},
+{
+"set": "cv",
+"ref": "부르짖으며 영신의 턱밑을 치받치듯 한다.",
+"age": "fourties",
+"file": "common_voice_ko_36396941.mp3",
+"hyp": "불을 지지면 영신의 턱 밑을 치마 치듯한다",
+"s": 7.511,
+"errs": [
+6,
+17
+]
+},
+{
+"set": "cv",
+"ref": "간난이가 발판을 꾹 눌렀다 놓으니 기계가 정지되었다.",
+"age": "fourties",
+"file": "common_voice_ko_36412917.mp3",
+"hyp": "갓난이가 발판을 꾹 눌렀다 놓으니 기계가 정지되었다",
+"s": 7.956,
+"errs": [
+1,
+22
+]
+},
+{
+"set": "cv",
+"ref": "춘우는 어느덧 저쪽 차에서 이 쪽 차로 옮겨 탔다.",
+"age": "fourties",
+"file": "common_voice_ko_36433059.mp3",
+"hyp": "추는 은어다 저쪽 차에서 이쪽 차로 옮겨 탔다",
+"s": 7.035,
+"errs": [
+5,
+19
+]
+},
+{
+"set": "cv",
+"ref": "무릎이 마주 닿도록 더 부쩍 다가앉는다.",
+"age": "fourties",
+"file": "common_voice_ko_36438706.mp3",
+"hyp": "물흡입 마주 닫도록 더 부쩍 닿아 앉는다",
+"s": 7.447,
+"errs": [
+6,
+16
+]
+},
+{
+"set": "cv",
+"ref": "동혁은 물끄러미 영신을 보다가 말을 계속한다.",
+"age": "twenties",
+"file": "common_voice_ko_36800749.mp3",
+"hyp": "동역은 물구렘이 영신을 보다가 말을 계속한다",
+"s": 6.511,
+"errs": [
+4,
+19
+]
+},
+{
+"set": "cv",
+"ref": "무릇 이를 탐하는 자의 길은 다 이러하여 자기의 생명을 잃게 하느니라",
+"age": "",
+"file": "common_voice_ko_36838370.mp3",
+"hyp": "물은 이를 탐하는 자의 길은 다 이러하여 자기의 생명을 잃게 하느네요",
+"s": 8.1,
+"errs": [
+4,
+28
+]
+},
+{
+"set": "cv",
+"ref": "일평생에 다시 돌아올수 없는 청춘 시기를 어디까지든지 청춘으로 지내 보겠다.",
+"age": "",
+"file": "common_voice_ko_36838372.mp3",
+"hyp": "일평생에 다시 돌아올 수 없는 청춘식이를 어디까지든지 청춘으로 지내보겠다",
+"s": 8.012,
+"errs": [
+2,
+32
+]
+},
+{
+"set": "cv",
+"ref": "문제점을 찾지 말고 해결책을 찾아라.",
+"age": "",
+"file": "common_voice_ko_36838395.mp3",
+"hyp": "문제더며 찾지 말고 해결책을 주더라",
+"s": 6.528,
+"errs": [
+4,
+15
+]
+},
+{
+"set": "cv",
+"ref": "당신이 나가시던 날 저는 공연히 섭섭한 생각으로 하루 종일 울고 지냈 읍니다.",
+"age": "twenties",
+"file": "common_voice_ko_36890292.mp3",
+"hyp": "당신이 나가시던 날 저는 공연이 섭섭한 생각으로 하루 종일 울고 지냈습니다",
+"s": 7.288,
+"errs": [
+2,
+31
+]
+},
+{
+"set": "cv",
+"ref": "싱앗대는 이렇게 말하며 유서방을 곁눈질해 보았다.",
+"age": "",
+"file": "common_voice_ko_36890298.mp3",
+"hyp": "싱아 때는 이렇게 말하며 유서방을 겪는질 해보았다",
+"s": 5.372,
+"errs": [
+4,
+21
+]
+},
+{
+"set": "cv",
+"ref": "크롬 대신 파이어폭스를 사용하여 프라이버시를 지키자.",
+"age": "twenties",
+"file": "common_voice_ko_37018705.mp3",
+"hyp": "크롬 대신 파이어 폭스를 사용하여 프라이버 시를 지키자",
+"s": 6.676,
+"errs": [
+0,
+23
+]
+},
+{
+"set": "cv",
+"ref": "그는 춘우가 거의 시골 사람같이 된 것을 보았다.",
+"age": "twenties",
+"file": "common_voice_ko_37159814.mp3",
+"hyp": "그는 준우가 거의 시골 사람같이 된 것을 보았다",
+"s": 5.853,
+"errs": [
+1,
+19
+]
+},
+{
+"set": "cv",
+"ref": "그만하고 이리와",
+"age": "twenties",
+"file": "common_voice_ko_37159817.mp3",
+"hyp": "그만하고 이리 와",
+"s": 5.171,
+"errs": [
+0,
+7
+]
+},
+{
+"set": "cv",
+"ref": "대저 여호와는 지혜를 주시며 지식과 명철을 그 입에서 내심이며",
+"age": "twenties",
+"file": "common_voice_ko_37159819.mp3",
+"hyp": "대저 여호와는 지혜를 주시며 지식과 명찰을 그 입에서 내심이며",
+"s": 6.004,
+"errs": [
+1,
+26
+]
+},
+{
+"set": "cv",
+"ref": "아씨, 정거장 애들보담 아주 싸게 모셔다 드리겠습니다.",
+"age": "thirties",
+"file": "common_voice_ko_37195158.mp3",
+"hyp": "아시 정거장 애들 보다 아주 싸게 모셔라 드리겠습니다",
+"s": 6.122,
+"errs": [
+3,
+22
+]
+},
+{
+"set": "cv",
+"ref": "김치국부터 마시지 말라",
+"age": "thirties",
+"file": "common_voice_ko_37195177.mp3",
+"hyp": "김치국부터 마시지 말라",
+"s": 4.8,
+"errs": [
+0,
+10
+]
+},
+{
+"set": "cv",
+"ref": "떼내느라 죽다 살았는데",
+"age": "thirties",
+"file": "common_voice_ko_37195192.mp3",
+"hyp": "떼내느라 죽다 살았는데",
+"s": 5.194,
+"errs": [
+0,
+10
+]
+},
+{
+"set": "cv",
+"ref": "말 끝엔 목이 메였다.",
+"age": "thirties",
+"file": "common_voice_ko_37195197.mp3",
+"hyp": "말 끝에 모기 매었다",
+"s": 3.933,
+"errs": [
+5,
+8
+]
+},
+{
+"set": "cv",
+"ref": "선비는 못 들은 체하고 이불을 막 쓰며 무슨 통지가 또 들어온 모양이군 하였다.",
+"age": "thirties",
+"file": "common_voice_ko_37195205.mp3",
+"hyp": "선비는 못 들은 채 하고 이불을 막 쓰며 무슨 통지가 또 들어온 모양이곤 하였다",
+"s": 6.549,
+"errs": [
+2,
+31
+]
+},
+{
+"set": "cv",
+"ref": "그렇습니다.",
+"age": "",
+"file": "common_voice_ko_37211914.mp3",
+"hyp": "그렇습니다",
+"s": 4.641,
+"errs": [
+0,
+5
+]
+},
+{
+"set": "cv",
+"ref": "기천이는 맨 나중에 단장을 짚고 기엄기엄 올라왔다.",
+"age": "twenties",
+"file": "common_voice_ko_37211924.mp3",
+"hyp": "기천이는 맨 나중에 단장을 짓고 기염 기염 올라갔다",
+"s": 6.999,
+"errs": [
+4,
+21
+]
+},
+{
+"set": "cv",
+"ref": "영신은 그 장면이 머릿속에 떠오르기만 해도 가슴이 설레고 얼굴이 화끈화끈 달았다.",
+"age": "twenties",
+"file": "common_voice_ko_37211926.mp3",
+"hyp": "영진은 그 장면이 머릿속에 떠오르기만 해도 가슴이 설레고 얼굴이 화끈화끈 닳았다",
+"s": 9.445,
+"errs": [
+2,
+34
+]
+},
+{
+"set": "cv",
+"ref": "신철이는 우미관 앞에서 오 전짜리 우동 두 그릇을 사먹고 나서야 기운이 났다.",
+"age": "twenties",
+"file": "common_voice_ko_37211936.mp3",
+"hyp": "신철이는 우미관 앞에서 오전자리 우동 두 그릇을 사 먹고 나서야 기운이 났다",
+"s": 8.237,
+"errs": [
+1,
+31
+]
+},
+{
+"set": "cv",
+"ref": "제 그곳을 지배하는 무시무시한 정적",
+"age": "twenties",
+"file": "common_voice_ko_37211943.mp3",
+"hyp": "제 그곳을 지배하는 무시무시한 정적",
+"s": 5.25,
+"errs": [
+0,
+15
+]
+},
+{
+"set": "cv",
+"ref": "평소에는 성이 난 사람처럼 뚜웅허니 남하고 수작 하기도 싫어하면서 술만 들어가면 불평이 쏟아진다.",
+"age": "twenties",
+"file": "common_voice_ko_37211958.mp3",
+"hyp": "평소에는 성인한 사람처럼 뚱허니 남하고 수작하기도 싫어하면서 술만 들어가면 불평이 쏟아진다",
+"s": 9.143,
+"errs": [
+4,
+41
+]
+},
+{
+"set": "cv",
+"ref": "그때 저편에서 회중전등이 번쩍 하고 이리로 왔다.",
+"age": "twenties",
+"file": "common_voice_ko_37211959.mp3",
+"hyp": "그때 저편에서 회전전 등이 번쩍하고 이리로 왔다",
+"s": 7.22,
+"errs": [
+1,
+20
+]
+},
+{
+"set": "cv",
+"ref": "선생님 말씀은 제가 모두 듣고 있었지요.",
+"age": "twenties",
+"file": "common_voice_ko_37597040.mp3",
+"hyp": "선생님 말씀은 제가 모두 듣고 있었지요",
+"s": 5.9,
+"errs": [
+0,
+16
+]
+},
+{
+"set": "cv",
+"ref": "무슨 뜻이에요?",
+"age": "twenties",
+"file": "common_voice_ko_37597065.mp3",
+"hyp": "무슨 뜻이에요",
+"s": 5.108,
+"errs": [
+0,
+6
+]
+},
+{
+"set": "cv",
+"ref": "벽을 새로 감독과 그가 마주 누운 것이 직각 되자 불쾌하였다.",
+"age": "twenties",
+"file": "common_voice_ko_37597066.mp3",
+"hyp": "벽을 새로 감독과 그가 마주 놓은 것이 직각되자 불쾌하였다",
+"s": 7.132,
+"errs": [
+2,
+24
+]
+},
+{
+"set": "cv",
+"ref": "그는 무릎을 금세 꺾어진 것처럼 꿇으며 관머리를 얼싸안는다.",
+"age": "twenties",
+"file": "common_voice_ko_38383611.mp3",
+"hyp": "그는 무릎을 냄새에 꺾어진 것처럼 꾸러며 관머리를 얼서 앉는다",
+"s": 6.806,
+"errs": [
+7,
+25
+]
+},
+{
+"set": "cv",
+"ref": "저는 당신을 다시 만나 뵈 올 수가 없어요.",
+"age": "twenties",
+"file": "common_voice_ko_38383626.mp3",
+"hyp": "저는 당신을 다시 만나 배울 수가 없어요",
+"s": 4.817,
+"errs": [
+2,
+16
+]
+},
+{
+"set": "cv",
+"ref": "신철이는 옥점의 이러한 대답을 듣기 위하여 부러 물었던 것이다.",
+"age": "twenties",
+"file": "common_voice_ko_38998472.mp3",
+"hyp": "신철이는 옥점에 이러한 대답을 듣기 위하여 물어부렀던 것이다",
+"s": 7.363,
+"errs": [
+5,
+26
+]
+},
+{
+"set": "cv",
+"ref": "그, 아들은 할머니 집에 잘 있죠?",
+"age": "twenties",
+"file": "common_voice_ko_39038401.mp3",
+"hyp": "그 아들은 할머니 집에 살 있죠",
+"s": 4.662,
+"errs": [
+1,
+12
+]
+},
+{
+"set": "cv",
+"ref": "첫 번에 삼십전, 둘째 번에 오십전 –",
+"age": "twenties",
+"file": "common_voice_ko_39082018.mp3",
+"hyp": "첫번엔 삼십전 둘째 뻔엔 오십전",
+"s": 5.184,
+"errs": [
+3,
+13
+]
+},
+{
+"set": "cv",
+"ref": "아직도 인천 시가는 뿌연 분위기 속에 잠겨 있었다.",
+"age": "thirties",
+"file": "common_voice_ko_39476345.mp3",
+"hyp": "아직도 인천의 시간은 뿌연 분위기 속에 잠겨 있었다",
+"s": 5.017,
+"errs": [
+3,
+20
+]
+},
+{
+"set": "fleurs",
+"ref": "다리 밑 수직 간격은 15미터이며, 공사는 2011년 8월에 마무리되었으며, 해당 다리의 통행금지는 2017년 3월까지이다.",
+"file": "10015989594226850325.wav",
+"hyp": "다리미 수직 간격은 십 오미터이며 공사는 이천 십 일년 팔월에 마무리되었으며 해당 다리의 통행 금지는 이천 십 칠년 삼월까지이다",
+"s": 6.099,
+"errs": [
+13,
+53
+]
+},
+{
+"set": "fleurs",
+"ref": "\"1940년 8월 15일, 연합군은 프랑스 남부를 침략했고, 이 침략은 \"\"드래군 작전\"\"이라 불렸다. \"",
+"file": "10137428678292478399.wav",
+"hyp": "천 구백 사십년 팔월 십오일 연합군은 프랑스 남부를 침략했고 이 침략은 드래군 작전이라 불렸다",
+"s": 7.366,
+"errs": [
+8,
+38
+]
+},
+{
+"set": "fleurs",
+"ref": "1537년 아순시온(Asunción)이 설립된 이래 파라과이는 토착적인 특징과 정체성을 상당 부분 유지해 왔습니다.",
+"file": "10674428304946245757.wav",
+"hyp": "천 오백 삼십 칠년 아순시온이 설립된 일에 파라과이는 토착적인 특징과 정체성을 상당 부분 유지해 왔습니다",
+"s": 6.392,
+"errs": [
+15,
+49
+]
+},
+{
+"set": "fleurs",
+"ref": "자신의 의견이 아닌 정부의 의견을 듣고 싶을 수도 있지만, 각국 정부의 조언들은 자국민에 맞춰져 있다.",
+"file": "11356572884265750080.wav",
+"hyp": "자신의 의견이 아닌 정부의 의견을 듣고 싶을 수도 있지만 각국 정부의 조언들은 자국민에 맞춰져 있다",
+"s": 5.951,
+"errs": [
+0,
+41
+]
+},
+{
+"set": "fleurs",
+"ref": "아직도 존재하는 것으로 알려진 25개의 던랩 브로드 사이드는 이 문서의 남아있는 가장 오래된 사본이다. 손으로 쓴 원본은 더 이상 남아 있지 않다.",
+"file": "11800040547070956694.wav",
+"hyp": "아직도 존재하는 것으로 알려진 이십 오개의 덜레 브로드사이드는 이 문서에 남아있는 가장 오래된 사본이다 손으로 쓴 원본은 더 이상 남아있지 않다",
+"s": 7.753,
+"errs": [
+6,
+59
+]
+},
+{
+"set": "fleurs",
+"ref": "지역별 및 계절별 악천후 현상에는 폭풍설, 눈보라, 진눈깨비 및 황사 등이 포함됩니다.",
+"file": "12034054612491407259.wav",
+"hyp": "지약별 및 계절별 악천의 현상에는 폭풍설 눈보라 짓눈깨비 및 황사 등이 포함됩니다",
+"s": 7.072,
+"errs": [
+3,
+34
+]
+},
+{
+"set": "fleurs",
+"ref": "야생 아동은 버려지거나 도망치기 전에 심한 아동학대나 트라우마를 경험했을 수 있습니다.",
+"file": "12488893150512482567.wav",
+"hyp": "야생 아동은 버려지거나 도망치기 전엔 심한 아동학대나 트라우마를 경험했을 수 있습니다",
+"s": 6.063,
+"errs": [
+1,
+37
+]
+},
+{
+"set": "fleurs",
+"ref": "또한 많은 사람들이 차량을 소유하게 되면 도로 사고 발생률이 높아지고 이는 더불어 의료서비스 분야에서 손상된 신체를 복구하는 새로운 기술 발전으로 이어진다.",
+"file": "13052653707693087897.wav",
+"hyp": "또한 많은 사람들이 차량을 소유하게 되면 도로 사고 발생률이 높아지고 이는 더불어 의료 서비스 분야에서 손상된 신체를 복구하는 새로운 기술 발전으로 이어진다",
+"s": 7.608,
+"errs": [
+0,
+66
+]
+},
+{
+"set": "fleurs",
+"ref": "\"1940년 8월 15일, 연합군은 프랑스 남부를 침략했고, 이 침략은 \"\"드래군 작전\"\"이라 불렸다. \"",
+"file": "13834428932118942679.wav",
+"hyp": "천 구백 사십년 팔월 십오일 연합군은 프랑스 남부를 침략했고 이 침략은 드래곤 작전이라 불렸다",
+"s": 7.319,
+"errs": [
+9,
+38
+]
+},
+{
+"set": "fleurs",
+"ref": "일부 원자들은 불안정한 핵을 가지고 있으며, 이는 아주 조그마한 외부 영향 혹은 아무 외부 조건 없이도 스스로 분열되는 경향이 있음을 의미한다.",
+"file": "14128479924264909442.wav",
+"hyp": "일부 원자들은 불안정한 핵을 가지고 있으며 이는 아주 조그마한 외부 영향 혹은 아무 외부 조건 없이도 스스로 분열되는 경향이 있음을 의미한다",
+"s": 8.464,
+"errs": [
+0,
+58
+]
+},
+{
+"set": "fleurs",
+"ref": "수소 이온은 전자가 벗겨져 나간 양성자이다. (수소 원자는 양성자 하나와 전자 하나로 구성되므로)",
+"file": "14945311428794587488.wav",
+"hyp": "수소 이혼은 전자가 벗겨서 나간 양성자이다",
+"s": 5.356,
+"errs": [
+23,
+39
+]
+},
+{
+"set": "fleurs",
+"ref": "아직도 이곳에서 살아남은 사람이 많이 있습니다. 여기서 살해당하거나 노동에 시달리다 죽은 소중한 이를 둔 사람은 훨씬 많죠. 유대인이든 그렇지 않든 말입니다.",
+"file": "1524592754713199821.wav",
+"hyp": "아직도 이곳에서 살아남은 사람이 많이 있습니다 여기서 사례당하거나 노동에 시달리다 죽은 소중한 일을 든 사람은 훨씬 많죠 유대인이든 그렇지 않든 말입니다",
+"s": 8.738,
+"errs": [
+5,
+65
+]
+},
+{
+"set": "fleurs",
+"ref": "또한 각 왕조 사이에는 여러 지방으로 분열되어 불안한 시대가 있었습니다. 가장 잘 알려진 시대로는 한나라와 진나라 사이 60년에 해당하는 시기인 삼국 시대입니다.",
+"file": "16632929586162593046.wav",
+"hyp": "또한 각 왕조 사이에는 여러 지방으로 분열되어 불안한 시대가 있었습니다 가장 잘 알려진 시대로는 한나라와 진나라 사이 육십 년에 해당하는 시기인 삼국시대입니다",
+"s": 10.731,
+"errs": [
+2,
+67
+]
+},
+{
+"set": "fleurs",
+"ref": "하지만, 솅겐 존(국경 자유 통행 지역: Schengen zone)은 이런 측면에서 다소 한 나라같이 작용한다.",
+"file": "17739078960574373462.wav",
+"hyp": "하지만 쉔겐조는 이런 측면에서 다소한 나라같이 작용한다",
+"s": 6.097,
+"errs": [
+23,
+44
+]
+},
+{
+"set": "fleurs",
+"ref": "종전 2년이라는 세월이 흐르면서 이전의 동맹국들은 이제 적이 되었고 냉전이 시작되었다.",
+"file": "18100584350038350807.wav",
+"hyp": "종전 이년이라는 세월이 흐르면서 이전에 동맹국들은 이제 적이 되었고 냉전이 시작되었다",
+"s": 7.85,
+"errs": [
+2,
+37
+]
+},
+{
+"set": "fleurs",
+"ref": "그래서 단순히 라벨로 표기했을 가능성이 높다.",
+"file": "2045268469619304680.wav",
+"hyp": "그래서 단순히 라벨로 표기했을 가능성이 높다",
+"s": 8.056,
+"errs": [
+0,
+19
+]
+},
+{
+"set": "fleurs",
+"ref": "미국 체조 협회는 미국 올림픽 위원회의 서한을 지지하며, 미국의 전 운동선수가 안전한 환경을 가질 수 있도록 돕는 올림픽 관계자의 절대적 필요성을 인정합니다.",
+"file": "2055877687366211635.wav",
+"hyp": "미국 체조 협회는 미국 올림픽 위원회의 서한을 지지하며 미국의 전 운동선수가 안전한 환경을 가질 수 있도록 돕는 올림픽 관계자의 절대적 필요성을 인정합니다",
+"s": 9.721,
+"errs": [
+0,
+65
+]
+},
+{
+"set": "fleurs",
+"ref": "또한 혁명 이후 직업들은 모든 남성 지원자에게 개방되어 가장 야망있고 성공 지향적인 사람들이 성공할 수 있는 길을 열어 주었습니다.",
+"file": "292637203991053640.wav",
+"hyp": "또한 혁명 이후 직업들은 모든 남성 지원자에게 개방되어 가장 야망 있고 성공 지향적인 사람들이 성공할 수 있는 길을 열어주었습니다",
+"s": 7.692,
+"errs": [
+0,
+54
+]
+},
+{
+"set": "fleurs",
+"ref": "가장 쉽게 접근할 수 있는 식물성 자원은 잎이나 콩과 식물의 단백질이지만, 이들은 조리를 하지 않으면 우리와 같은 영장류가 소화하기 어렵습니다.",
+"file": "3274155049838471930.wav",
+"hyp": "가장 쉽게 접근할 수 있는 식물성 자원은 잎이나 콩과 식물의 단백질이지만 이들은 조리를 하지 않으면 우리야 같은 영장류가 소화하기 어렵습니다",
+"s": 8.24,
+"errs": [
+1,
+59
+]
+},
+{
+"set": "fleurs",
+"ref": "단순하면서도 특히 여름철에 인기 있는 저녁식사는 치즈나 참치 등과 같은 손쉽게 구할 수 있는 양념과 토마토, 올리브오일을 곁들인 빵인 파 엠브 올리입니다.",
+"file": "3795843093444241119.wav",
+"hyp": "단순하면서도 특히 여름철에 인기 있는 저녁식사는 치즈나 참치등과 같은 손쉽게 구할 수 있는 양념과 토마토 올리브 오일을 곁들인 빵인 파 앰브 올리입니다",
+"s": 9.489,
+"errs": [
+1,
+63
+]
+},
+{
+"set": "fleurs",
+"ref": "소방 구조 대원들이 결국 오후 11시 35분까지 불을 껐다.",
+"file": "4146578248356287830.wav",
+"hyp": "소방 구조대원들이 결국 오후 열한 시 삼십오 분까지 불을 껐다",
+"s": 6.036,
+"errs": [
+5,
+24
+]
+},
+{
+"set": "fleurs",
+"ref": "같은 달에 또 다른 여객기가 마샤드 공항에서 활주로를 벗어나 벽에 충돌하여 17명의 사망자가 발생했습니다.",
+"file": "441536388714712162.wav",
+"hyp": "같은 달에 또 다른 여객기가 마샤드 공항에서 활주로를 벗어나 벽에 충돌하여 열 일곱 명의 사망자가 발생했습니다",
+"s": 7.539,
+"errs": [
+3,
+45
+]
+},
+{
+"set": "fleurs",
+"ref": "\"알려진 바에 따르면 그는 20대라고 한다. 성명서에서 비버는 \"\"제가 비록 그 비극적인 사건 현장에 있지 않았고 직접적인 관련도 없기는 해도, 희생자의 가족들을 위해 위로와 기도를 전합니다.\"\" \"",
+"file": "5725159623319486114.wav",
+"hyp": "알려진 바에 따르면 그는 이십대라고 한다 성명서에서 비번은 제가 비록 그 비극적인 사건 현장에 있지 않았고 직접적인 관련도 없기는 해도 희생자의 가족들을 위해 위로와 기도를 전합니다",
+"s": 8.494,
+"errs": [
+4,
+76
+]
+},
+{
+"set": "fleurs",
+"ref": "해당 도서 지역에서는 영국 통화와 미국 통화는 사용할 수 있지만 신용카드는 사용할 수 없습니다. 허용되는 결제 수단이 무엇인지 결정하려면 미리 소유주에게 확인하시기 바랍니다.",
+"file": "6325832913024942422.wav",
+"hyp": "해당 도서 지역에서는 영국 통화와 미국 통화는 사용할 수 있지만 신용카드는 사용할 수 없습니다 허용되는 결제수단이 무엇인지 결정하려면 미리 소유주에게 확인하시기 바랍니다",
+"s": 7.403,
+"errs": [
+0,
+73
+]
+},
+{
+"set": "fleurs",
+"ref": "건조한 두 분말을 함께 휘저은 후에 물에 젖은 깨끗한 손으로 공에 짜 넣는다.",
+"file": "6785695183770636457.wav",
+"hyp": "건조한 두분말을 함께 휘젓은 후에 물에 젖은 깨끗한 손으로 공에 짜넣는다",
+"s": 7.521,
+"errs": [
+1,
+30
+]
+},
+{
+"set": "fleurs",
+"ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+"file": "7283837699454462182.wav",
+"hyp": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성인지에 따라 색이 변합니다",
+"s": 4.662,
+"errs": [
+4,
+36
+]
+},
+{
+"set": "fleurs",
+"ref": "골동품에 대한 보편적인 정의는 존재하지 않습니다. 몇 조세국에서는 100년 이상 오래된 제품을 골동품으로 분류합니다.",
+"file": "7358406462466402688.wav",
+"hyp": "골동품에 대한 보편적인 정의는 존재하지 않습니다 몇 조세국에서는 백 년 이상 오래된 제품을 골동품으로 분류합니다",
+"s": 5.728,
+"errs": [
+3,
+50
+]
+},
+{
+"set": "fleurs",
+"ref": "마찬가지로, 솅겐 비자를 소지하면 각 솅겐 회원국에 개별적으로 비자를 신청할 필요가 없으므로 시간, 비용 및 서류 작업이 줄어듭니다.",
+"file": "7368429229367809282.wav",
+"hyp": "마찬가지로 생견비자를 소지하면 각 생견회원국에 개별적으로 비자를 신청할 필요가 없으므로 시간 비용 및 서류 작업이 줄어듭니다",
+"s": 6.435,
+"errs": [
+4,
+54
+]
+},
+{
+"set": "fleurs",
+"ref": "참석한 인원수가 너무 많은 나머지 대부분이 성 베드로 광장에서 치러진 장례식에 입장할 수 없었습니다.",
+"file": "8380061103104689086.wav",
+"hyp": "참석한 인원수가 너무 많은 나머지 대부분이 성 배드로 광장에서 치러진 장례식에 입장할 수 없었습니다",
+"s": 6.271,
+"errs": [
+1,
+42
+]
+},
+{
+"set": "fleurs",
+"ref": "\"하지만 적도에서 몇 도 정도에 위치한 \"\"고열대\"\" 지방에 놓이게 되면, 높은 기온(항상 높음)과 강한 태양의 내리쬠(드물지만 하늘이 맑을 때)을 상대해야 할 것입니다.\"",
+"file": "9211385852971097630.wav",
+"hyp": "하지만 적도에서 몇 도 정도에 위치한 고열 때 지방에 놓이게 되면 높은 기온과 강한 태양의 뇌 리쨈을 상대해야 할 것입니다",
+"s": 6.101,
+"errs": [
+17,
+63
+]
+},
+{
+"set": "zeroth",
+"ref": "차 문이 종잇장처럼 얇지 않으니 문 두께 스물 센티미터를 빼면 실제 승 하차 여유 공간은 스물 센티미터라는 계산이 나옵니다",
+"file": "zeroth-1",
+"hyp": "차처럼 얕지 않으니 두 문 두께 스물 센티미터를 빼면 실제 승차 여유 공간은 스물 센티미터라는 기산이 나옵니다",
+"s": 9.396,
+"errs": [
+9,
+50
+]
+},
+{
+"set": "zeroth",
+"ref": "평소 오전 아홉 시 에서 오후 일곱 시까지 일하면 하루 이 만원 정도를 번다",
+"file": "zeroth-4",
+"hyp": "평소 오전 아홉 시에서 오후 일곱 시까지 일하면 하루 이만 원 정도를 번다",
+"s": 7.09,
+"errs": [
+0,
+29
+]
+},
+{
+"set": "zeroth",
+"ref": "하지만 싫증 나면 버리면 그만이라는 식의 사고방식은 단지 물건에만 영향을 미치는 데서 그치지 않습니다",
+"file": "zeroth-11",
+"hyp": "하지만 실직 나면 버리면 그만이라는 식의 사고방식은 단지 물건에만 영향을 미치는 데서 그치지 않습니다",
+"s": 7.56,
+"errs": [
+2,
+43
+]
+},
+{
+"set": "zeroth",
+"ref": "지난달 사 일 고서점가인 도쿄의 간다진보 정 한국 서적 전문 북카페 책거리에서는 미생의 일본 팬들이 모임을 가졌다",
+"file": "zeroth-13",
+"hyp": "지난달 사일 고서점 가인 도쿄에 간다 진보정 한국서점 전문 부카페 책거리에서는 미생의 일본 팬들이 모임을 가졌다",
+"s": 8.617,
+"errs": [
+3,
+47
+]
+},
+{
+"set": "zeroth",
+"ref": "경기 성남중원은 새누리당에서 십 칠 십 팔 대 국회의원을 지낸 신상진 당협위원장이 후보로 꼽힌다",
+"file": "zeroth-14",
+"hyp": "경기 성남 중원은 새누리당에서 십 칠 십 팔 때 국회의원을 지낸 신상진 당엽 위원장이 후보로 꼽힌다",
+"s": 7.217,
+"errs": [
+2,
+40
+]
+},
+{
+"set": "zeroth",
+"ref": "이날 박창진 사무장은 내 지인으로부터 메신저 연락이 왔는데 나에 대한 찌라시가 돌고 있다고 한다고 전했다",
+"file": "zeroth-15",
+"hyp": "이날 박창진 사무장은 내 지인으로부터 메신저 연락이 왔는데 나에 대한 찌라시가 돌고 있다고 한다고 전했다",
+"s": 7.102,
+"errs": [
+0,
+44
+]
+},
+{
+"set": "zeroth",
+"ref": "이천 오 년에 실시된 한 뉴스 여론 조사에 따르면 미국인의 오십 일 퍼센트는 진화론을 믿지 않는다",
+"file": "zeroth-32",
+"hyp": "이천 오 년에 실시한 뉴스 여론 조사에 따르면 미국인의 오십 일 퍼센트는 줄어놓진 화론을 믿지 않는다",
+"s": 7.258,
+"errs": [
+4,
+39
+]
+},
+{
+"set": "zeroth",
+"ref": "강남구는 해명 자료에 일부 언론에서 강남구가 제주 세종과 같은 특별자치구로 독립을 원하는 것과 같이 보도돼 지역이기주의로 몰리는 상황을 더 이상 간과할 수 없다고 적었습니다",
+"file": "zeroth-48",
+"hyp": "강남군의 해명 자료에 일부 언론에서 강남구가 제주 세종과 같은 특별자책으로 독립을 원하는 것과 같이 보도된 지역 이기주의로 몰리는 상황을 더 이상 감가할 수 없다고 적었습니다",
+"s": 7.974,
+"errs": [
+7,
+73
+]
+},
+{
+"set": "zeroth",
+"ref": "외국인 지휘자 영입도 방안이기는 하나 이 부분은 논의에서 선임까지 상당한 시일이 걸리는 선택지다",
+"file": "zeroth-52",
+"hyp": "외국인 지휘자 영입도 방안이기는 하나 이 부분은 논의에서 선임까지 상당한 시일이 걸리는 선택지다",
+"s": 7.093,
+"errs": [
+0,
+41
+]
+},
+{
+"set": "zeroth",
+"ref": "손재주가 별로 없는 사람들은 처음에 자주 상처를 입었을 것입니다",
+"file": "zeroth-60",
+"hyp": "손재주가 별로 없는 사람들은 처음에 자주 산 처를 입었을 것입니다",
+"s": 5.841,
+"errs": [
+1,
+27
+]
+},
+{
+"set": "zeroth",
+"ref": "한 중견검사는 우리나라 대기업들은 엄청난 현안들이 존재한다",
+"file": "zeroth-68",
+"hyp": "한중년 검사는 우리나라 대기업들은 엄청난 현안들이 존재한다",
+"s": 5.976,
+"errs": [
+1,
+26
+]
+},
+{
+"set": "zeroth",
+"ref": "정신병원은 의료급여 예산을 지급받는 방법으로 수익을 얻기 때문에 정신병상수는 당연히 수익으로 연결될 수밖에 없다",
+"file": "zeroth-107",
+"hyp": "정신병원은 의료급여 예산을 지급받는 방법으로 수익을 얻기 때문에 정신병성 수는 당연히 수익으로 연결될 수밖에 없다",
+"s": 8.06,
+"errs": [
+1,
+49
+]
+},
+{
+"set": "zeroth",
+"ref": "잘못된 것 알았을 때 부조리할 때 용기를 낼 수 있는게 교육의 목적 아니냐 고 발언해 청중의 박수를 받았다",
+"file": "zeroth-110",
+"hyp": "잘못된 걸 알았을 때 부조리할 때 용기를 낼 수 있는 게 교육의 목적 아니냐고 발언에 청중의 박수를 받았다",
+"s": 8.085,
+"errs": [
+2,
+42
+]
+},
+{
+"set": "zeroth",
+"ref": "노효동 특파원 미국 최대의 방산업체인 록히드마틴이 지난 이십 구 일 한 미 양국이 사드 문제를 논의 중이라고 했던 주장을 하루 만에 뒤집었다",
+"file": "zeroth-112",
+"hyp": "노요동 특파원 미국 최대 방사업체인 로켓 마틴이 지난 이십 구일 한미 양국이 싸도 문제를 논의 중이라고 했던 주장을 하루 만에 뒤집었다",
+"s": 8.96,
+"errs": [
+8,
+57
+]
+},
+{
+"set": "zeroth",
+"ref": "분명히 배당률이 크게 변할 때는 무슨 일이 일어나고 있다는 얘기였다고 밝혔다",
+"file": "zeroth-113",
+"hyp": "분명히 배당률이 크게 변할 때는 무슨 일이 일어나고 있다는 얘기였다고 밝혔다",
+"s": 5.476,
+"errs": [
+0,
+32
+]
+},
+{
+"set": "zeroth",
+"ref": "현재 백화점과 영화관 등은 오픈해 영업하고 있고 테마파크 및 아파트 등의 공사는 이천 십 팔 년 완공을 목표로 진행돼 왔다",
+"file": "zeroth-117",
+"hyp": "현재 백화점과 영화관 등은 오픈에 영업하고 있고 테마파크 및 아파트 등의 공사는 이천 십 팔 년 완공을 목표로 진행되어 왔다",
+"s": 9.127,
+"errs": [
+3,
+49
+]
+},
+{
+"set": "zeroth",
+"ref": "또한 박 전 대통령 측은 앞으로 검찰 수사와 관련해 수사 내용에 대한 입장뿐 아니라 변호인단의 활동 상황 등도 소상하게 공개한다는 방침이다",
+"file": "zeroth-118",
+"hyp": "또한 박 전 대통령 측은 앞으로 검찰 수사와 관련해 수사 내용에 대한 입장뿐 아니라 변호인단의 활동 상황 등도 소상하게 공개한다는 방식이다",
+"s": 6.34,
+"errs": [
+1,
+57
+]
+},
+{
+"set": "zeroth",
+"ref": "한 잔의 커피가 소비자에게 전해지기 위해선 여러 차례의 공정을 거쳐야 한다",
+"file": "zeroth-119",
+"hyp": "한 잔의 커피가 소비자에게 전해지기 위해선 여러 차례의 공정을 거쳐야 한다",
+"s": 6.515,
+"errs": [
+0,
+31
+]
+},
+{
+"set": "zeroth",
+"ref": "노예로 끌려 온 많은 사람들은 쇠사슬에 묶여 구타를 당하고 낙인이 찍혔으며 그 후 네 킬로미터에 달하는 노예의 길을 걸어가야 했습니다",
+"file": "zeroth-130",
+"hyp": "노예로 끌려온 많은 사람들은 회사실에 묶여 구차를 당하고 낙인이 찍혔으며 그 후 네 킬로미터에 달아는 노예의 길을 걸어가야 했습니다",
+"s": 8.205,
+"errs": [
+4,
+55
+]
+},
+{
+"set": "zeroth",
+"ref": "불이 시작된 십 삼 층 집 주인 이모씨와 이씨의 막내딸 이모양이 숨진 채 발견됐고 화재 당시 일 층으로 추락했던 이씨의 둘째딸도 병원으로 이송됐지만 끝내 숨을 거뒀다",
+"file": "zeroth-136",
+"hyp": "불이 시작된 십 삼층 집주인 이모 씨와 이 씨의 막내딸 이모 양이 순진체 발견됐고 화재 당시 일층으로 추락했던 이 씨의 둘째 딸도 병원으로 이송됐지만 끝내 숨을",
+"s": 13.297,
+"errs": [
+5,
+67
+]
+},
+{
+"set": "zeroth",
+"ref": "근데 여전히 세월호 일곱 시간에 대해서는 미궁이거든요",
+"file": "zeroth-148",
+"hyp": "근데 여전히 세월 후 일곱 시간에 대해서는 미궁이거든요",
+"s": 6.881,
+"errs": [
+1,
+23
+]
+},
+{
+"set": "zeroth",
+"ref": "박 대통령은 위민관 삼 층 영상국무회의실에서 참모들과 머리를 맞대고 정국 수습책을 논의한다고 한다",
+"file": "zeroth-162",
+"hyp": "박 대통령은 위민관 삼층 영상 국무회의실에서 참모들과 머리를 맞대고 전국 수습책을 논의한다고 한다",
+"s": 7.943,
+"errs": [
+1,
+42
+]
+},
+{
+"set": "zeroth",
+"ref": "탄수화물이 많이 들어간 음식을 짙은 갈색이 될 때까지 튀기거나 부쳐서 먹으면 발암 위험이 커진다는 경고가 잇따르고 있습니다",
+"file": "zeroth-176",
+"hyp": "탄소화물이 많이 들어간 음식을 짙은 갈색이 될 때까지 튀기거나 붙여서 먹으면 발암 위험이 커진다는 경고가 잇따르고 있습니다",
+"s": 8.783,
+"errs": [
+3,
+52
+]
+},
+{
+"set": "zeroth",
+"ref": "여기에 미쓰비시자동차의 스캔들까지 겹치면선 일본 기업의 윤리의식에 대한 비판이 거세지고 있다",
+"file": "zeroth-194",
+"hyp": "여기에 미스비시 자동차의 스캔들까지 겹치면서 일본 기업의 윤류의식에 대한 비판이 거세지고 있다",
+"s": 6.962,
+"errs": [
+3,
+41
+]
+},
+{
+"set": "zeroth",
+"ref": "세계암연구재단은 매주 붉은 고기 요리 섭취를 오백 그램 으로 제한할 것을 권한 바 있다",
+"file": "zeroth-195",
+"hyp": "세계 암 연구 재단은 매주 붉은 고기 요리 섭취를 오백 그람으로 제한할 것을 권한 바 있다",
+"s": 7.935,
+"errs": [
+1,
+35
+]
+},
+{
+"set": "zeroth",
+"ref": "특히 올해 들어 성범죄 공무원에 감경 비율이 크게 늘어났다",
+"file": "zeroth-199",
+"hyp": "특히 올해 들어 성범죄 공무원의 감경 비율이 크게 늘어났다",
+"s": 5.457,
+"errs": [
+1,
+24
+]
+},
+{
+"set": "zeroth",
+"ref": "떴다방 분양권 불법전매 다운계약서 등에 대한 단속을 피해서다",
+"file": "zeroth-213",
+"hyp": "떴다방 분량건 불법정매 다운 계약서 등에 대한 단속을 피해서다",
+"s": 5.498,
+"errs": [
+3,
+26
+]
+},
+{
+"set": "zeroth",
+"ref": "유재환 잠원 한신 부동산 대표는 서초 잠원동에 신규 물량이 없는 상황에서 전셋값이 많이 올랐지만 이마저도 빠르게 소진되고 있다고 말했다",
+"file": "zeroth-216",
+"hyp": "유재한 자만 한신 부동산 대표는 서초 자문동에 신규물량이 없는 상황에서 전세값이 많이 올랐지만 이마저도 빠르게 소진되고 있다고 말했다",
+"s": 8.971,
+"errs": [
+6,
+57
+]
+},
+{
+"set": "zeroth",
+"ref": "김 내정자는 불법 부당한 행위를 하지 않았다 하더라도 국민 눈높이에 맞춰 나가는게 맞는데 미흡한 점이 있었다면 송구스럽다며 가혹한 자세로 몸가짐을 다시 하도록 하겠다고 말했다",
+"file": "zeroth-221",
+"hyp": "김 내정자는 불법 부당한 행위를 하지 않았다 하더라도 국민 눈높이에 맞춰 나가는 게 맞는데 미흡한 점이 있었다면 송구스럽다며 가혹한 자세로 몸가짐을 다시 하도록 하겠다고 말했다",
+"s": 9.318,
+"errs": [
+0,
+74
+]
+},
+{
+"set": "zeroth",
+"ref": "유 의원의 부친인 유 전 의원은 판사 시절 당시 박정희 정권 반대 시위를 주도한 운동권 학생을 석방하는 판결을 내렸다가 천 구백 칠십 삼 년 재임용에 탈락하면서 법복을 벗었다",
+"file": "zeroth-224",
+"hyp": "유의원에 붙이는 유전 의원은 판사시절 당시 박정희 정권 반대시위를 주도한 운동권 학생을 석방하는 판결을 내렸다가 천 구백 칠십 삼 년 재인용에 탈락하면서 벅벅을",
+"s": 8.946,
+"errs": [
+10,
+70
+]
+},
+{
+"set": "zeroth",
+"ref": "이 때문에 국가정보원 주도로 이천 십 사 년 초부터 청와대를 포함해 정부 고위직 공무원들에게 보안폰이 지급되기도 했다",
+"file": "zeroth-228",
+"hyp": "일 때문에 국가정보원 주도로 이천 십사 년 초부터 청와대를 포함해 정부 고의지 공무원들에게 보안폰이 지급되기도 했다",
+"s": 8.019,
+"errs": [
+3,
+49
+]
+},
+{
+"set": "zeroth",
+"ref": "오히려 그는 사람들이 이 문제에 대해 서로 다른 결정을 내릴 수 있다는 사실을 인정하였습니다",
+"file": "zeroth-230",
+"hyp": "오히려 그는 사람들이 이 문제에 대해 서로 다른 결정을 내릴 수 있다는 사실을 인정하였습니다",
+"s": 5.849,
+"errs": [
+0,
+38
+]
+},
+{
+"set": "zeroth",
+"ref": "그러던 어느 날 뜻밖의 사건이 벌어져 이 도시와 일본 전체가 새로운 전기를 맞게 되었습니다",
+"file": "zeroth-235",
+"hyp": "너는 할 뜻밖에 사건이 벌어져 이 도시와 일본 전체가 새로운 전기를 맞게 되었습니다",
+"s": 5.35,
+"errs": [
+7,
+37
+]
+},
+{
+"set": "zeroth",
+"ref": "혹시 경찰에 알려졌다가 아들이 잘못되면 어쩌나하는 걱정 때문이었다",
+"file": "zeroth-241",
+"hyp": "혹시 경찰에 알려줬다가 아들이 잘못되면 어쩌나 하는 걱정 때문이었다",
+"s": 5.593,
+"errs": [
+1,
+29
+]
+},
+{
+"set": "zeroth",
+"ref": "땅콩보트 운영업체와 모터보트 운전자는 운영허가와 운전면허는 갖춘 것으로 확인됐다",
+"file": "zeroth-249",
+"hyp": "땅콩보트 운영업체와 모터보트 운전자는 운영 허가와 운전면허는 갖춘 것으로 확인됐다",
+"s": 7.543,
+"errs": [
+0,
+36
+]
+},
+{
+"set": "zeroth",
+"ref": "여호와의 자비가 없었다면 지금쯤 나는 어떻게 되었을 것입니까",
+"file": "zeroth-253",
+"hyp": "여호와의 자비가 없었다면 지금쯤 나는 어떻게 되었을 것입니까",
+"s": 5.476,
+"errs": [
+0,
+26
+]
+},
+{
+"set": "zeroth",
+"ref": "애플 입장에선 이천 십 이 년 맥북 프로 레티나 버전 이후 처음으로 맥북 디자인을 확 바꿨다",
+"file": "zeroth-270",
+"hyp": "애플 입장에서는 이천 십이 년 맥북 프로 엘티나 버전 이후 처음으로 맥북 디자인을 확 바꿨다",
+"s": 10.114,
+"errs": [
+3,
+36
+]
+},
+{
+"set": "zeroth",
+"ref": "재발 완화형과는 달리 재발기와 재발기 사이에도 병이 진행된다",
+"file": "zeroth-277",
+"hyp": "재발 원화형과는 달리 재발기와 재발기 사이에도 병이 진행된다",
+"s": 7.089,
+"errs": [
+1,
+26
+]
+},
+{
+"set": "zeroth",
+"ref": "공정위는 이천 십 삼 년 유통산업발전법 개정을 근거로 이 공약이 이행된 것으로 평가했다",
+"file": "zeroth-283",
+"hyp": "공정위는 이천 십삼 년 유통산업발전법 개정을 근거로 이 공약이 이행된 것으로 평가했다",
+"s": 6.099,
+"errs": [
+0,
+36
+]
+},
+{
+"set": "zeroth",
+"ref": "이천 십 오 년에는 전국 모든 대학을 평가해 오 등급으로 나누고 등급에 따라 정원감축을 추진했다",
+"file": "zeroth-284",
+"hyp": "이천십오 년에는 전국 모든 대학을 평가해 모든 급으로 나누고 등급에 따라 정원 감축을 추진했다",
+"s": 6.416,
+"errs": [
+2,
+39
+]
+},
+{
+"set": "zeroth",
+"ref": "새로 길들이기 시작한 유익한 습관이 정착되기까지는 보통 시간이 걸리는데 수주에서 수개월이 걸리기도 합니다",
+"file": "zeroth-291",
+"hyp": "새로 길들이기 시작한 유익한 습관이 정착되기까지는 보통 시간이 걸리는데 수주에서 수개월이 걸리기도 합니다",
+"s": 7.019,
+"errs": [
+0,
+46
+]
+},
+{
+"set": "zeroth",
+"ref": "그러니까 우리가 상상해 보시면 아시겠지만 우리가 해외 나가면 기껏 갖고 나가면 일 만 불이에요",
+"file": "zeroth-302",
+"hyp": "그러니까 우리가 상상해보시면 아시겠지만 우리가 해외 나가면 기껏 갖고 나가는 일만 불이에요",
+"s": 5.341,
+"errs": [
+1,
+39
+]
+},
+{
+"set": "zeroth",
+"ref": "이 생활 방식을 추구하는 남성들은 자기 자신 특히 자신의 외모에 지나치게 많은 주의를 기울인다",
+"file": "zeroth-311",
+"hyp": "이 생활 방식을 추구하는 남성들은 자기 자신 특히 자신의 외모에 지나치게 많은 주의를 기울인다",
+"s": 5.602,
+"errs": [
+0,
+39
+]
+},
+{
+"set": "zeroth",
+"ref": "아이를 맡길 곳이 없는데 어린이집 측은 몇 달 간 옮길 곳을 찾았지만 주민들이 아이들 소음에 반대하는데다 까다로운 어린이집 설치기준을 맞출 방법이 없었다고 말합니다",
+"file": "zeroth-332",
+"hyp": "아이를 맡길 곳이 없는데 어린이집 측은 몇 달간 옮길 곳을 찾았지만 주민들이 아이들 소음에 반대하는 데다 까다로운 어린이집 설치 기준을 맞출 방법이 없었다고 말합니다",
+"s": 7.258,
+"errs": [
+0,
+69
+]
+},
+{
+"set": "zeroth",
+"ref": "영국 생태학 및 수문학 연구소의 스티븐 레드패스와 그의 동료들은 영국 북부의 킬더 숲에 사는 스물 두 마리의 올빼미를 연구하였다",
+"file": "zeroth-333",
+"hyp": "영국 생태학 및 수문학 연구소의 스티븐 레드패스와 그의 동료들은 영국 북부의 킬더스페사는 스물 두마리의 올빼미를 연구하였다",
+"s": 7.595,
+"errs": [
+2,
+53
+]
+},
+{
+"set": "zeroth",
+"ref": "약 백 명의 성경 연구생이 포즈디쇼브체 마을에서 모였습니다",
+"file": "zeroth-346",
+"hyp": "약 백 명의 성경 연구생이 포즈디 쇼 부채 마을에서 모였습니다",
+"s": 5.609,
+"errs": [
+2,
+25
+]
+},
+{
+"set": "zeroth",
+"ref": "지 씨는 작년 시 월 십 팔 일 필리핀 중부 관광도시 앙헬레스 자택 근처에서 몸값을 노린 마약 단속 경찰관들에 의해 경찰청으로 끌려가 살해된 사실이 최근 드러났다",
+"file": "zeroth-351",
+"hyp": "지시는 작년 시월 십팔일 필리핀 중부 관광 도시 앙헬레스 자택 근처에서 몸값에 노린 마약 단속 경찰관들에 의해 경찰청으로 끌려가 사례된 사실이 최근 드러�",
+"s": 7.922,
+"errs": [
+6,
+65
+]
+},
+{
+"set": "zeroth",
+"ref": "왕융은 이들 여학생을 수차례에 걸쳐 연속으로 성폭행함으로써 피해자 심신에 큰 손상을 안겼다",
+"file": "zeroth-356",
+"hyp": "왕용은 이들 여학생을 수차례에 걸쳐 연속으로 성폭행함으로써 피해자 심신에 큰 손상을 안겼다",
+"s": 8.755,
+"errs": [
+1,
+39
+]
+},
+{
+"set": "zeroth",
+"ref": "뉴스 일 중국 온라인 쇼핑몰 시장의 성장에 힘입어 택배 물동량이 크게 늘자 이에 따른 택배 쓰레기 문제가 조명되고 있다",
+"file": "zeroth-369",
+"hyp": "뉴스의 중국 온라인 쇼핑몰 시장의 성장의 힘이고 택배 물통량이 크게 늘자 이에 따른 택배 쓰레기 문제가 조명되고 있다",
+"s": 10.383,
+"errs": [
+5,
+48
+]
+},
+{
+"set": "zeroth",
+"ref": "초등학교부터 대학교까지 십 육 년의 교육을 받는 것처럼 직장에 다니는 것은 나에게 당연한 일로 받아들여졌다",
+"file": "zeroth-371",
+"hyp": "초등학교부터 대학교까지 십육 년의 교육을 받는 것처럼 직장에 다니는 것은 나에게 당연한 일로 받아들여졌다",
+"s": 6.702,
+"errs": [
+0,
+45
+]
+},
+{
+"set": "zeroth",
+"ref": "사실 그분은 자신을 제 병아리들을 날개 아래 모으는 어미 닭에 비하기까지 하셨습니다",
+"file": "zeroth-389",
+"hyp": "사실 그 분은 자신을 제 병아리들을 날개하려 모은 어미닥에 피하기까지 하셨습니다",
+"s": 5.84,
+"errs": [
+6,
+35
+]
+},
+{
+"set": "zeroth",
+"ref": "사회 진출을 앞둔 대학생이 금융 관련 지식이 부족해 사기에 연루되는 일을 막고 다양한 금융상품에 대한 지식을 알리기 위한 목적이다",
+"file": "zeroth-390",
+"hyp": "사회 진출을 앞둔 대학생이 금융 관련 지식이 부족해 사기에 연류되는 일을 막고 다양한 금융상품에 대한 지식을 알리기 위한 목적이다",
+"s": 8.002,
+"errs": [
+1,
+54
+]
+},
+{
+"set": "zeroth",
+"ref": "그는 당헌개정을 최고위서 결정하면 최종적으로 당헌에 반영되는 것이다",
+"file": "zeroth-391",
+"hyp": "그는 당원 계정을 최고비서 결정하면 최종적으로 당원에 반영되는 것이다",
+"s": 5.253,
+"errs": [
+4,
+30
+]
+},
+{
+"set": "zeroth",
+"ref": "실제 우리은행은 오 월 모바일 전용 중금리 대출상품 위비뱅크를 출시했다가 한달만에 이십 대에 대해서만 대출한도를 원래의 절반인 오백 만원으로 줄였다",
+"file": "zeroth-392",
+"hyp": "실제 우리은행은 오 월 모바일 전용 중금리 대출 상품 위비뱅크를 출시했다가 한 달 반에 이십 대에 대해서만 대출한도로 원래 절반인 오백만 원으로 줄였다",
+"s": 8.396,
+"errs": [
+3,
+63
+]
+},
+{
+"set": "zeroth",
+"ref": "성서에 나와 있는 조건은 한 가지 그리스도인은 주 안에서만 결혼하라는 것입니다",
+"file": "zeroth-403",
+"hyp": "성서에 나와 있는 조건은 한 가지 그리스도인은 주 안에서만 결혼하라는 것입니다",
+"s": 6.239,
+"errs": [
+0,
+33
+]
+},
+{
+"set": "zeroth",
+"ref": "성서는 예수께서 열두 살 때 예루살렘 성전에서 한 행동을 설명한 후에 그분이 마리아와 그의 남편인 요셉과 함께 집으로 돌아가 그들에게 계속 복종했다고 알려 줍니다",
+"file": "zeroth-410",
+"hyp": "성서는 예수께서 열 두 살 때 예루살렘 성전에서 한 행동을 설명한 후에 그분이 마리아와 그의 남편인 요샵과 함께 집으로 돌아가 그들에게 계속 복종했다고 알려줍니다",
+"s": 8.237,
+"errs": [
+1,
+67
+]
+},
+{
+"set": "zeroth",
+"ref": "온라인 여행전문 사이트 익스피디아에 따르면 아랍에미리트 직장인들은 연차휴가 삼십 일 스웨덴 네덜란드 노르웨이는 이십 오 일을 받아 백 퍼센트 쓰고 있다",
+"file": "zeroth-427",
+"hyp": "온라인 여행 전문 사이트 익스피디아에 따르면 아랍 에뮤리트 직장인들은 연차 휴가 삼십 일 스웨덴 네덜란드 노르웨이는 이십 오 일을 받아 백 퍼센",
+"s": 9.358,
+"errs": [
+6,
+64
+]
+},
+{
+"set": "zeroth",
+"ref": "무슨 기준으로 어디는 그렇게 가혹하게 하고 어디는 빚을 탕감해주고",
+"file": "zeroth-428",
+"hyp": "무슨 기준으로 어디는 그렇게 가혹하게 하고 어디는 빛을 탕감해주고",
+"s": 6.065,
+"errs": [
+1,
+28
+]
+},
+{
+"set": "zeroth",
+"ref": "박창근 네 사 대강 사업 전에는 낙동강에 녹조가 일부 발생했습니다",
+"file": "zeroth-433",
+"hyp": "박창근대 사대 강사 앞 전에는 낙동 강의 녹조기가 일부 발생했습니다",
+"s": 5.09,
+"errs": [
+4,
+27
+]
+},
+{
+"set": "zeroth",
+"ref": "김 수석은 인터뷰에서 검찰이 구속영장을 청구한 납득할 만한 근거를 지금도 찾기 어려워 보인다며 박 전 대통령은 증거인멸이나 도주의 우려가 없지 않으냐고 말했다",
+"file": "zeroth-451",
+"hyp": "김수석은 인터뷰에서 검찰이 구속용장을 청구한 납득한 만한 근거를 지금도 찾기 어려워 보인다며 박정대 대통령은 증거인멸이나 도주의 우려가 없지 않느냐고 말했다",
+"s": 7.763,
+"errs": [
+5,
+67
+]
+},
+{
+"text": "대구가톨릭대병원 예약 좀 하려고 하는데",
+"intent": "book_hospital",
+"hospital": "hed8e934d35",
+"hospital_text": "대구가톨릭대병원",
+"bus": null,
+"department": null,
+"file": "0000.wav",
+"rate": -2,
+"say": "대구가톨릭대병원 예약 좀 하려고 하는데",
+"set": "heami",
+"ref": "대구가톨릭대병원 예약 좀 하려고 하는데",
+"hyp": "대구가톨릭대병원 예약 좀 하려고 하는데",
+"s": 5.173,
+"errs": [
+0,
+17
+]
+},
+{
+"text": "열린구강내과치과의원 진료 예약 도와주세요",
+"intent": "book_hospital",
+"hospital": "h2634c080a1",
+"hospital_text": "열린구강내과치과의원",
+"bus": null,
+"department": null,
+"file": "0001.wav",
+"rate": -4,
+"say": "열린구강내과치과의원 진료 예약 도와주세요",
+"set": "heami",
+"ref": "열린구강내과치과의원 진료 예약 도와주세요",
+"hyp": "열린 국왕 내과 지과의원 진료 예약 도와주세요",
+"s": 5.976,
+"errs": [
+3,
+19
+]
+},
+{
+"text": "도원본튼튼의원 가는 길 찾아줘",
+"intent": "go_hospital",
+"hospital": "h6fd73bbf6b",
+"hospital_text": "도원본튼튼의원",
+"bus": null,
+"department": null,
+"file": "0002.wav",
+"rate": -4,
+"say": "도원본튼튼의원 가는 길 찾아줘",
+"set": "heami",
+"ref": "도원본튼튼의원 가는 길 찾아줘",
+"hyp": "도원본튼 등의원 가는 길 찾아 줘",
+"s": 4.365,
+"errs": [
+1,
+13
+]
+},
+{
+"text": "저기 편한한의원 좀 가고 싶은데",
+"intent": "go_hospital",
+"hospital": "h888b0775b6",
+"hospital_text": "편한한의원",
+"bus": null,
+"department": null,
+"file": "0003.wav",
+"rate": -4,
+"say": "저기 편한한의원 좀 가고 싶은데",
+"set": "heami",
+"ref": "저기 편한한의원 좀 가고 싶은데",
+"hyp": "저기 편안한 의원 좀 가고 싶은데",
+"s": 4.871,
+"errs": [
+1,
+13
+]
+},
+{
+"text": "고운이치과의원에 가려고 해요",
+"intent": "go_hospital",
+"hospital": "hcd1735d86e",
+"hospital_text": "고운이치과의원",
+"bus": null,
+"department": null,
+"file": "0004.wav",
+"rate": -4,
+"say": "고운이치과의원에 가려고 해요",
+"set": "heami",
+"ref": "고운이치과의원에 가려고 해요",
+"hyp": "고은이 치과의원에 가려고 해요",
+"s": 4.63,
+"errs": [
+1,
+13
+]
+},
+{
+"text": "저기 용산우리연합치과의원 좀 가고 싶은데",
+"intent": "go_hospital",
+"hospital": "h223b44d210",
+"hospital_text": "용산우리연합치과의원",
+"bus": null,
+"department": null,
+"file": "0005.wav",
+"rate": 0,
+"say": "저기 용산우리연합치과의원 좀 가고 싶은데",
+"set": "heami",
+"ref": "저기 용산우리연합치과의원 좀 가고 싶은데",
+"hyp": "저기 용산 우리 연합치과 의원 좀 가고 싶은데",
+"s": 5.212,
+"errs": [
+0,
+18
+]
+},
+{
+"text": "제일 가까운 내과가 어디예요",
+"intent": "find_department",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": "내과",
+"file": "0006.wav",
+"rate": 0,
+"say": "제일 가까운 내과가 어디예요",
+"set": "heami",
+"ref": "제일 가까운 내과가 어디예요",
+"hyp": "제일 가까운 내과가 어디예요",
+"s": 4.081,
+"errs": [
+0,
+12
+]
+},
+{
+"text": "대구가톨릭대병원에 전화 넣어 도",
+"intent": "call_hospital",
+"hospital": "hed8e934d35",
+"hospital_text": "대구가톨릭대병원",
+"bus": null,
+"department": null,
+"file": "0007.wav",
+"rate": -2,
+"say": "대구가톨릭대병원에 전화 넣어 도",
+"set": "heami",
+"ref": "대구가톨릭대병원에 전화 넣어 도",
+"hyp": "대구가톨릭대 병원에 전화 넣어 둬",
+"s": 4.623,
+"errs": [
+1,
+14
+]
+},
+{
+"text": "그래 그거야",
+"intent": "yes",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0008.wav",
+"rate": -4,
+"say": "그래 그거야",
+"set": "heami",
+"ref": "그래 그거야",
+"hyp": "그래 그거야",
+"s": 4.092,
+"errs": [
+0,
+5
+]
+},
+{
+"text": "집 근처 정형외과 좀 찾아 주세요",
+"intent": "find_department",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": "정형외과",
+"file": "0009.wav",
+"rate": -2,
+"say": "집 근처 정형외과 좀 찾아 주세요",
+"set": "heami",
+"ref": "집 근처 정형외과 좀 찾아 주세요",
+"hyp": "집 근처 정형외과 좀 찾아 주세요",
+"s": 4.874,
+"errs": [
+0,
+13
+]
+},
+{
+"text": "옥동연합소아과의원 갈라면 우예 가야 되노",
+"intent": "go_hospital",
+"hospital": "h6b3867e136",
+"hospital_text": "옥동연합소아과의원",
+"bus": null,
+"department": null,
+"file": "0010.wav",
+"rate": 0,
+"say": "옥동연합소아과의원 갈라면 우예 가야 되노",
+"set": "heami",
+"ref": "옥동연합소아과의원 갈라면 우예 가야 되노",
+"hyp": "옥동연합소학과 의원 갈라면 우위에 가야 되노",
+"s": 4.88,
+"errs": [
+3,
+18
+]
+},
+{
+"text": "제일 가까운 안과가 어디예요",
+"intent": "find_department",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": "안과",
+"file": "0011.wav",
+"rate": -2,
+"say": "제일 가까운 안과가 어디예요",
+"set": "heami",
+"ref": "제일 가까운 안과가 어디예요",
+"hyp": "제일 가까운 안과가 어디예요",
+"s": 4.695,
+"errs": [
+0,
+12
+]
+},
+{
+"text": "으랏차마취통증의학과의원 진료 시간이 어떻게 돼요",
+"intent": "hospital_hours",
+"hospital": "h83f537761a",
+"hospital_text": "으랏차마취통증의학과의원",
+"bus": null,
+"department": null,
+"file": "0012.wav",
+"rate": -2,
+"say": "으랏차마취통증의학과의원 진료 시간이 어떻게 돼요",
+"set": "heami",
+"ref": "으랏차마취통증의학과의원 진료 시간이 어떻게 돼요",
+"hyp": "그라차마 취동증의학과 의원 진료 시간이 어떻게 돼요",
+"s": 13.991,
+"errs": [
+3,
+22
+]
+},
+{
+"text": "소리 좀 꺼 줘",
+"intent": "stop_speech",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0013.wav",
+"rate": -2,
+"say": "소리 좀 꺼 줘",
+"set": "heami",
+"ref": "소리 좀 꺼 줘",
+"hyp": "소리 좀 꺼 줘",
+"s": 8.63,
+"errs": [
+0,
+5
+]
+},
+{
+"text": "경대탑내과의원으로 전화 걸어 주세요",
+"intent": "call_hospital",
+"hospital": "h39991b47cf",
+"hospital_text": "경대탑내과의원",
+"bus": null,
+"department": null,
+"file": "0014.wav",
+"rate": -4,
+"say": "경대탑내과의원으로 전화 걸어 주세요",
+"set": "heami",
+"ref": "경대탑내과의원으로 전화 걸어 주세요",
+"hyp": "경대 탐내과 의원으로 전화 걸어주세요",
+"s": 8.559,
+"errs": [
+1,
+16
+]
+},
+{
+"text": "집에 가려면 어떻게 해",
+"intent": "go_home",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0015.wav",
+"rate": -4,
+"say": "집에 가려면 어떻게 해",
+"set": "heami",
+"ref": "집에 가려면 어떻게 해",
+"hyp": "집에 가려면 어떻게 해",
+"s": 5.69,
+"errs": [
+0,
+9
+]
+},
+{
+"text": "길을 잃은 것 같아요",
+"intent": "lost",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0016.wav",
+"rate": -2,
+"say": "길을 잃은 것 같아요",
+"set": "heami",
+"ref": "길을 잃은 것 같아요",
+"hyp": "길을 잃은 것 같아요",
+"s": 4.452,
+"errs": [
+0,
+8
+]
+},
+{
+"text": "예약 날짜를 적어 두고 싶어요",
+"intent": "book_hospital",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0017.wav",
+"rate": 0,
+"say": "예약 날짜를 적어 두고 싶어요",
+"set": "heami",
+"ref": "예약 날짜를 적어 두고 싶어요",
+"hyp": "예약 날짜를 적어두고 싶어요",
+"s": 4.886,
+"errs": [
+0,
+12
+]
+},
+{
+"text": "여기서 내리면 되나",
+"intent": "where_alight",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0018.wav",
+"rate": -4,
+"say": "여기서 내리면 되나",
+"set": "heami",
+"ref": "여기서 내리면 되나",
+"hyp": "여기서 내리면 되나",
+"s": 4.417,
+"errs": [
+0,
+8
+]
+},
+{
+"text": "지금 내렸어요",
+"intent": "arrived",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0019.wav",
+"rate": 0,
+"say": "지금 내렸어요",
+"set": "heami",
+"ref": "지금 내렸어요",
+"hyp": "지금 내렸어요",
+"s": 4.506,
+"errs": [
+0,
+6
+]
+},
+{
+"text": "소나무치과의원 일요일에 진료해요",
+"intent": "hospital_hours",
+"hospital": "h75906be935",
+"hospital_text": "소나무치과의원",
+"bus": null,
+"department": null,
+"file": "0020.wav",
+"rate": 0,
+"say": "소나무치과의원 일요일에 진료해요",
+"set": "heami",
+"ref": "소나무치과의원 일요일에 진료해요",
+"hyp": "소나무치과 의원 일요일에 진료해요",
+"s": 5.086,
+"errs": [
+0,
+15
+]
+},
+{
+"text": "더 느리게 읽어 줘",
+"intent": "slower",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0021.wav",
+"rate": -4,
+"say": "더 느리게 읽어 줘",
+"set": "heami",
+"ref": "더 느리게 읽어 줘",
+"hyp": "더 느리게 읽어 줘",
+"s": 4.374,
+"errs": [
+0,
+7
+]
+},
+{
+"text": "다음 차는 언제 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0022.wav",
+"rate": -4,
+"say": "다음 차는 언제 와요",
+"set": "heami",
+"ref": "다음 차는 언제 와요",
+"hyp": "다음 차는 언제 와요",
+"s": 4.429,
+"errs": [
+0,
+8
+]
+},
+{
+"text": "어디에서 내리면 돼요",
+"intent": "where_alight",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0023.wav",
+"rate": -2,
+"say": "어디에서 내리면 돼요",
+"set": "heami",
+"ref": "어디에서 내리면 돼요",
+"hyp": "어디에서 내리면 돼요",
+"s": 5.676,
+"errs": [
+0,
+9
+]
+},
+{
+"text": "스카이소아청소년과의원 전화번호가 몇 번이에요",
+"intent": "call_hospital",
+"hospital": "h5022929c1d",
+"hospital_text": "스카이소아청소년과의원",
+"bus": null,
+"department": null,
+"file": "0024.wav",
+"rate": 0,
+"say": "스카이소아청소년과의원 전화번호가 몇 번이에요",
+"set": "heami",
+"ref": "스카이소아청소년과의원 전화번호가 몇 번이에요",
+"hyp": "스카이소아 청소년과 의원 전화번호가 몇 번이에요",
+"s": 5.464,
+"errs": [
+0,
+21
+]
+},
+{
+"text": "119에 전화해 주세요",
+"intent": "emergency",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0025.wav",
+"rate": -2,
+"say": "일일구에 전화해 주세요",
+"set": "heami",
+"ref": "119에 전화해 주세요",
+"hyp": "일일구에 전화해 주세요",
+"s": 4.704,
+"errs": [
+3,
+10
+]
+},
+{
+"text": "김해규치과의원 일요일에 진료해요",
+"intent": "hospital_hours",
+"hospital": "h07bcce35c4",
+"hospital_text": "김해규치과의원",
+"bus": null,
+"department": null,
+"file": "0026.wav",
+"rate": 0,
+"say": "김해규치과의원 일요일에 진료해요",
+"set": "heami",
+"ref": "김해규치과의원 일요일에 진료해요",
+"hyp": "김해 규칙와 의원 일요일에 진료해요",
+"s": 4.871,
+"errs": [
+2,
+15
+]
+},
+{
+"text": "내가 글로미의원에 가야 하는데",
+"intent": "go_hospital",
+"hospital": "h7f82d0d27d",
+"hospital_text": "글로미의원",
+"bus": null,
+"department": null,
+"file": "0027.wav",
+"rate": 0,
+"say": "내가 글로미의원에 가야 하는데",
+"set": "heami",
+"ref": "내가 글로미의원에 가야 하는데",
+"hyp": "내가 글놈이 의원에 가야 하는데",
+"s": 5.651,
+"errs": [
+2,
+13
+]
+},
+{
+"text": "대건한의원에 가려고 해요",
+"intent": "go_hospital",
+"hospital": "haf64449e2c",
+"hospital_text": "대건한의원",
+"bus": null,
+"department": null,
+"file": "0028.wav",
+"rate": -4,
+"say": "대건한의원에 가려고 해요",
+"set": "heami",
+"ref": "대건한의원에 가려고 해요",
+"hyp": "대권 아리원에 가려고 해요",
+"s": 4.411,
+"errs": [
+3,
+11
+]
+},
+{
+"text": "그랜드마취통증의학과의원 전화번호가 몇 번이에요",
+"intent": "call_hospital",
+"hospital": "hed2bf4c035",
+"hospital_text": "그랜드마취통증의학과의원",
+"bus": null,
+"department": null,
+"file": "0029.wav",
+"rate": 0,
+"say": "그랜드마취통증의학과의원 전화번호가 몇 번이에요",
+"set": "heami",
+"ref": "그랜드마취통증의학과의원 전화번호가 몇 번이에요",
+"hyp": "그랜드마취통증의학과 의원 전화번호가 몇 번이에요",
+"s": 4.637,
+"errs": [
+0,
+22
+]
+},
+{
+"text": "대구대재활의원에 전화 좀 해 주세요",
+"intent": "call_hospital",
+"hospital": "h148b9187b7",
+"hospital_text": "대구대재활의원",
+"bus": null,
+"department": null,
+"file": "0030.wav",
+"rate": 0,
+"say": "대구대재활의원에 전화 좀 해 주세요",
+"set": "heami",
+"ref": "대구대재활의원에 전화 좀 해 주세요",
+"hyp": "대구 대재활 의원에 전화 좀 해주세요",
+"s": 4.666,
+"errs": [
+0,
+15
+]
+},
+{
+"text": "저기 장석락내과의원 좀 가고 싶은데",
+"intent": "go_hospital",
+"hospital": "h2009394dd8",
+"hospital_text": "장석락내과의원",
+"bus": null,
+"department": null,
+"file": "0031.wav",
+"rate": -4,
+"say": "저기 장석락내과의원 좀 가고 싶은데",
+"set": "heami",
+"ref": "저기 장석락내과의원 좀 가고 싶은데",
+"hyp": "저기 장성락내과 의원 좀 가고 싶은데",
+"s": 4.676,
+"errs": [
+1,
+15
+]
+},
+{
+"text": "영남대병원 진료 시간이 어떻게 돼요",
+"intent": "hospital_hours",
+"hospital": "hf225d96929",
+"hospital_text": "영남대병원",
+"bus": null,
+"department": null,
+"file": "0032.wav",
+"rate": -4,
+"say": "영남대병원 진료 시간이 어떻게 돼요",
+"set": "heami",
+"ref": "영남대병원 진료 시간이 어떻게 돼요",
+"hyp": "영남대병원 진료 시간이 어떻게 돼요",
+"s": 4.93,
+"errs": [
+0,
+15
+]
+},
+{
+"text": "청이재한의원으로 가 주세요",
+"intent": "go_hospital",
+"hospital": "h43fb72ee53",
+"hospital_text": "청이재한의원",
+"bus": null,
+"department": null,
+"file": "0033.wav",
+"rate": 0,
+"say": "청이재한의원으로 가 주세요",
+"set": "heami",
+"ref": "청이재한의원으로 가 주세요",
+"hyp": "청의제한 의원으로 가 주세요",
+"s": 4.549,
+"errs": [
+2,
+12
+]
+},
+{
+"text": "몇 정거장 더 가야 해요",
+"intent": "where_alight",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0034.wav",
+"rate": 0,
+"say": "몇 정거장 더 가야 해요",
+"set": "heami",
+"ref": "몇 정거장 더 가야 해요",
+"hyp": "몇 천 거장 더 가야 해요",
+"s": 4.353,
+"errs": [
+1,
+9
+]
+},
+{
+"text": "네 맞아요",
+"intent": "yes",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0035.wav",
+"rate": 0,
+"say": "네 맞아요",
+"set": "heami",
+"ref": "네 맞아요",
+"hyp": "네 맞아요",
+"s": 3.898,
+"errs": [
+0,
+4
+]
+},
+{
+"text": "그게 아니고",
+"intent": "no",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0036.wav",
+"rate": -2,
+"say": "그게 아니고",
+"set": "heami",
+"ref": "그게 아니고",
+"hyp": "그게 아니고",
+"s": 4.435,
+"errs": [
+0,
+5
+]
+},
+{
+"text": "이거 어떻게 쓰는 거예요",
+"intent": "help",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0037.wav",
+"rate": 0,
+"say": "이거 어떻게 쓰는 거예요",
+"set": "heami",
+"ref": "이거 어떻게 쓰는 거예요",
+"hyp": "이거 어떻게 쓰는 거예요",
+"s": 4.326,
+"errs": [
+0,
+10
+]
+},
+{
+"text": "내가 장기푸른가정의학과의원에 가야 하는데",
+"intent": "go_hospital",
+"hospital": "h136b3e84d6",
+"hospital_text": "장기푸른가정의학과의원",
+"bus": null,
+"department": null,
+"file": "0038.wav",
+"rate": 0,
+"say": "내가 장기푸른가정의학과의원에 가야 하는데",
+"set": "heami",
+"ref": "내가 장기푸른가정의학과의원에 가야 하는데",
+"hyp": "내가 장기 푸른 가정의학과 의원에 가야 하는데",
+"s": 6.206,
+"errs": [
+0,
+19
+]
+},
+{
+"text": "전준하내과의원 가는 길 찾아줘",
+"intent": "go_hospital",
+"hospital": "hab8eb90c46",
+"hospital_text": "전준하내과의원",
+"bus": null,
+"department": null,
+"file": "0039.wav",
+"rate": -4,
+"say": "전준하내과의원 가는 길 찾아줘",
+"set": "heami",
+"ref": "전준하내과의원 가는 길 찾아줘",
+"hyp": "전준 한해과 의원 가는 길 찾아 줘",
+"s": 5.568,
+"errs": [
+2,
+13
+]
+},
+{
+"text": "정류장에 도착했어요",
+"intent": "arrived",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0040.wav",
+"rate": -2,
+"say": "정류장에 도착했어요",
+"set": "heami",
+"ref": "정류장에 도착했어요",
+"hyp": "정류장에 도착했어요",
+"s": 4.298,
+"errs": [
+0,
+9
+]
+},
+{
+"text": "버스가 몇 분 있으면 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0041.wav",
+"rate": -2,
+"say": "버스가 몇 분 있으면 와요",
+"set": "heami",
+"ref": "버스가 몇 분 있으면 와요",
+"hyp": "버스가 몇 분 있으면 와요",
+"s": 4.535,
+"errs": [
+0,
+10
+]
+},
+{
+"text": "경대탑내과의원에 전화 넣어 도",
+"intent": "call_hospital",
+"hospital": "h39991b47cf",
+"hospital_text": "경대탑내과의원",
+"bus": null,
+"department": null,
+"file": "0042.wav",
+"rate": 0,
+"say": "경대탑내과의원에 전화 넣어 도",
+"set": "heami",
+"ref": "경대탑내과의원에 전화 넣어 도",
+"hyp": "경제 탐내과 의원에 전화 넣어 둬",
+"s": 4.473,
+"errs": [
+3,
+13
+]
+},
+{
+"text": "참한이치과의원 갈라면 우예 가야 되노",
+"intent": "go_hospital",
+"hospital": "heb32ff23a9",
+"hospital_text": "참한이치과의원",
+"bus": null,
+"department": null,
+"file": "0043.wav",
+"rate": -4,
+"say": "참한이치과의원 갈라면 우예 가야 되노",
+"set": "heami",
+"ref": "참한이치과의원 갈라면 우예 가야 되노",
+"hyp": "참하니 지가 의원 갈라면 우예 가야 되노",
+"s": 5.07,
+"errs": [
+4,
+16
+]
+},
+{
+"text": "성삼병원에 전화 넣어 도",
+"intent": "call_hospital",
+"hospital": "h2c8ab2a06f",
+"hospital_text": "성삼병원",
+"bus": null,
+"department": null,
+"file": "0044.wav",
+"rate": -2,
+"say": "성삼병원에 전화 넣어 도",
+"set": "heami",
+"ref": "성삼병원에 전화 넣어 도",
+"hyp": "성산 병원에 전화 넣어 둬",
+"s": 4.781,
+"errs": [
+2,
+10
+]
+},
+{
+"text": "고운이치과의원 가는 방법 좀 알려 주세요",
+"intent": "go_hospital",
+"hospital": "hcd1735d86e",
+"hospital_text": "고운이치과의원",
+"bus": null,
+"department": null,
+"file": "0045.wav",
+"rate": -2,
+"say": "고운이치과의원 가는 방법 좀 알려 주세요",
+"set": "heami",
+"ref": "고운이치과의원 가는 방법 좀 알려 주세요",
+"hyp": "고은이 지가 의원 가는 방법 좀 알려 주세요",
+"s": 4.636,
+"errs": [
+3,
+17
+]
+},
+{
+"text": "응 맞아",
+"intent": "yes",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0046.wav",
+"rate": -4,
+"say": "응 맞아",
+"set": "heami",
+"ref": "응 맞아",
+"hyp": "응 맞아",
+"s": 3.951,
+"errs": [
+0,
+3
+]
+},
+{
+"text": "용산우리연합치과의원으로 전화 걸어 주세요",
+"intent": "call_hospital",
+"hospital": "h223b44d210",
+"hospital_text": "용산우리연합치과의원",
+"bus": null,
+"department": null,
+"file": "0047.wav",
+"rate": -2,
+"say": "용산우리연합치과의원으로 전화 걸어 주세요",
+"set": "heami",
+"ref": "용산우리연합치과의원으로 전화 걸어 주세요",
+"hyp": "용산 우리의 납치과 의원으로 전화 걸어 주세요",
+"s": 5.357,
+"errs": [
+2,
+19
+]
+},
+{
+"text": "방금 뭐라고 했어요",
+"intent": "repeat",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0048.wav",
+"rate": 0,
+"say": "방금 뭐라고 했어요",
+"set": "heami",
+"ref": "방금 뭐라고 했어요",
+"hyp": "방금 뭐라고 했어요",
+"s": 4.098,
+"errs": [
+0,
+8
+]
+},
+{
+"text": "한 번만 더 말해 주세요",
+"intent": "repeat",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0049.wav",
+"rate": -4,
+"say": "한 번만 더 말해 주세요",
+"set": "heami",
+"ref": "한 번만 더 말해 주세요",
+"hyp": "한 번만 더 말해주세요",
+"s": 4.055,
+"errs": [
+0,
+9
+]
+},
+{
+"text": "집 근처 가정의학과 좀 찾아 주세요",
+"intent": "find_department",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": "가정의학과",
+"file": "0050.wav",
+"rate": -2,
+"say": "집 근처 가정의학과 좀 찾아 주세요",
+"set": "heami",
+"ref": "집 근처 가정의학과 좀 찾아 주세요",
+"hyp": "집 근처 가정의학과 좀 찾아 주세요",
+"s": 4.559,
+"errs": [
+0,
+14
+]
+},
+{
+"text": "내가 인수한의원에 가야 하는데",
+"intent": "go_hospital",
+"hospital": "hbb68e6de5c",
+"hospital_text": "인수한의원",
+"bus": null,
+"department": null,
+"file": "0051.wav",
+"rate": -4,
+"say": "내가 인수한의원에 가야 하는데",
+"set": "heami",
+"ref": "내가 인수한의원에 가야 하는데",
+"hyp": "내가 인수한 위원에 가야 하는데",
+"s": 4.698,
+"errs": [
+1,
+13
+]
+},
+{
+"text": "말이 너무 빨라요",
+"intent": "slower",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0052.wav",
+"rate": -2,
+"say": "말이 너무 빨라요",
+"set": "heami",
+"ref": "말이 너무 빨라요",
+"hyp": "말이 너무 빨라요",
+"s": 4.264,
+"errs": [
+0,
+7
+]
+},
+{
+"text": "동강한의원에 전화 넣어 도",
+"intent": "call_hospital",
+"hospital": "h17d6fb27ef",
+"hospital_text": "동강한의원",
+"bus": null,
+"department": null,
+"file": "0053.wav",
+"rate": 0,
+"say": "동강한의원에 전화 넣어 도",
+"set": "heami",
+"ref": "동강한의원에 전화 넣어 도",
+"hyp": "동강아리원에 전화 넣어 둬",
+"s": 5.112,
+"errs": [
+3,
+11
+]
+},
+{
+"text": "안과 진료하는 병원 알려 주세요",
+"intent": "find_department",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": "안과",
+"file": "0054.wav",
+"rate": -4,
+"say": "안과 진료하는 병원 알려 주세요",
+"set": "heami",
+"ref": "안과 진료하는 병원 알려 주세요",
+"hyp": "안과 진료하는 병원 알려주세요",
+"s": 4.321,
+"errs": [
+0,
+13
+]
+},
+{
+"text": "706번 버스가 언제 와요",
+"intent": "bus_when",
+"hospital": null,
+"hospital_text": null,
+"bus": "706",
+"department": null,
+"file": "0055.wav",
+"rate": -4,
+"say": "칠백육번 버스가 언제 와요",
+"set": "heami",
+"ref": "706번 버스가 언제 와요",
+"hyp": "칠백 육 번 버스가 언제 와요",
+"s": 4.463,
+"errs": [
+3,
+11
+]
+},
+{
+"text": "그만 읽어 주세요",
+"intent": "stop_speech",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0056.wav",
+"rate": 0,
+"say": "그만 읽어 주세요",
+"set": "heami",
+"ref": "그만 읽어 주세요",
+"hyp": "그만 읽어 주세요",
+"s": 4.298,
+"errs": [
+0,
+7
+]
+},
+{
+"text": "다시 들려줘",
+"intent": "repeat",
+"hospital": null,
+"hospital_text": null,
+"bus": null,
+"department": null,
+"file": "0057.wav",
+"rate": -4,
+"say": "다시 들려줘",
+"set": "heami",
+"ref": "다시 들려줘",
+"hyp": "다시 들려줘",
+"s": 3.96,
+"errs": [
+0,
+5
+]
+},
+{
+"text": "엄마한의원 예약 좀 하려고 하는데",
+"intent": "book_hospital",
+"hospital": "hb4f2e25ddd",
+"hospital_text": "엄마한의원",
+"bus": null,
+"department": null,
+"file": "0058.wav",
+"rate": 0,
+"say": "엄마한의원 예약 좀 하려고 하는데",
+"set": "heami",
+"ref": "엄마한의원 예약 좀 하려고 하는데",
+"hyp": "엄마 한의원 예약 좀 하려고 하는데",
+"s": 3.677,
+"errs": [
+0,
+14
+]
+},
+{
+"text": "한빛소아과의원으로 가 주세요",
+"intent": "go_hospital",
+"hospital": "h2ce08b1aa4",
+"hospital_text": "한빛소아과의원",
+"bus": null,
+"department": null,
+"file": "0059.wav",
+"rate": -4,
+"say": "한빛소아과의원으로 가 주세요",
+"set": "heami",
+"ref": "한빛소아과의원으로 가 주세요",
+"hyp": "한빛 수학과 의원으로 가주세요",
+"s": 4.039,
+"errs": [
+2,
+13
+]
+}
+]
+}

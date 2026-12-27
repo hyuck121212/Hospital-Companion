@@ -29,7 +29,9 @@ export function findPlaces(net: Network, q: string, limit = 6): Place[] {
     const score = (key === flat ? 1.1 : key.startsWith(flat) ? 1 - (key.length - flat.length) * 0.01 : key.includes(flat) ? 0.9 : flat.length >= 3 ? 1 - fuzzyFind(jamo(key), hay).dist - 0.05 : 0) + bonus;
     if (score > 0.76 && score > (best.get(label)?.score ?? 0)) best.set(label, { name: label, lat, lon, score });
   };
-  for (const s of net.t.stations) { const n = s[2].replace(/역$/, ''); add(`${n}역`, n + '역', s[4], s[5], 0.05); add(`${n}역`, n, s[4], s[5], 0.05); }
+  // 역은 한가운데가 아니라 출입구에서 출발한다. 한가운데 좌표는 선로 건너편 길에 붙어 멀리 돌아가는 역이 있다(문양역). 엘리베이터 있는 출입구를 먼저 쓴다.
+  const door = new Map<string, Network['t']['exits'][number]>(); for (const e of net.t.exits) { const o = door.get(e[0]); if (!o || (e[7] !== o[7] ? e[7] : e[5] < o[5])) door.set(e[0], e); }
+  for (const s of net.t.stations) { const n = s[2].replace(/역$/, ''), e = door.get(s[2]), lat = e?.[2] ?? s[4], lon = e?.[3] ?? s[5]; add(`${n}역`, n + '역', lat, lon, 0.05); add(`${n}역`, n, lat, lon, 0.05); }
   for (const s of net.t.stops) add(`${s[1]} 정류장`, s[1], s[2], s[3], 0);
   return [...best.values()].sort((a, b) => b.score - a.score).slice(0, limit).map(({ name, lat, lon }) => ({ name, lat, lon }));
 }

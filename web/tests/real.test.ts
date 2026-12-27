@@ -21,6 +21,12 @@ describe('실제 노선 자료', () => {
   let p: Planner; beforeAll(async () => { p = await nodePlanner(); }, 60000);
   const from = [{ name: '범어', lat: 35.8595, lon: 128.6246 }, { name: '반월당', lat: 35.8655, lon: 128.5936 }, { name: '안심', lat: 35.8716, lon: 128.7336 }];
   it('역과 정류장 이름을 찾는다', () => { expect(findPlaces(p.net, '반월당')[0].name).toBe('반월당역'); expect(findPlaces(p.net, '반월당역에서')[0].name).toBe('반월당역'); expect(findPlaces(p.net, 'ㅁㄴㅇㄹ')).toEqual([]); });
+  it('역 이름으로 출발하면 어느 역이든 그 역 출입구까지 계단 없이 바로 걸어간다', () => {
+    const w = p.net.walk, bad: string[] = [], known = new Set(p.net.t.exits.map(e => e[0])), names = new Set(p.net.t.stations.map(s => s[2]));
+    expect([...names].filter(n => !known.has(n)).sort()).toEqual(['대구한의대병원', '부호', '하양']); // 출입구 자료가 없는 역. 계단 피하기에서는 쓰지 않는다
+    for (const n of known) { const f = findPlaces(p.net, n)[0], a = w.snap(f.lat, f.lon)!, r = w.reach(a.node, 300, true); if (!p.net.t.exits.some(e => e[0] === n && r.nodes.has(e[4]))) bad.push(`${n} → ${f.name}`); }
+    expect(bad).toEqual([]);
+  });
   it('모든 열차의 시각이 역 순서대로 흐른다', () => {
     for (const d of [22, 26, 27]) for (const q of p.net.patterns(p.net.service(new Date(2026, 11, d, 10)).key, false).patterns) if (q.kind === 'subway') for (const t of q.trips) {
       let last = -1; q.stops.forEach((_, i) => { if (Number.isNaN(t.arr[i])) return; if (t.arr[i] < last || t.dep[i] < t.arr[i]) throw new Error(`${q.line}호선 ${q.dir} ${t.no} ${p.net.names[q.stops[i]]}`); last = t.dep[i]; });

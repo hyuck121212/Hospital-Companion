@@ -16,7 +16,7 @@ test('집에서 병원까지: 찾기 → 확인 → 출발지 → 길 → 단계
   const card = page.locator('.card.pick');
   for (const t of ['걸리는 시간', '모두 걷는 거리', '한 번에 가장 길게', '갈아타기', '계단']) await expect(card).toContainText(t);
   await expect(page.getByText('실시간 조회 미연결')).toBeVisible();
-  await page.screenshot({ path: `${SHOTS}/04-routes.png`, fullPage: true });
+  await page.screenshot({ path: `${SHOTS}/04-routes.png` });
   await card.getByRole('button', { name: '이 길로 가기' }).click();
   const seen = new Set<string>();
   for (let i = 0; i < 20; i++) {

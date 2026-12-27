@@ -4,7 +4,8 @@ import { findPlaces } from '../src/engine/board';
 import type { Planner } from '../src/engine/planner';
 import { DEFAULT_PREFS } from '../src/engine/types';
 import { HospitalMatcher, isConfident } from '../src/nlu/hospitals';
-import { busNumber, koreanNumbers, understand } from '../src/nlu/intent';
+import { squash } from '../src/nlu/hangul';
+import { busNumber, isEmergency, koreanNumbers, understand } from '../src/nlu/intent';
 
 const m = new HospitalMatcher(read('hospitals.json').hospitals), top = (s: string) => m.search(s)[0]?.hospital.d;
 describe('실제 병원 자료로 말 알아듣기', () => {
@@ -12,6 +13,7 @@ describe('실제 병원 자료로 말 알아듣기', () => {
   it('동산병원은 두 곳이라 확신하지 않는다', () => { const r = m.search('동산병원'); expect(isConfident(r)).toBe(false); expect(r.slice(0, 2).map(x => x.hospital.d).sort()).toEqual(['계명대학교대구동산병원', '계명대학교동산병원']); });
   it('짧은 대답을 병원으로 오해하지 않는다', () => { for (const [s, i] of [['네', 'yes'], ['아니요', 'no'], ['탔어', 'boarded'], ['다시 말해 줘', 'repeat']] as const) expect(understand(s, m).intent).toBe(i); });
   it('위급한 말은 병원 이름이 섞여도 가장 먼저 처리한다', () => { for (const s of ['119 불러줘', '경북대병원 응급실 가야 돼', '숨이 안 쉬어져', '사람이 쓰러졌어요']) expect(understand(s, m).intent).toBe('emergency'); });
+  it('어떤 병원 이름도 위급한 말로 듣지 않는다', () => { const names = (read('hospitals.json').hospitals as { d: string }[]).map(h => h.d); expect(names.length).toBeGreaterThan(4000); expect(names.filter(n => isEmergency(squash(n + ' 가고 싶어')))).toEqual([]); });
   it('엉뚱한 말은 억지로 맞추지 않는다', () => expect(understand('오늘 날씨 어때', m).intent).toBe('unknown'));
   it('우리말 버스 번호', () => { expect(koreanNumbers('육백이십삼번')).toBe('623번'); expect(busNumber('칠이사 다시 일번 언제 와')).toBe('724-1'); expect(busNumber('급행 오번')).toBe('급행5'); });
 });

@@ -73,14 +73,14 @@ def search(threads=6):
     f = ROOT / ("data/eval/soup_search.json" if RUNS[0] == "base-full" else f"data/eval/soup_search_{RUNS[0]}.json"); done = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
     first = [(0, 0), (1, 0), (0, 1), (.8, 0), (.6, 0), (.4, 0), (.5, .5), (.6, .3), (.4, .4), (.3, .3)]
     for full, dec in first if RUNS[0] == "base-full" else [(1, 0), (.9, 0), (.8, 0), (.7, 0), (.6, 0), (.5, 0), (.7, .3), (.5, .3)]:
-        if any((x["base_full"], x["base_dec"]) == (full, dec) for x in done):
+        if any((x["w1"], x["w2"]) == (full, dec) for x in done):
             continue
         save("soup-tmp", full, dec); ct2("soup-tmp")
         m = WhisperModel(str(ROOT / "data/cache/models/ct2/soup-tmp"), device="cpu", compute_type="int8", cpu_threads=threads); r = {}
         for x in data:
             e, n = cer(x["text"], hear(m, x["audio"], limit=80)); q = r.setdefault(x["set"], [0, 0]); q[0] += min(e, n); q[1] += n
         c = {k: round(a / b, 4) for k, (a, b) in r.items()}
-        done.append(dict(base_full=full, base_dec=dec, **c, score=round(sum(c.values()) / 3, 4))); print(json.dumps(done[-1]), flush=True)
+        done.append(dict(w1=full, w2=dec, **c, score=round(sum(c.values()) / 3, 4))); print(json.dumps(done[-1]), flush=True)
         f.write_text(json.dumps(done, indent=1), encoding="utf-8"); del m
     for p in (ROOT / "ml/runs/soup-tmp", ROOT / "data/cache/models/ct2/soup-tmp"):
         shutil.rmtree(p, ignore_errors=True)

@@ -1,0 +1,89 @@
+{
+ "args": {
+  "name": "base-dec",
+  "init": "whisper-base",
+  "freeze": "encoder",
+  "epochs": 5.0,
+  "lr": 3e-05,
+  "batch": 8,
+  "zeroth": 1500,
+  "threads": 6,
+  "evals": 10,
+  "probe": 0
+ },
+ "total_steps": 1805,
+ "log": [
+  {
+   "step": 0,
+   "val_synthetic_cer": 0.3577,
+   "val_real_cer": 0.159,
+   "score": 0.2583
+  },
+  {
+   "step": 180,
+   "val_synthetic_cer": 0.2261,
+   "val_real_cer": 0.175,
+   "score": 0.2006
+  },
+  {
+   "step": 360,
+   "val_synthetic_cer": 0.2008,
+   "val_real_cer": 0.1581,
+   "score": 0.1794
+  },
+  {
+   "step": 540,
+   "val_synthetic_cer": 0.1755,
+   "val_real_cer": 0.1594,
+   "score": 0.1675
+  },
+  {
+   "step": 720,
+   "val_synthetic_cer": 0.1609,
+   "val_real_cer": 0.153,
+   "score": 0.157
+  },
+  {
+   "step": 900,
+   "val_synthetic_cer": 0.2088,
+   "val_real_cer": 0.161,
+   "score": 0.1849
+  },
+  {
+   "step": 1080,
+   "val_synthetic_cer": 0.1995,
+   "val_real_cer": 0.1466,
+   "score": 0.173
+  },
+  {
+   "step": 1260,
+   "val_synthetic_cer": 0.3045,
+   "val_real_cer": 0.1574,
+   "score": 0.2309
+  },
+  {
+   "step": 1440,
+   "val_synthetic_cer": 0.246,
+   "val_real_cer": 0.1588,
+   "score": 0.2024
+  },
+  {
+   "step": 1620,
+   "val_synthetic_cer": 0.246,
+   "val_real_cer": 0.1606,
+   "score": 0.2033
+  },
+  {
+   "step": 1800,
+   "val_synthetic_cer": 0.2021,
+   "val_real_cer": 0.1592,
+   "score": 0.1807
+  },
+  {
+   "step": 1805,
+   "val_synthetic_cer": 0.2021,
+   "val_real_cer": 0.1608,
+   "score": 0.1815
+  }
+ ]
+}

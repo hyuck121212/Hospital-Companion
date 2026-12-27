@@ -1,63 +1,63 @@
 [
  {
-  "base_full": 1,
-  "base_dec": 0,
+  "w1": 1,
+  "w2": 0,
   "synthetic": 0.1343,
   "new_phrase": 0.1365,
   "real": 0.1902,
   "score": 0.1537
  },
  {
-  "base_full": 0.9,
-  "base_dec": 0,
+  "w1": 0.9,
+  "w2": 0,
   "synthetic": 0.1356,
   "new_phrase": 0.1327,
   "real": 0.1879,
   "score": 0.1521
  },
  {
-  "base_full": 0.8,
-  "base_dec": 0,
+  "w1": 0.8,
+  "w2": 0,
   "synthetic": 0.1423,
   "new_phrase": 0.1173,
   "real": 0.184,
   "score": 0.1479
  },
  {
-  "base_full": 0.7,
-  "base_dec": 0,
+  "w1": 0.7,
+  "w2": 0,
   "synthetic": 0.1636,
   "new_phrase": 0.1173,
   "real": 0.1753,
   "score": 0.1521
  },
  {
-  "base_full": 0.6,
-  "base_dec": 0,
+  "w1": 0.6,
+  "w2": 0,
   "synthetic": 0.2128,
   "new_phrase": 0.1308,
   "real": 0.1718,
   "score": 0.1718
  },
  {
-  "base_full": 0.5,
-  "base_dec": 0,
+  "w1": 0.5,
+  "w2": 0,
   "synthetic": 0.2314,
   "new_phrase": 0.1327,
   "real": 0.1702,
   "score": 0.1781
  },
  {
-  "base_full": 0.7,
-  "base_dec": 0.3,
+  "w1": 0.7,
+  "w2": 0.3,
   "synthetic": 0.1223,
   "new_phrase": 0.1865,
   "real": 0.1895,
   "score": 0.1661
  },
  {
-  "base_full": 0.5,
-  "base_dec": 0.3,
+  "w1": 0.5,
+  "w2": 0.3,
   "synthetic": 0.1489,
   "new_phrase": 0.1212,
   "real": 0.1851,

@@ -1,0 +1,114 @@
+{
+ "args": {
+  "name": "base-full",
+  "init": "whisper-base",
+  "freeze": "none",
+  "epochs": 3.5,
+  "lr": 3e-05,
+  "batch": 8,
+  "zeroth": 1500,
+  "threads": 6,
+  "evals": 10,
+  "extra": true,
+  "probe": 0
+ },
+ "total_steps": 1921,
+ "log": [
+  {
+   "step": 0,
+   "val_synthetic_cer": 0.3577,
+   "val_real_cer": 0.1677,
+   "val_synthetic_capped": 0.3577,
+   "val_real_capped": 0.1677,
+   "score": 0.2627
+  },
+  {
+   "step": 192,
+   "val_synthetic_cer": 0.1543,
+   "val_real_cer": 0.1856,
+   "val_synthetic_capped": 0.1543,
+   "val_real_capped": 0.1856,
+   "score": 0.1699
+  },
+  {
+   "step": 384,
+   "val_synthetic_cer": 0.1277,
+   "val_real_cer": 0.1812,
+   "val_synthetic_capped": 0.1277,
+   "val_real_capped": 0.1812,
+   "score": 0.1544
+  },
+  {
+   "step": 576,
+   "val_synthetic_cer": 0.1463,
+   "val_real_cer": 0.1682,
+   "val_synthetic_capped": 0.1463,
+   "val_real_capped": 0.1682,
+   "score": 0.1572
+  },
+  {
+   "step": 768,
+   "val_synthetic_cer": 0.1423,
+   "val_real_cer": 0.1824,
+   "val_synthetic_capped": 0.1423,
+   "val_real_capped": 0.1824,
+   "score": 0.1623
+  },
+  {
+   "step": 960,
+   "val_synthetic_cer": 0.1303,
+   "val_real_cer": 0.161,
+   "val_synthetic_capped": 0.1303,
+   "val_real_capped": 0.161,
+   "score": 0.1457
+  },
+  {
+   "step": 1152,
+   "val_synthetic_cer": 0.1223,
+   "val_real_cer": 0.1645,
+   "val_synthetic_capped": 0.1223,
+   "val_real_capped": 0.1645,
+   "score": 0.1434
+  },
+  {
+   "step": 1344,
+   "val_synthetic_cer": 0.1263,
+   "val_real_cer": 0.1636,
+   "val_synthetic_capped": 0.1263,
+   "val_real_capped": 0.1636,
+   "score": 0.1449
+  },
+  {
+   "step": 1536,
+   "val_synthetic_cer": 0.1184,
+   "val_real_cer": 0.1624,
+   "val_synthetic_capped": 0.1184,
+   "val_real_capped": 0.1624,
+   "score": 0.1404
+  },
+  {
+   "step": 1728,
+   "val_synthetic_cer": 0.113,
+   "val_real_cer": 0.1631,
+   "val_synthetic_capped": 0.113,
+   "val_real_capped": 0.1631,
+   "score": 0.1381
+  },
+  {
+   "step": 1920,
+   "val_synthetic_cer": 0.1197,
+   "val_real_cer": 0.164,
+   "val_synthetic_capped": 0.1197,
+   "val_real_capped": 0.164,
+   "score": 0.1419
+  },
+  {
+   "step": 1921,
+   "val_synthetic_cer": 0.1197,
+   "val_real_cer": 0.1643,
+   "val_synthetic_capped": 0.1197,
+   "val_real_capped": 0.1643,
+   "score": 0.142
+  }
+ ]
+}

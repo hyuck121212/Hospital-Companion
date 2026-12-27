@@ -1,0 +1,127 @@
+{
+ "args": {
+  "name": "boost",
+  "init": "soup60",
+  "freeze": "none",
+  "epochs": 2.5,
+  "lr": 1.5e-05,
+  "batch": 8,
+  "zeroth": 9999,
+  "threads": 6,
+  "evals": 10,
+  "extra": true,
+  "daily": true,
+  "probe": 0
+ },
+ "total_steps": 2005,
+ "log": [
+  {
+   "step": 0,
+   "val_synthetic_cer": 0.1822,
+   "val_real_cer": 0.1418,
+   "val_synthetic_capped": 0.1822,
+   "val_real_capped": 0.1418,
+   "val_new_phrase_capped": 0.1404,
+   "score": 0.1548
+  },
+  {
+   "step": 200,
+   "val_synthetic_cer": 0.1356,
+   "val_real_cer": 0.1604,
+   "val_synthetic_capped": 0.1356,
+   "val_real_capped": 0.1599,
+   "val_new_phrase_capped": 0.1365,
+   "score": 0.144
+  },
+  {
+   "step": 400,
+   "val_synthetic_cer": 0.1436,
+   "val_real_cer": 0.1583,
+   "val_synthetic_capped": 0.1436,
+   "val_real_capped": 0.1583,
+   "val_new_phrase_capped": 0.1673,
+   "score": 0.1564
+  },
+  {
+   "step": 600,
+   "val_synthetic_cer": 0.133,
+   "val_real_cer": 0.167,
+   "val_synthetic_capped": 0.133,
+   "val_real_capped": 0.167,
+   "val_new_phrase_capped": 0.1404,
+   "score": 0.1468
+  },
+  {
+   "step": 800,
+   "val_synthetic_cer": 0.125,
+   "val_real_cer": 0.1523,
+   "val_synthetic_capped": 0.125,
+   "val_real_capped": 0.1523,
+   "val_new_phrase_capped": 0.1519,
+   "score": 0.1431
+  },
+  {
+   "step": 1000,
+   "val_synthetic_cer": 0.125,
+   "val_real_cer": 0.1537,
+   "val_synthetic_capped": 0.125,
+   "val_real_capped": 0.1537,
+   "val_new_phrase_capped": 0.1231,
+   "score": 0.1339
+  },
+  {
+   "step": 1200,
+   "val_synthetic_cer": 0.113,
+   "val_real_cer": 0.1544,
+   "val_synthetic_capped": 0.113,
+   "val_real_capped": 0.1544,
+   "val_new_phrase_capped": 0.1577,
+   "score": 0.1417
+  },
+  {
+   "step": 1400,
+   "val_synthetic_cer": 0.1104,
+   "val_real_cer": 0.1516,
+   "val_synthetic_capped": 0.1104,
+   "val_real_capped": 0.1516,
+   "val_new_phrase_capped": 0.1462,
+   "score": 0.1361
+  },
+  {
+   "step": 1600,
+   "val_synthetic_cer": 0.1197,
+   "val_real_cer": 0.1503,
+   "val_synthetic_capped": 0.1197,
+   "val_real_capped": 0.1503,
+   "val_new_phrase_capped": 0.1481,
+   "score": 0.1393
+  },
+  {
+   "step": 1800,
+   "val_synthetic_cer": 0.117,
+   "val_real_cer": 0.1542,
+   "val_synthetic_capped": 0.117,
+   "val_real_capped": 0.1542,
+   "val_new_phrase_capped": 0.1673,
+   "score": 0.1462
+  },
+  {
+   "step": 2000,
+   "val_synthetic_cer": 0.1197,
+   "val_real_cer": 0.1498,
+   "val_synthetic_capped": 0.1197,
+   "val_real_capped": 0.1498,
+   "val_new_phrase_capped": 0.1635,
+   "score": 0.1443
+  },
+  {
+   "step": 2005,
+   "val_synthetic_cer": 0.117,
+   "val_real_cer": 0.1498,
+   "val_synthetic_capped": 0.117,
+   "val_real_capped": 0.1498,
+   "val_new_phrase_capped": 0.1635,
+   "score": 0.1434
+  }
+ ]
+}

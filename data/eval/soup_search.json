@@ -1,79 +1,79 @@
 [
  {
-  "base_full": 0,
-  "base_dec": 0,
+  "w1": 0,
+  "w2": 0,
   "synthetic": 0.3564,
   "new_phrase": 0.1962,
   "real": 0.2065,
   "score": 0.253
  },
  {
-  "base_full": 1,
-  "base_dec": 0,
+  "w1": 1,
+  "w2": 0,
   "synthetic": 0.1144,
   "new_phrase": 0.25,
   "real": 0.2021,
   "score": 0.1888
  },
  {
-  "base_full": 0,
-  "base_dec": 1,
+  "w1": 0,
+  "w2": 1,
   "synthetic": 0.1556,
   "new_phrase": 0.2212,
   "real": 0.209,
   "score": 0.1953
  },
  {
-  "base_full": 0.8,
-  "base_dec": 0,
+  "w1": 0.8,
+  "w2": 0,
   "synthetic": 0.141,
   "new_phrase": 0.1654,
   "real": 0.1863,
   "score": 0.1642
  },
  {
-  "base_full": 0.6,
-  "base_dec": 0,
+  "w1": 0.6,
+  "w2": 0,
   "synthetic": 0.1689,
   "new_phrase": 0.1385,
   "real": 0.1771,
   "score": 0.1615
  },
  {
-  "base_full": 0.4,
-  "base_dec": 0,
+  "w1": 0.4,
+  "w2": 0,
   "synthetic": 0.2327,
   "new_phrase": 0.1462,
   "real": 0.1778,
   "score": 0.1856
  },
  {
-  "base_full": 0.5,
-  "base_dec": 0.5,
+  "w1": 0.5,
+  "w2": 0.5,
   "synthetic": 0.1396,
   "new_phrase": 0.1827,
   "real": 0.1932,
   "score": 0.1718
  },
  {
-  "base_full": 0.6,
-  "base_dec": 0.3,
+  "w1": 0.6,
+  "w2": 0.3,
   "synthetic": 0.1423,
   "new_phrase": 0.1731,
   "real": 0.1886,
   "score": 0.168
  },
  {
-  "base_full": 0.4,
-  "base_dec": 0.4,
+  "w1": 0.4,
+  "w2": 0.4,
   "synthetic": 0.1543,
   "new_phrase": 0.1558,
   "real": 0.1856,
   "score": 0.1652
  },
  {
-  "base_full": 0.3,
-  "base_dec": 0.3,
+  "w1": 0.3,
+  "w2": 0.3,
   "synthetic": 0.2114,
   "new_phrase": 0.1404,
   "real": 0.1771,

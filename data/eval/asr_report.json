@@ -185,6 +185,43 @@
     "diff_hi": -8.9
    }
   },
+  "web-q8": {
+   "domain": {
+    "cer": 11.6,
+    "lo": 10.2,
+    "hi": 13.0,
+    "diff_lo": -13.7,
+    "diff_hi": -10.8
+   },
+   "heami": {
+    "cer": 5.8,
+    "lo": 4.3,
+    "hi": 7.5,
+    "diff_lo": -9.1,
+    "diff_hi": -5.2
+   },
+   "cv": {
+    "cer": 23.3,
+    "lo": 21.7,
+    "hi": 25.0,
+    "diff_lo": -2.4,
+    "diff_hi": 0.2
+   },
+   "fleurs": {
+    "cer": 17.3,
+    "lo": 15.7,
+    "hi": 19.1,
+    "diff_lo": 2.2,
+    "diff_hi": 4.0
+   },
+   "zeroth": {
+    "cer": 14.3,
+    "lo": 13.3,
+    "hi": 15.4,
+    "diff_lo": -4.1,
+    "diff_hi": -2.0
+   }
+  },
   "whisper-base": {
    "domain": {
     "cer": 23.8,

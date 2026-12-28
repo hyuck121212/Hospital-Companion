@@ -49,6 +49,15 @@ def evaluate(name, threads=6):
     print(name, "CER", round(sum(r["errs"][0] for r in rows) / sum(r["errs"][1] for r in rows), 4))
 
 
+def dump():
+    """앱에 넣은 q8 모델로 재기 위해 raw float32로 푼다. 이어서: npx tsx scripts/asr-web.ts ../data/cache/pcm_safety/list.json safety"""
+    out = ROOT / "data/cache/pcm_safety"; out.mkdir(parents=True, exist_ok=True)
+    rows = json.loads((D / "index.json").read_text(encoding="utf-8"))
+    for r in rows:
+        p = out / (r["file"] + ".f32"); decode_audio(str(D / r["file"])).astype("<f4").tofile(p); r.update(set="safety", ref=r["text"], pcm=str(p))
+    (out / "list.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8"); print(len(rows))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    evaluate(sys.argv[2]) if sys.argv[1:2] == ["eval"] else make()
+    evaluate(sys.argv[2]) if sys.argv[1:2] == ["eval"] else dump() if sys.argv[1:2] == ["dump"] else make()

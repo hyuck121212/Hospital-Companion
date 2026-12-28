@@ -17,7 +17,7 @@ const CONSENT = { consent: { deviceModel: true, browserSpeech: false, location: 
 test.describe.configure({ mode: 'serial', timeout: 180000 });
 
 test('마이크를 한 번만 누르고 말로만 병원 길 안내까지 간다', async ({ page }) => {
-  const outside: string[] = [], models: string[] = []; page.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('.onnx')) models.push(u.pathname); if (!['localhost', ''].includes(u.hostname) && !/^(blob|data):/.test(r.url())) outside.push(r.url()); });
+  const outside: string[] = [], models: string[] = []; page.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('.onnx')) models.push(u.pathname); if (u.origin !== new URL(process.env.E2E_URL ?? 'http://localhost:4783').origin && !/^(blob|data):/.test(r.url())) outside.push(r.url()); });
   await speakLater(page, ['go', 'yes', 'from', 'yes', 'yes']); await open(page, undefined, CONSENT);
   await page.locator('.mic').click(); await page.screenshot({ path: `${SHOTS}/10-listening.png` });
   await expect(page.getByRole('heading', { level: 1 })).toContainText('경북대학교병원', { timeout: 60000 });
